@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Dormir bien · Mensasana</title>
+<meta name="theme-color" content="#2b3a67">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b3a67'/%3E%3Cpath d='M21 8a9 9 0 1 0 3 12 7 7 0 0 1-3-12z' fill='%23f6e7c1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOZ: cálida, serena, de tú. IDEA: un cuaderno de noche con luz de lámpara.
+   COLOR: crema/arena de fondo, azul noche como tinta, ámbar suave como acento.
+   TIPO: Fraunces para títulos, Nunito Sans para texto. */
+:root{--bg:#fbf6ee;--bg2:#f3eadb;--card:#fffdf9;--ink:#243056;--soft:#5d6785;--navy:#2b3a67;--navy2:#1d2850;--amber:#d98a5e;--amber2:#f3d7bd;--line:#e8dcc8;--ok:#4f8a6b;--sand:#e9dcc4;--r:20px;--sh:0 1px 2px rgba(43,58,103,.06),0 8px 24px rgba(43,58,103,.08)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -100px,#fff8ea,transparent),var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:92px}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,7vw,38px)}h2{font-size:22px;margin:26px 0 10px}h3{font-size:18px}
+p{margin:0 0 12px}a{color:var(--navy)}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:700;color:var(--navy)}
+.brand small{font:600 11px "Nunito Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-left:2px}
+.sosmini{background:var(--navy);color:#f6e7c1;text-decoration:none;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px;letter-spacing:.06em}
+#app{padding-top:18px;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:rgba(255,253,249,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--soft);text-decoration:none;padding:4px 0;border-radius:12px;transition:.25s}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--navy);background:var(--bg2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin:0 0 14px;transition:transform .25s,box-shadow .25s}
+a.card{display:block;text-decoration:none;color:inherit}a.card:active{transform:scale(.985)}
+.hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,#2b3a67,#1d2850);color:#fdf3dd;padding:24px 22px 26px;box-shadow:0 12px 32px rgba(29,40,80,.28);margin-bottom:16px}
+.hero .tag{display:block;max-width:68%}.hero h1{color:#fff}.hero p{color:#dfe5f7;margin-top:8px}
+.hero .moon{position:absolute;right:-26px;top:-26px;width:110px;height:110px;opacity:.9;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(8px) rotate(3deg)}}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#f6e7c1;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.2}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;background:var(--navy);color:#fff;font:700 16px "Nunito Sans";padding:13px 22px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;min-height:48px}
+.btn:active{transform:scale(.97)}.btn.amber{background:var(--amber);color:#fff}.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.btn.block{display:flex;width:100%}.btn.small{padding:8px 14px;min-height:38px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1}.between{justify-content:space-between}.wrapx{flex-wrap:wrap}
+.muted{color:var(--soft)}.small{font-size:14px}.tag{display:inline-block;font:700 11px "Nunito Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.bar{height:10px;background:var(--sand);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),#e9a97d);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.bar.navy>i{background:linear-gradient(90deg,#4a5d9a,var(--navy))}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh);transition:transform .25s}.tile:active{transform:scale(.97)}
+.tile .art{aspect-ratio:3/2}.tile .art svg,.art svg{display:block;width:100%;height:100%}
+.tile .tb{padding:10px 12px 12px}.tile b{display:block;font-family:Fraunces,Georgia,serif;font-size:15.5px;line-height:1.2}.tile span{font-size:13px;color:var(--soft)}
+.chip{display:inline-block;padding:7px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--navy);cursor:pointer;margin:0 6px 8px 0;transition:.2s}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.check{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);background:#fff;display:inline-grid;place-items:center;cursor:pointer;flex:none;transition:.25s}
+.check svg{width:18px;height:18px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s}
+.check.on{background:var(--ok);border-color:var(--ok)}.check.on svg{stroke-dashoffset:0}
+.day{display:flex;gap:12px;align-items:flex-start}.day .num{font:700 13px Fraunces;width:36px;height:36px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;color:var(--navy);flex:none}
+.task{background:var(--amber2);border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:600}.task small{display:block;font:700 11px "Nunito Sans";letter-spacing:.1em;text-transform:uppercase;color:#a45a2e}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 4px;color:var(--navy)}
+input,select,textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(74,93,154,.18)}
+.stars5{display:flex;gap:6px}.stars5 button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font:700 17px Fraunces;color:var(--soft);cursor:pointer;transition:.2s}.stars5 button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.big{font:700 40px/1 Fraunces,Georgia,serif;color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.kpis .card{padding:12px 6px;margin:0}.kpis small{display:block;color:var(--soft);font-size:12px}
+.rec{border-left:5px solid var(--amber);background:#fff7ec}
+svg.chart text{font:600 10px "Nunito Sans";fill:#5d6785}
+.list{list-style:none;margin:0;padding:0}.list li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}.list li:last-child{border:0}
+.n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px "Nunito Sans";display:grid;place-items:center;flex:none;margin-top:1px}
+.aviso{background:#fff3e6;border:1px solid #f0cfae;border-radius:16px;padding:14px;font-size:15px}
+.back{display:flex;width:fit-content;align-items:center;gap:6px;color:var(--soft);font-weight:700;text-decoration:none;margin-bottom:10px;font-size:15px}
+/* temporizador */
+.stage{background:linear-gradient(170deg,#2b3a67,#1a2349);color:#f6ecd8;border-radius:28px;padding:22px 18px 24px;text-align:center;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(29,40,80,.3)}
+.orbwrap{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:8px auto 4px;display:grid;place-items:center}
+.orbring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.orbring circle{fill:none;stroke-width:3}.orbring .bg{stroke:rgba(255,255,255,.12)}.orbring .fg{stroke:#f3b27a;stroke-linecap:round}
+.orb{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe3bd,#e9a97d 55%,#c27a52);box-shadow:0 0 60px rgba(243,178,122,.55),inset 0 -10px 30px rgba(120,60,30,.25);will-change:transform;transform:scale(.55)}
+.orbtxt{position:relative;z-index:2;text-align:center;color:#2b2140}.orbtxt .ph{font:700 25px Fraunces,Georgia,serif}.orbtxt .cd{font:700 46px/1 Fraunces,Georgia,serif}
+.stage .step{min-height:56px;font-size:18px;margin:10px 4px 6px;color:#fff;font-family:Fraunces,Georgia,serif}
+.stage .bar{background:rgba(255,255,255,.14);margin:10px 4px}.stage .bar>i{background:#f3b27a}
+.stage .btn{background:#f3d7bd;color:#2b3a67}.stage .btn.ghost{background:transparent;color:#f3d7bd;box-shadow:inset 0 0 0 1.5px #f3d7bd}
+.dark{background:#140f0b;color:#f2d3ac;min-height:70vh;border-radius:28px;padding:26px 20px;text-align:center}
+.dark h1{color:#f6d9b3}.dark .muted{color:#b99a7a}
+.dark .orb{background:radial-gradient(circle at 35% 30%,#7c4a2a,#4a2a16 60%,#2b160a);box-shadow:0 0 40px rgba(180,100,40,.25)}
+.dark .orbtxt{color:#f6d9b3}.dark .btn{background:#6b3f22;color:#f6d9b3}.dark .bar{background:#2a1b10}.dark .bar>i{background:#b4642c}
+.sosbtn{display:block;width:100%;border:0;border-radius:26px;padding:26px 18px;background:linear-gradient(160deg,#2b3a67,#1d2850);color:#fff3d6;font:700 22px/1.2 Fraunces,Georgia,serif;box-shadow:0 12px 30px rgba(29,40,80,.35);cursor:pointer;text-align:center;transition:.25s}
+.sosbtn:active{transform:scale(.98)}.sosbtn small{display:block;font:600 14px "Nunito Sans";color:#c9d3f0;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60}.toast.on{opacity:1;transform:translate(-50%,0)}
+audio{width:100%;margin:8px 0}
+.tl{border-left:3px solid var(--amber2);margin-left:8px;padding-left:16px}.tl .it{position:relative;margin:0 0 14px}.tl .it:before{content:"";position:absolute;left:-23px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--amber)}.tl b{font-family:Fraunces,Georgia,serif}
+table.p{width:100%;border-collapse:collapse;font-size:12px}table.p th,table.p td{border:1px solid #777;padding:3px 4px;text-align:center;height:22px}
+.printonly{display:none}
+@media (min-width:760px){body{font-size:18px}.g3{grid-template-columns:1fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+ body{background:#fff;color:#000;padding:0;font-size:12px}.top,.tabs,.toast,.noprint,.back{display:none!important}
+ #app{animation:none;max-width:none}.wrap{max-width:none;padding:0}.card{box-shadow:none;border:1px solid #999;break-inside:avoid}
+ .printonly{display:block}h2{margin:12px 0 6px}.pb{break-before:page}table.p{font-size:10px}
+}
+body.sos{background:#0f0a07}body.sos .top,body.sos .tabs{background:rgba(20,13,9,.94);border-color:#2a1b10}
+body.sos .brand,body.sos .tabs a{color:#b99a7a}body.sos .tabs a.on{background:#2a1b10;color:#f2d3ac}body.sos .brand small{color:#8a6e55}
+body.sos .sosmini{background:#6b3f22;color:#f6d9b3}body.sos h2,body.sos h3,body.sos .tag{color:#d99a62}
+body.sos audio{filter:sepia(.8) brightness(.7)}
+
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="#inicio"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2b3a67"/><path d="M21 8a9 9 0 1 0 3 12 7 7 0 0 1-3-12z" fill="#f6e7c1"/></svg><span>Dormir bien</span><small>Mensasana</small></a><a class="sosmini" href="#sos">SOS</a></div></header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<nav class="tabs" aria-label="Secciones">
+<a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+<a href="#programa" data-tab="programa"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg>Programa</a>
+<a href="#diario" data-tab="diario"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Diario</a>
+<a href="#tecnicas" data-tab="tecnicas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Técnicas</a>
+<a href="#mas" data-tab="mas"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const AUDIOS=[{"f": "01-respiracion-4-7-8.mp3", "t": "Respiración 4-7-8 guiada", "min": 5.5}, {"f": "02-relajacion-muscular.mp3", "t": "Relajación muscular progresiva", "min": 8.2}, {"f": "03-escaneo-corporal.mp3", "t": "Escaneo corporal para dormir", "min": 9.9}, {"f": "04-bosque-de-noche.mp3", "t": "Visualización: el bosque de noche", "min": 6.6}, {"f": "05-playa-y-olas.mp3", "t": "Visualización: la playa y las olas", "min": 6.3}, {"f": "06-cabana-bajo-la-lluvia.mp3", "t": "Visualización: la cabaña bajo la lluvia", "min": 5.9}, {"f": "07-escalera-de-10-a-1.mp3", "t": "Cuenta atrás: la escalera de diez escalones", "min": 6.6}, {"f": "08-soltar-el-dia.mp3", "t": "Soltar el día: cierre mental", "min": 6.1}, {"f": "09-despertar-de-madrugada.mp3", "t": "SOS: me he despertado de madrugada", "min": 6.0}, {"f": "10-barajar-palabras-y-lago.mp3", "t": "Barajar palabras y el lago en calma", "min": 8.3}];
+
+const SEMANAS=[
+{n:1,t:'Control de estímulos',d:'Reeducar la relación entre tu cama y el sueño.'},
+{n:2,t:'Ventana de sueño',d:'Ajustar con suavidad el tiempo en cama al sueño real.'},
+{n:3,t:'Luz y horarios',d:'Anclar tu reloj biológico con luz y regularidad.'},
+{n:4,t:'Cafeína, alcohol y cena',d:'Lo que entra en tu cuerpo por la tarde-noche.'},
+{n:5,t:'La cama es para dormir',d:'Quitar de la cama todo lo que no sea sueño.'},
+{n:6,t:'Mente en bucle',d:'Cuaderno de preocupaciones y reestructuración.'},
+{n:7,t:'Relajación',d:'Entrenar el cuerpo para bajar de revoluciones.'},
+{n:8,t:'Prevención de recaídas',d:'Consolidar y preparar las malas rachas.'}];
+// cada día: [título, lección, tarea]
+const DIAS=[
+// SEMANA 1
+['Empieza con el diario','Antes de cambiar nada hay que medir. El diario de sueño te da datos reales: a veces dormimos más de lo que creemos y otras menos. Rellenarlo cada mañana tarda un minuto.','Rellena el diario de sueño esta mañana y hazlo cada día del programa.'],
+['Cómo funciona el sueño','El sueño depende de dos fuerzas: la presión de sueño (cuanto más rato llevas despierta, más sueño acumulas) y el reloj biológico (que marca cuándo toca estar alerta o dormir). El insomnio suele aparecer cuando las desajustamos, por ejemplo con siestas largas o horarios caóticos.','Anota hoy a qué hora te sientes más espabilada y a qué hora con más sueño natural.'],
+['La cama, un lugar para dormir','Si pasas mucho rato despierta en la cama, el cerebro aprende a asociarla con estar alerta y frustrada. Es un aprendizaje, y por tanto se puede revertir.','Hoy usa la cama solo para dormir (y para el sexo). Nada de móvil, tele ni trabajo en ella.'],
+['Regla de los 20 minutos','Si no te duermes en unos 20 minutos (sin mirar el reloj: lo notas por sensación), levántate. Salir de la cama rompe la asociación entre cama y desvelo.','Prepara un rincón con luz tenue y una actividad tranquila (leer papel, tejer, escuchar una música suave) para las noches en que te levantes.'],
+['Acostarte solo con sueño','Acostarte porque «ya es la hora» sin tener sueño suele alargar el desvelo. Distingue entre cansancio (cuerpo pesado) y sueño (párpados que caen, cabeceo).','Esta noche espera a tener sueño real antes de meterte en la cama, sin pasar de tu hora límite.'],
+['Hora de levantarte fija','La hora de levantarte es el ancla más potente de tu reloj interno. Incluso después de una mala noche, levantarte a la misma hora todos los días fortalece el sueño de la siguiente.','Elige una hora de levantarte y mantenla los 7 días de la semana, también el fin de semana.'],
+['Repaso de la semana 1','Esta semana has aplicado control de estímulos: cama solo para dormir, salir si no hay sueño, hora fija al levantarte. Las primeras noches pueden ser peores; es normal y suele mejorar en 1-2 semanas.','Revisa tu diario: ¿cuántas noches cumpliste la regla? Anota qué te costó más.'],
+// SEMANA 2
+['Qué es la ventana de sueño','La ventana de sueño es el tiempo que pasas en la cama. Si estás 9 horas en cama pero duermes 6, esas 3 horas son tiempo despierta y fragmentan el sueño. Se trata de ajustar la ventana poco a poco al sueño que realmente tienes.','Calcula la media de horas dormidas de tu diario de los últimos 7 días.'],
+['Tu ventana inicial','Con tu media de sueño real defines una ventana de partida, sin bajar nunca de 6 horas. Es una compresión suave, no un castigo. La app te la calcula con tu diario.','Entra en el Diario, mira la ventana recomendada y apunta tu hora de acostarte y de levantarte.'],
+['La eficiencia del sueño','Eficiencia = tiempo dormido / tiempo en cama x 100. Por encima del 85-90 % es una buena señal. Es el número que guía los ajustes semanales.','Mira tu eficiencia de la semana en el Diario.'],
+['Qué hacer durante la noche','Con una ventana más ajustada, quizá notes más sueño durante el día. Es temporal. Evita conducir si estás muy somnolienta y no te eches siestas largas.','Si te adormilas por la tarde, levántate, camina 5 minutos o sal a la luz natural.'],
+['Siestas con cabeza','Una siesta larga o tardía te quita presión de sueño para la noche. Si la necesitas, que sea antes de las 15:00 y de 20 minutos como máximo.','Hoy no te eches siesta, o limítala a 20 minutos antes de las 15:00.'],
+['Constancia aunque no apetezca','Los primeros días de ventana ajustada son los más difíciles. La regularidad es lo que funciona: no la rompas por una mala noche.','Cumple tu hora de acostarte (no antes) y de levantarte, incluso hoy.'],
+['Repaso y ajuste semanal','Cada semana revisas la eficiencia: si es ≥ 90 %, amplías 15 minutos; si es < 85 %, reduces 15 minutos; entre medias, mantienes. Nunca por debajo de 6 horas en cama.','Mira la recomendación de la app y aplícala desde mañana.'],
+// SEMANA 3
+['Tu reloj biológico','Tu cerebro tiene un reloj de casi 24 horas que se sincroniza sobre todo con la luz. Si la luz y los horarios son irregulares, el reloj se desajusta, igual que un jet lag sin viajar.','Anota a qué hora recibes luz natural por primera vez cada día.'],
+['Luz por la mañana','La luz natural de la mañana (aunque esté nublado) avisa al cerebro de que empieza el día y adelanta el reloj. Cuanto antes la recibas, mejor llegará el sueño por la noche.','Sal a la calle o asómate a la ventana 15-30 minutos dentro de la primera hora tras levantarte.'],
+['Luz tenue por la noche','Las luces intensas y las pantallas en las dos horas previas retrasan la señal de «ya es de noche». Una luz cálida y baja ayuda.','Esta noche baja la intensidad de las luces de casa 1-2 horas antes de acostarte.'],
+['Pantallas y sueño','Las pantallas no solo emiten luz: también estimulan tu mente con contenido. El problema es doble. Cuanto más tarde, peor.','Apaga pantallas 45-60 minutos antes de acostarte o usa modo noche y brillo mínimo si es inevitable.'],
+['Horarios de comidas','Comer a horas regulares también ayuda a tu reloj. Una cena muy tardía o muy pesada puede fragmentar el sueño.','Fija una hora de cena razonable (idealmente 2-3 horas antes de acostarte) y mantenla.'],
+['Ejercicio y sueño','La actividad física regular mejora la profundidad del sueño. Mejor por la mañana o por la tarde; intensidad alta cerca de la hora de dormir puede activarte.','Haz hoy 30 minutos de actividad moderada (caminar a buen paso es suficiente).'],
+['Repaso de la semana 3','Luz de mañana, luz baja por la noche, horarios fijos de levantarte, comer y moverte. Son tus anclas diarias.','Revisa el diario: ¿notas que te duermes más rápido? Aplica el ajuste de ventana semanal.'],
+// SEMANA 4
+['Cafeína: cuánto dura','La cafeína tarda unas 5-6 horas en reducirse a la mitad en el cuerpo, y puede afectar al sueño profundo aunque te duermas. Hay mucha variación entre personas.','Usa la calculadora de hora límite de cafeína y anótala.'],
+['Fuentes ocultas de cafeína','Café, té, cola, bebidas energéticas, chocolate negro y algunos analgésicos combinados llevan cafeína. Revisa etiquetas.','Haz una lista de todo lo que tomas con cafeína en un día normal.'],
+['Alcohol: el falso aliado','El alcohol puede ayudar a dormirse pero fragmenta el sueño de la segunda mitad de la noche y reduce su calidad. Evítalo cerca de la hora de dormir.','Esta noche no tomes alcohol y observa cómo duermes.'],
+['La cena','Cenar ligera y con tiempo mejora el descanso. Una cena copiosa, picante o con mucha grasa puede provocar reflujo y despertares; ir a dormir con hambre también molesta.','Prueba una de las cenas ligeras de la sección Cenar y anota cómo te sienta.'],
+['Líquidos y nicturia','Beber mucho líquido justo antes de acostarte puede provocar despertares para ir al baño. Hidrátate durante el día y reduce por la noche.','Concentra la hidratación antes de las 19:00 y toma solo sorbos después.'],
+['Tabaco y estimulantes','La nicotina es un estimulante: fumar cerca de la hora de dormir o al despertarte de madrugada complica el sueño. Si quieres dejarlo, consúltalo con tu médico.','Si fumas, no lo hagas en las 2 horas previas a acostarte.'],
+['Repaso de la semana 4','Cafeína con límite, poco alcohol, cena ligera y a tiempo. Es una de las semanas con más efecto visible.','Revisa tu diario y aplica el ajuste semanal de la ventana.'],
+// SEMANA 5
+['Cama = dormir','Si en la cama trabajas, ves series, discutes o rumias, el cerebro aprende que ahí se está alerta. Se trata de volver a asociarla con calma y sueño.','Retira de la cama el móvil, el portátil y la tele durante todo el programa.'],
+['El reloj fuera de la vista','Mirar la hora de madrugada aumenta la ansiedad por calcular cuánto te queda. Mejor no saberlo.','Gira o aleja el reloj y el móvil para que no veas la hora de noche.'],
+['El ritual de desconexión','Un ritual de 30-60 minutos con los mismos pasos cada noche funciona como señal de que el día se cierra. Es una pista para tu cerebro.','Diseña tu rutina en la sección Rutina y empieza a usarla esta noche.'],
+['Temperatura y entorno','El cuerpo necesita bajar su temperatura central para dormir. Un dormitorio fresco (unos 17-19 °C), oscuro y silencioso favorece el sueño.','Haz hoy la mitad del checklist del dormitorio.'],
+['El colchón y la almohada','Si te duele algo al despertar o notas calor, tu colchón o almohada podrían no ser adecuados. No hace falta gastar: a veces una buena ropa de cama transpirable ayuda.','Completa el resto del checklist del dormitorio.'],
+['Compañía y mascotas','Las parejas con ronquidos o las mascotas en la cama pueden fragmentar el sueño. Cada caso se resuelve distinto: tapones, camas separadas temporalmente, etc.','Si algo en tu entorno te interrumpe, anota una solución y pruébala esta noche.'],
+['Repaso de la semana 5','La cama vuelve a ser sinónimo de sueño, y tu dormitorio, un refugio.','Revisa el diario, aplica el ajuste de ventana y celebra lo conseguido.'],
+// SEMANA 6
+['Por qué la mente no para','En la cama, sin distracciones, la mente aprovecha para repasar preocupaciones. Luchar contra los pensamientos los refuerza.','Anota los 3 pensamientos que más te visitan por la noche.'],
+['Cuaderno de preocupaciones','Dedica 15-20 minutos a media tarde a escribir tus preocupaciones y el primer paso para cada una. Así, por la noche, puedes decir: ya lo apunté, mañana lo veo.','Haz hoy tu cita de preocupaciones, 15 minutos, lejos de la cama.'],
+['Reestructuración: el pensamiento catastrófico','Pensamientos como «si no duermo, mañana será un desastre» aumentan la tensión. Pregúntate: ¿es seguro?, ¿qué pasó otras veces?, ¿qué le diría a una amiga?','Escribe 2 pensamientos sobre el sueño y una versión más realista de cada uno.'],
+['Expectativas realistas sobre el sueño','Dormir 8 horas no es una obligación. Muchas personas funcionan bien con 6-7. Las noches malas ocasionales son normales y no tienen por qué dañarte.','Escribe cuántas horas te hacen sentir bien de día, no cuántas «deberías» dormir.'],
+['Dejar de intentar dormirse','Esforzarte en dormir activa el sistema de alerta. El sueño llega cuando dejas de buscarlo. La intención paradójica (intentar quedarte despierta con los ojos cerrados y relajada) puede ayudar.','Esta noche, en lugar de intentar dormirte, solo descansa con los ojos cerrados.'],
+['Técnica de barajar palabras','Se trata de ocupar la mente con imágenes neutras, no con pensamientos útiles. Elige una palabra y, por cada letra, piensa en palabras sin relación.','Prueba la técnica de barajar palabras de la sección Técnicas o el audio 10.'],
+['Repaso de la semana 6','Tienes tres herramientas: cuaderno de preocupaciones, reestructuración y distracción neutra.','Revisa el diario y aplica el ajuste de ventana.'],
+// SEMANA 7
+['El cuerpo en alerta','La tensión muscular y la respiración rápida mantienen el cuerpo en alerta. Entrenar la relajación en horas tranquilas la hace más accesible de noche.','Practica 4 ciclos de respiración 4-7-8 o de respiración 5-5 hoy a media tarde.'],
+['Relajación muscular progresiva','Tensar y soltar grupos musculares enseña a notar y liberar la tensión. Con la práctica, solo con recordar la sensación bastará.','Haz la relajación muscular progresiva (técnica o audio 02) antes de dormir.'],
+['Escaneo corporal','Observar el cuerpo sin cambiar nada entrena la atención y calma la mente. No es un examen: es una exploración amable.','Haz el escaneo corporal (técnica o audio 03).'],
+['Visualización','Imaginar un lugar tranquilo con todos los sentidos ocupa la mente y tranquiliza el cuerpo. Prueba varias y quédate con las que mejor te funcionen.','Prueba una visualización (audios 04-06) esta noche.'],
+['Respiración que calma','Alargar la exhalación activa el sistema parasimpático. Respiraciones de 5 segundos de entrada y 5 de salida o el suspiro fisiológico son recursos rápidos.','Practica el suspiro fisiológico (dos inspiraciones por la nariz, una espiración larga) tres veces hoy.'],
+['Elige tu kit','No hace falta hacerlo todo. Elige 2-3 técnicas que te gusten y úsalas como herramienta habitual.','Escribe tu kit personal de técnicas en las notas de la sección Técnicas.'],
+['Repaso de la semana 7','Tienes el cuerpo y la mente entrenados en relajación.','Revisa el diario y aplica el ajuste de ventana.'],
+// SEMANA 8
+['Qué ha cambiado','Compara tus datos de la semana 1 con los de ahora: tiempo para dormirte, despertares, eficiencia, calidad. Los cambios pueden ser graduales.','Mira la gráfica del Diario y anota 3 mejoras, por pequeñas que sean.'],
+['Qué te ha funcionado','No todo funciona igual en todas las personas. Identifica las 3 prácticas que más te han ayudado y manténlas.','Haz una lista de tus 3 prácticas imprescindibles.'],
+['Las malas noches pasarán','Es normal que de vez en cuando haya una mala noche, por estrés, enfermedad o viajes. No son una recaída. Lo que mantiene el insomnio es la reacción a esas noches.','Escribe qué te dirás a ti misma la próxima vez que duermas mal.'],
+['Plan antirrecaída','Define de antemano qué harás si vuelves a dormir mal varias noches: volver a la ventana de sueño, reforzar control de estímulos, revisar cafeína.','Rellena tu plan antirrecaída en Mantenimiento.'],
+['Situaciones de riesgo','Viajes, cambios de turno, duelos, estrés laboral. Prepáralas con antelación.','Anota 3 situaciones que pueden desajustar tu sueño y qué harás en cada una.'],
+['Cuándo pedir ayuda','Si hay ronquidos fuertes, pausas respiratorias o insomnio de más de 3 meses con malestar, consulta con tu médico. Esta app no sustituye una valoración clínica.','Revisa el aviso de salud al final de Inicio y anota si algo te aplica.'],
+['Graduación y primera revisión','Has completado las 8 semanas. A partir de ahora empieza la fase de mantenimiento: una revisión al mes durante 12 meses.','Marca la fecha de tu primera revisión mensual en el calendario.']
+];
+const MESES=[
+['Mes 1: consolidar','Revisa tu eficiencia media y la hora fija de levantarte. ¿Sigues usando la luz de mañana?','Mantén tus 3 prácticas imprescindibles y revisa el diario una semana completa.'],
+['Mes 2: cafeína y alcohol','Comprueba si has vuelto a hábitos antiguos con la cafeína o el alcohol.','Repite la calculadora de cafeína y revisa tu consumo real.'],
+['Mes 3: dormitorio','Repasa el checklist del dormitorio: temperatura, luz, ruido, ropa de cama.','Repite el checklist y arregla 2 puntos pendientes.'],
+['Mes 4: el estrés','El estrés es el disparador más habitual de las recaídas. Revisa tu cuaderno de preocupaciones.','Haz una semana de cuaderno de preocupaciones diario.'],
+['Mes 5: movimiento','Comprueba que sigues activa. La actividad regular protege el sueño.','Planifica 3 sesiones de actividad moderada por semana.'],
+['Mes 6: media vuelta','Medio año: compara tus datos con los de las semanas 1 y 8.','Anota los cambios y recompénsate con algo que no sea comida ni alcohol.'],
+['Mes 7: viajes y vacaciones','Los viajes y las vacaciones desajustan horarios. Prepara un plan de luz y horarios.','Fija una hora de levantarte flexible (±1 h) en vacaciones, no más.'],
+['Mes 8: pantallas','Revisa la regla de pantallas y el ritual de desconexión.','Renueva tu ritual en la sección Rutina.'],
+['Mes 9: cambios de estación','Los cambios de hora y de luz pueden notarse. Refuerza la luz de mañana.','Sal a la luz natural cada mañana de esta semana.'],
+['Mes 10: cuerpo y mente','Revisa las técnicas de relajación que usas. Prueba alguna nueva de la biblioteca.','Prueba 3 técnicas nuevas esta semana.'],
+['Mes 11: antes del cierre','Repasa tu plan antirrecaída y actualízalo con lo aprendido.','Reescribe tu plan antirrecaída con tus palabras.'],
+['Mes 12: un año','Has mantenido el cambio durante un año. Celebra y planifica los próximos meses con las prácticas que ya son tuyas.','Escribe una carta a tu yo del año que viene con lo que te funciona.']];
+const ANTIRRECAIDA=[
+'Una mala noche no es una recaída. Una racha de 1-2 semanas con noches claramente peores, sí es una señal para actuar.',
+'Paso 1: vuelve a la hora fija de levantarte, cada día sin excepción.',
+'Paso 2: revisa tu diario 7 días y calcula la eficiencia; aplica la regla de la ventana de sueño (nunca por debajo de 6 h).',
+'Paso 3: vuelve al control de estímulos: cama solo para dormir, sal si no te duermes en unos 20 minutos.',
+'Paso 4: revisa cafeína, alcohol, cena y pantallas de la tarde-noche.',
+'Paso 5: retoma el cuaderno de preocupaciones y una técnica de relajación diaria.',
+'Si tras 2-3 semanas no mejora, o si hay ronquidos fuertes, pausas respiratorias o malestar significativo, consulta con tu médico.'];
+
+// Cada técnica: id, cat, n (nombre), min (duración aprox), d (para qué), art (ilustración), y o bien resp:[in,ret,out,ret2,ciclos] o pasos:[[texto,seg],...]
+const T_CATS={resp:'Respiración',rel:'Relajación del cuerpo',vis:'Visualizaciones',cog:'Mente y pensamientos'};
+const TECNICAS=[
+{id:'r478',cat:'resp',n:'Respiración 4-7-8',d:'Inspira 4, sostén 7, espira 8. La salida larga calma el cuerpo.',art:'luna',resp:[4,7,8,0,6]},
+{id:'rcaja',cat:'resp',n:'Respiración en caja',d:'Cuatro tiempos iguales: inspira, sostén, espira, sostén. Regula y centra.',art:'caja',resp:[4,4,4,4,6]},
+{id:'r55',cat:'resp',n:'Respiración coherente 5-5',d:'Cinco segundos dentro, cinco fuera. Ritmo suave y constante.',art:'olas',resp:[5,0,5,0,10]},
+{id:'rsusp',cat:'resp',n:'Suspiro fisiológico',d:'Dos inspiraciones por la nariz y una espiración larga por la boca. Alivio rápido.',art:'nube',resp:[2,1,1,0,0],special:'susp'},
+{id:'rabd',cat:'resp',n:'Respiración abdominal 4-6',d:'Mano en la tripa; inspira 4 hinchándola, espira 6 soltándola.',art:'luna',resp:[4,0,6,0,10]},
+{id:'rnasal',cat:'resp',n:'Respiración alterna',d:'Inspira por una fosa y espira por la otra para equilibrar y centrar la atención.',art:'caja',pasos:[['Siéntate o túmbate con la espalda cómoda. Cierra los ojos.',10],['Tapa la fosa derecha con el pulgar. Inspira por la izquierda contando 4.',8],['Tapa ambas fosas un instante.',3],['Suelta la derecha y espira por ella contando 6.',8],['Inspira por la derecha contando 4.',8],['Tapa ambas un instante y espira por la izquierda contando 6.',10],['Repite el ciclo a tu ritmo, alternando.',60],['Termina con tres respiraciones naturales.',20]]},
+{id:'mpr',cat:'rel',n:'Relajación muscular progresiva',d:'Tensa y suelta cada grupo muscular, de pies a cara.',art:'cuerpo',pasos:[['Tumbada, respira hondo dos veces.',10],['Pies: encoge los dedos y tensa 5 segundos.',6],['Suelta del todo. Nota el contraste.',10],['Piernas y muslos: tensa suavemente.',6],['Suelta.',10],['Abdomen y glúteos: tensa.',6],['Suelta.',10],['Manos y brazos: aprieta los puños.',6],['Suelta.',10],['Hombros hacia las orejas.',6],['Suelta de golpe.',10],['Cara: frente, ojos y mandíbula.',6],['Suelta. Frente lisa, mandíbula floja.',12],['Recorre mentalmente el cuerpo y suelta lo que quede.',30]]},
+{id:'escaneo',cat:'rel',n:'Escaneo corporal',d:'Recorre el cuerpo con atención amable, sin cambiar nada.',art:'cuerpo',pasos:[['Tumbada, ojos cerrados. Respira con naturalidad.',10],['Atención a los pies: calor, frío, contacto.',15],['Pantorrillas y rodillas.',15],['Muslos y caderas.',15],['Abdomen: sube y baja como una ola.',15],['Pecho y espalda.',15],['Manos y brazos.',15],['Hombros, cuello y mandíbula.',15],['Cara y frente.',15],['Todo el cuerpo a la vez, pesado y quieto.',30]]},
+{id:'mandibula',cat:'rel',n:'Soltar mandíbula y cara',d:'Mini-relajación de 2 minutos para la tensión que se acumula en la cara.',art:'cuerpo',pasos:[['Separa los dientes y deja que la lengua descanse en el paladar.',10],['Relaja los labios. Suelta las mejillas.',10],['Relaja los ojos, como si los hundieras hacia dentro.',10],['Alisa la frente y el entrecejo.',10],['Respira lento y nota la cara blanda.',40]]},
+{id:'manos',cat:'rel',n:'Manos pesadas y cálidas',d:'Autosugestión suave para calentar y aflojar manos y brazos.',art:'cuerpo',pasos:[['Apoya las manos abiertas sobre las piernas o la cama.',8],['Piensa: mis manos pesan.',20],['Piensa: mis manos están cálidas.',20],['Extiende la sensación a los antebrazos.',20],['Y a los brazos enteros: pesados y cálidos.',30],['Respira lento y quédate así.',30]]},
+{id:'v-bosque',cat:'vis',n:'El bosque de noche',d:'Un paseo imaginario por un sendero tranquilo hasta un claro con estrellas.',art:'bosque',audio:'04-bosque-de-noche.mp3',pasos:[['Cierra los ojos. Estás al inicio de un sendero de tierra, al anochecer.',15],['Huele a pino y a tierra húmeda. Caminas despacio.',20],['Arriba, las copas se mecen con la brisa.',20],['Oyes un arroyo a lo lejos, constante y amable.',20],['Llegas a un claro. Hay una manta cálida sobre la hierba.',20],['Te tumbas. Entre las ramas, estrellas que parpadean con calma.',25],['Respiras el aire fresco. Todo el cuerpo pesa más.',25],['Dejas que los pensamientos floten arroyo abajo.',40]]},
+{id:'v-playa',cat:'vis',n:'La playa y las olas',d:'Acompasa tu respiración con las olas al atardecer.',art:'olas',audio:'05-playa-y-olas.mp3',pasos:[['Imagina una playa tranquila al final de la tarde.',15],['La arena está tibia y fina bajo tus pies.',20],['Te tumbas sobre una toalla grande. El cielo pasa del naranja al azul.',20],['Con cada ola que llega, inspiras.',20],['Con cada ola que se retira, sueltas el aire.',25],['Cada preocupación es un grano de arena; la ola se lleva algunos.',30],['Sale la primera estrella. Todo en calma.',40]]},
+{id:'v-lluvia',cat:'vis',n:'La cabaña bajo la lluvia',d:'Calor de chimenea y lluvia suave sobre un tejado de madera.',art:'lluvia',audio:'06-cabana-bajo-la-lluvia.mp3',pasos:[['Estás en una cabaña de madera. Fuera llueve suavemente.',15],['Oyes las gotas en el tejado, un tamborileo lento.',20],['En la chimenea crepita un fuego pequeño. La luz baila.',20],['Estás envuelta en una manta gruesa.',20],['Cada gota que cae es un pensamiento que se apaga.',30],['Te acuestas en una cama mullida. La lluvia es una nana.',40]]},
+{id:'v-escalera',cat:'vis',n:'Escalera de 10 a 1',d:'Baja diez peldaños y relájate un poco más con cada uno.',art:'escalera',audio:'07-escalera-de-10-a-1.mp3',pasos:[['Diez. En lo alto de una escalera cálida. Hombros sueltos.',10],['Nueve. La frente se alisa.',10],['Ocho. La mandíbula se afloja.',10],['Siete. Los brazos pesan.',10],['Seis. La respiración se vuelve lenta.',10],['Cinco. El pecho se ablanda.',10],['Cuatro. El abdomen se suelta.',10],['Tres. Las piernas pesan como plomo.',10],['Dos. Los pies se hunden en el colchón.',10],['Uno. Llegas abajo. Una cama te espera.',20]]},
+{id:'v-lago',cat:'vis',n:'El lago en calma',d:'Cada pensamiento es una piedra que forma un círculo y se hunde.',art:'lago',audio:'10-barajar-palabras-y-lago.mp3',pasos:[['Piensa en un lago de montaña al amanecer.',15],['El agua está quieta como un espejo.',20],['Un pensamiento es una piedra: cae, forma un círculo y se hunde.',25],['El círculo se hace grande, tenue y desaparece.',25],['El lago vuelve a estar liso. Otra piedra, otro círculo.',30],['Tu mente es ese lago: quieta, honda, serena.',40]]},
+{id:'v-jardin',cat:'vis',n:'El jardín de globos',d:'Suelta cada preocupación atada a un globo que se aleja.',art:'globos',pasos:[['Estás en un jardín al atardecer. Hay globos de colores.',15],['Piensa en una preocupación y átala a un globo.',20],['Suéltalo. Míralo subir despacio.',20],['Otra preocupación, otro globo.',20],['Los globos se hacen pequeños y se pierden entre las nubes.',25],['Quedas ligera, con el cielo despejado.',35]]},
+{id:'v-nubes',cat:'vis',n:'Nubes que pasan',d:'Observa tus pensamientos como nubes, sin agarrarlos.',art:'nube',audio:'08-soltar-el-dia.mp3',pasos:[['Imagina un cielo amplio y azul.',15],['Cada pensamiento es una nube.',20],['Obsérvala llegar, sin empujarla ni retenerla.',25],['Pasa y se va. Llega otra.',25],['Tú eres el cielo, no la nube.',40]]},
+{id:'barajar',cat:'cog',n:'Barajar palabras',d:'Ocupa la mente con imágenes neutras: elige una palabra y piensa una palabra por cada letra.',art:'cartas',pasos:[['Elige una palabra de 5-6 letras sin carga emocional (por ejemplo, PALOMA).',15],['Con la primera letra, piensa una palabra y visualízala: PELOTA.',20],['Con la segunda: ÁRBOL. Imagínalo con detalle.',20],['Con la tercera: LUNA. Siente la imagen.',20],['Sigue con el resto de letras, sin prisa y sin repetir.',60],['Si te quedas sin ideas, cambia de palabra. No es una prueba.',60]]},
+{id:'preocup',cat:'cog',n:'Aparcar la preocupación',d:'Cuando aparece un pensamiento pendiente, lo apuntas mentalmente y lo dejas para mañana.',art:'libreta',pasos:[['Nombra el pensamiento: «estoy pensando en...».',15],['Dile: «te anoto, mañana lo atiendo».',15],['Imagina que lo escribes en una libreta y la cierras.',20],['Vuelve a la respiración lenta.',40],['Si vuelve, repite sin enfadarte. Es normal que vuelva.',40]]},
+{id:'reest',cat:'cog',n:'Reestructuración rápida',d:'Cambia el pensamiento catastrófico por uno más realista.',art:'libreta',pasos:[['Identifica el pensamiento: «si no duermo, mañana será un desastre».',20],['Pregúntate: ¿es seguro? ¿qué pasó otras veces?',25],['¿Qué le diría a una amiga en mi situación?',25],['Reformula: «una noche mala es incómoda, pero puedo con el día».',30],['Respira lento. Suelta el pensamiento.',40]]},
+{id:'paradoj',cat:'cog',n:'Intención paradójica',d:'Intenta quedarte despierta, relajada y con los ojos cerrados; quitas presión de dormirte.',art:'luna',pasos:[['Tumbada, ojos cerrados. Tu tarea ahora es quedarte despierta, tranquila.',15],['No hay nada que lograr. Solo estar.',25],['Si vienen pensamientos, déjalos pasar sin pelear.',40],['Nota el peso del cuerpo. No tienes que dormirte.',60]]},
+{id:'sentidos',cat:'cog',n:'5-4-3-2-1 sentidos',d:'Ancla la atención en el presente con los sentidos.',art:'nube',pasos:[['Nombra mentalmente 5 cosas que sientes en el cuerpo (sábana, peso, temperatura...).',30],['4 sonidos que oigas, aunque sean muy tenues.',25],['3 sensaciones de contacto: almohada, manta, colchón.',25],['2 olores que puedas notar.',20],['1 sabor en la boca. Respira.',20]]},
+{id:'contar',cat:'cog',n:'Cuenta atrás de 3 en 3',d:'Un cálculo sencillo y monótono que ocupa la mente sin emocionarla.',art:'cartas',pasos:[['Empieza en 300 y resta de 3 en 3, mentalmente: 297, 294...',60],['Si pierdes la cuenta, empieza de nuevo desde otro número.',60],['Hazlo despacio, con voz mental suave.',60]]},
+{id:'gratitud',cat:'cog',n:'Alfabeto de gratitud',d:'Recorre el abecedario pensando en cosas agradables.',art:'globos',pasos:[['Con la A, piensa en algo agradable de tu vida: abrazo, agua, abuela...',20],['Con la B... y sigue letra a letra.',60],['Disfruta cada imagen un momento antes de pasar a la siguiente.',60],['Si te duermes antes de llegar a la Z, perfecto.',40]]}
+];
+
+const PERFILES=[
+{id:'madres',n:'Madres con bebés y niños pequeños',art:'cuna',intro:'Dormir de forma fragmentada es parte de la crianza de los primeros años. No se trata de dormir ocho horas seguidas, sino de proteger el sueño total y recuperar sueño en cuanto se pueda.',
+consejos:['Duerme cuando duerma el bebé al menos una vez al día: una siesta de 20-30 minutos vale más que fregar los platos.','Reparte las noches con tu pareja o apoyo: un bloque de 4-5 horas seguidas protegido para cada uno.','Prepara los biberones, pañales y ropa antes de acostarte para reducir el tiempo despierta de madrugada.','En las tomas nocturnas usa luz tenue y cálida, nunca la luz del techo, y evita mirar el móvil.','No te exijas la ventana de sueño estricta: prioriza una hora de levantarte flexible y la luz de mañana.','Evita la cafeína a partir del mediodía; en esta etapa su efecto sobre el sueño ligero es más notorio.','Después de cada despertar, haz 4 respiraciones lentas (inspira 4, espira 6) antes de volver a la cama.','Pide ayuda concreta: una tarde libre a la semana para dormir, no para hacer recados.','Mantén una rutina corta de 15 minutos antes de acostarte, aunque no puedas hacer la completa.','Si te despiertas sin que el bebé te necesite, no mires la hora: usa el escaneo corporal.','Cuando el niño sea mayor, ayuda a que tenga horarios regulares: su sueño estable es el tuyo.','Si tienes tristeza intensa, ansiedad o ánimo bajo prolongados tras el parto, habla con tu médico o matrona.'],
+plan:['Semana 1: protege un bloque de 4 h para ti y una siesta corta diaria.','Semana 2: luz de mañana 15 minutos con el bebé en paseo.','Semana 3: rutina corta de 15 minutos y respiración 4-6 tras cada toma.','Semana 4: revisa cafeína, cena y distribución de turnos con tu pareja.']},
+{id:'mayores',n:'Personas mayores',art:'sol',intro:'Con la edad el sueño se vuelve más ligero y más temprano. Es normal despertarse algo más, pero hay mucho margen para dormir mejor con luz, movimiento y horarios.',
+consejos:['Sal a la luz natural cada mañana al menos 30 minutos: es el mejor regulador del reloj biológico.','Camina o haz ejercicio suave a diario, mejor por la mañana o primera hora de la tarde.','Limita la siesta a 20-30 minutos antes de las 15:00; una siesta larga roba sueño nocturno.','Cena ligera y pronto; evita acostarte con hambre o con la tripa muy llena.','Reduce líquidos por la noche y ve al baño justo antes de acostarte para disminuir despertares.','Deja una luz baja de camino al baño para evitar caídas y no despertarte del todo.','Evita el café después del mediodía y la copa de la noche: el alcohol fragmenta el sueño.','Mantén horarios fijos de levantarte y de comidas, también los fines de semana.','Si te acuestas muy temprano y te despiertas de madrugada, retrasa un poco la hora de acostarte.','Practica la relajación muscular o el escaneo corporal por la noche; son suaves y sin esfuerzo.','Mantén actividad social y propósito durante el día: aburrirse y dormitar en el sofá resta sueño de noche.','Consulta con tu médico si tomas varios medicamentos y notas cambios en el sueño, o si hay ronquidos fuertes con pausas.'],
+plan:['Semana 1: luz de mañana y hora fija de levantarte.','Semana 2: paseo diario y siesta limitada.','Semana 3: cena ligera, líquidos controlados y luz de camino al baño.','Semana 4: relajación nocturna y revisión del diario.']},
+{id:'oficina',n:'Trabajo de oficina y pantallas',art:'pantalla',intro:'Muchas horas sentada, luz artificial y la mente en modo trabajo hasta el último minuto: el cuerpo no recibe la señal de que el día ha acabado.',
+consejos:['Marca una hora de fin de trabajo y cierra del todo: correo, mensajería y portátil apagados.','Haz un paseo de 15 minutos tras la jornada: sirve de «trayecto» entre trabajo y descanso.','Sal a la luz natural en el descanso de mediodía, aunque sean 10 minutos.','Tras las 21:00 baja el brillo y usa modo noche; mejor aún, apaga 45 minutos antes de acostarte.','Cargar el móvil fuera del dormitorio evita el «último vistazo» y los avisos nocturnos.','Café solo hasta primera hora de la tarde; usa la calculadora de hora límite.','Haz pausas activas cada 60-90 minutos: levántate, estira, mira lejos.','Cuaderno de preocupaciones al terminar la jornada: apunta pendientes y el primer paso para mañana.','Evita comer delante del ordenador: la cena tranquila y sin pantalla ayuda a desconectar.','Haz ejercicio regular, pero evita sesiones intensas a menos de 2 horas de acostarte.','Reserva el dormitorio para dormir: no trabajes ni respondas correos en la cama.','Practica 3 minutos de respiración 4-7-8 al cerrar el portátil: es tu interruptor de salida.'],
+plan:['Semana 1: hora de fin de trabajo y móvil fuera del dormitorio.','Semana 2: paseo de transición y luz de mediodía.','Semana 3: cuaderno de preocupaciones diario y modo noche.','Semana 4: ritual de desconexión completo y revisión del diario.']},
+{id:'turnos',n:'Turnos de noche',art:'turnos',intro:'Dormir de día va contra el reloj biológico. No se trata de hacerlo perfecto, sino de proteger al máximo el sueño con luz, siestas y cafeína bien colocadas.',
+consejos:['Usa gafas de sol al volver a casa por la mañana para que la luz no «despierte» tu reloj antes de dormir.','Haz tu dormitorio una cueva: cortinas opacas, tapones, antifaz y temperatura fresca.','Avisa a convivientes de tu horario de sueño y silencia móvil y timbre.','Toma cafeína solo en la primera mitad del turno; corta unas 6 horas antes de acostarte.','Haz una comida ligera antes de dormir; ni hambre ni empacho.','Ten una rutina de desconexión de 20-30 minutos aunque sea de día: es la señal de que toca dormir.','Una siesta preventiva de 20-30 minutos antes del primer turno de noche ayuda a mantener la alerta.','Expón tus ojos a luz brillante durante la primera parte del turno y baja la intensidad al final.','Mantén lo más regulares posible tus horarios de sueño también en los días libres.','En los días libres, haz un retorno gradual: no pases de golpe a horario diurno si vuelves pronto al turno.','Evita conducir con somnolencia: una siesta breve o un descanso antes de volver a casa pueden evitar un accidente.','Si tras un periodo largo de turnos notas cansancio extremo, mal ánimo o somnolencia peligrosa, consúltalo con tu médico.'],
+plan:['Semana 1: dormitorio cueva y gafas de sol al volver.','Semana 2: ritual de desconexión diurno y cafeína solo al inicio del turno.','Semana 3: siesta preventiva y luz brillante en el turno.','Semana 4: plan de días libres y revisión del diario.']},
+{id:'ansiedad',n:'Ansiedad y pensamientos en bucle',art:'bucle',intro:'Cuando la mente no para, el cuerpo tampoco. La clave no es forzar el silencio sino cambiar la relación con los pensamientos y calmar el cuerpo primero.',
+consejos:['Cita de preocupaciones: 15 minutos a media tarde para escribirlas y dar un primer paso a cada una.','Cuando venga un pensamiento en la cama, nómbralo («estoy pensando») y vuelve a la respiración.','Respiración 4-6 o 4-7-8 durante 3 minutos al acostarte: el cuerpo calma a la mente, no al revés.','Barajar palabras o la cuenta de 3 en 3 ocupan la mente con algo neutro.','No luches contra el pensamiento: observarlo como una nube reduce su fuerza.','Reestructura el pensamiento catastrófico: pregúntate qué es seguro y qué es probable.','Reduce la cafeína: puede intensificar la sensación de alerta y las palpitaciones.','Evita las noticias y las redes en la hora previa a dormir.','Haz actividad física regular: es uno de los mejores reguladores de la ansiedad.','Si te despiertas de madrugada con el corazón acelerado, usa la sección SOS y respira lento antes de levantarte.','Habla con alguien de confianza; compartir las preocupaciones las hace más pequeñas.','Si la ansiedad es intensa, limita tu vida diaria o dura semanas, consulta con tu médico o con un profesional de salud mental.'],
+plan:['Semana 1: cita de preocupaciones y respiración 4-6 por la noche.','Semana 2: nombrar pensamientos y barajar palabras.','Semana 3: reestructuración y reducción de cafeína.','Semana 4: relajación muscular, actividad física y revisión del diario.']}
+];
+
+// ing: [ingrediente, pasillo]  f=fruta y verdura, p=proteína, l=lácteos y huevos, d=despensa
+const CENAS=[
+{n:'Crema de calabacín con queso fresco',t:'15 min',ing:[['Calabacín','f'],['Cebolla','f'],['Queso fresco','l'],['Aceite de oliva','d']],p:'Rehoga cebolla, añade calabacín y agua, tritura y sirve con cubitos de queso fresco.'},
+{n:'Tortilla francesa con espinacas',t:'10 min',ing:[['Huevos','l'],['Espinacas','f'],['Aceite de oliva','d']],p:'Saltea las espinacas un minuto y añade el huevo batido.'},
+{n:'Pescado blanco al horno con limón',t:'20 min',ing:[['Merluza o bacalao','p'],['Limón','f'],['Perejil','f'],['Aceite de oliva','d']],p:'Hornea 15 minutos a 180 °C con limón y perejil.'},
+{n:'Ensalada templada de garbanzos y pepino',t:'10 min',ing:[['Garbanzos cocidos','d'],['Pepino','f'],['Tomate','f'],['Aceite de oliva','d']],p:'Mezcla los garbanzos con las verduras troceadas y un hilo de aceite.'},
+{n:'Yogur natural con plátano y nueces',t:'3 min',ing:[['Yogur natural','l'],['Plátano','f'],['Nueces','d']],p:'Cuartea el plátano sobre el yogur y añade nueces troceadas.'},
+{n:'Sopa de verduras con fideos finos',t:'20 min',ing:[['Puerro','f'],['Zanahoria','f'],['Fideos finos','d'],['Caldo de verduras','d']],p:'Cuece las verduras en caldo y añade los fideos al final.'},
+{n:'Pechuga de pavo a la plancha con ensalada',t:'15 min',ing:[['Pechuga de pavo','p'],['Lechuga','f'],['Tomate','f'],['Aceite de oliva','d']],p:'Plancha el pavo y acompáñalo de ensalada sencilla.'},
+{n:'Revuelto de champiñones',t:'12 min',ing:[['Champiñones','f'],['Huevos','l'],['Ajo','f']],p:'Saltea los champiñones con ajo y añade el huevo.'},
+{n:'Puré de calabaza con jengibre',t:'25 min',ing:[['Calabaza','f'],['Jengibre','f'],['Cebolla','f'],['Caldo de verduras','d']],p:'Cuece la calabaza con cebolla y jengibre y tritura.'},
+{n:'Tostada de aguacate y huevo cocido',t:'10 min',ing:[['Pan integral','d'],['Aguacate','f'],['Huevos','l']],p:'Aplasta el aguacate sobre el pan y añade huevo cocido.'},
+{n:'Salmón al vapor con brócoli',t:'15 min',ing:[['Salmón','p'],['Brócoli','f'],['Limón','f']],p:'Cuece al vapor 10 minutos y aliña con limón.'},
+{n:'Arroz blanco con verduras salteadas',t:'20 min',ing:[['Arroz','d'],['Zanahoria','f'],['Calabacín','f'],['Aceite de oliva','d']],p:'Saltea las verduras en dados y mézclalas con el arroz.'},
+{n:'Hummus con crudités',t:'10 min',ing:[['Hummus','d'],['Zanahoria','f'],['Pepino','f'],['Apio','f']],p:'Corta las verduras en bastones y moja en el hummus.'},
+{n:'Crema de puerros y patata',t:'25 min',ing:[['Puerro','f'],['Patata','f'],['Caldo de verduras','d']],p:'Cuece el puerro y la patata y tritura.'},
+{n:'Tortilla de patata ligera con ensalada',t:'25 min',ing:[['Patata','f'],['Huevos','l'],['Lechuga','f']],p:'Pocha la patata con poco aceite, cuaja la tortilla y sirve con ensalada.'},
+{n:'Gazpacho templado',t:'10 min',ing:[['Tomate','f'],['Pepino','f'],['Pimiento','f'],['Aceite de oliva','d']],p:'Tritura todo y sirve fresco, no helado.'},
+{n:'Lentejas con verduras (ligeras)',t:'20 min',ing:[['Lentejas cocidas','d'],['Zanahoria','f'],['Puerro','f']],p:'Calienta las lentejas con las verduras en caldo ligero.'},
+{n:'Pavo a la plancha con puré de coliflor',t:'20 min',ing:[['Filete de pavo','p'],['Coliflor','f']],p:'Cuece y tritura la coliflor; plancha el pavo.'},
+{n:'Bol de arroz con atún y pepino',t:'10 min',ing:[['Atún al natural','p'],['Arroz','d'],['Pepino','f']],p:'Mezcla arroz cocido con atún y pepino.'},
+{n:'Berenjena asada con queso fresco',t:'25 min',ing:[['Berenjena','f'],['Queso fresco','l'],['Aceite de oliva','d']],p:'Asa la berenjena y sirve con queso fresco.'},
+{n:'Huevos al plato con tomate',t:'15 min',ing:[['Huevos','l'],['Tomate triturado','d'],['Cebolla','f']],p:'Cuece el tomate con cebolla y cuaja el huevo encima.'},
+{n:'Ensalada de pollo desmenuzado y manzana',t:'15 min',ing:[['Pechuga de pollo','p'],['Manzana','f'],['Lechuga','f']],p:'Cuece el pollo, desmenúzalo y mézclalo con manzana y lechuga.'},
+{n:'Crema de zanahoria y naranja',t:'20 min',ing:[['Zanahoria','f'],['Naranja','f'],['Cebolla','f']],p:'Cuece la zanahoria, tritura con zumo de naranja.'},
+{n:'Sardinas al horno con tomate',t:'20 min',ing:[['Sardinas','p'],['Tomate','f'],['Aceite de oliva','d']],p:'Hornea las sardinas con rodajas de tomate.'},
+{n:'Tortitas de avena y plátano',t:'10 min',ing:[['Avena','d'],['Plátano','f'],['Huevos','l']],p:'Tritura y cocina como pequeñas tortitas en sartén.'},
+{n:'Judías verdes con patata y huevo',t:'20 min',ing:[['Judías verdes','f'],['Patata','f'],['Huevos','l']],p:'Cuece las judías y la patata y añade huevo cocido.'},
+{n:'Boniato asado con yogur',t:'30 min',ing:[['Boniato','f'],['Yogur natural','l']],p:'Hornea el boniato y sirve con una cucharada de yogur.'},
+{n:'Calabacín relleno ligero',t:'30 min',ing:[['Calabacín','f'],['Pavo picado','p'],['Cebolla','f']],p:'Vacía el calabacín, rellena con pavo y cebolla y hornea.'}
+];
+const PASILLOS={f:'Fruta y verdura',p:'Carne y pescado',l:'Lácteos y huevos',d:'Despensa'};
+const BEBIDAS=[
+{n:'Tila',d:'Infusión clásica y suave, sin cafeína.'},
+{n:'Manzanilla',d:'Aroma delicado, buena para el ritual de la noche.'},
+{n:'Melisa (toronjil)',d:'Sabor cítrico suave.'},
+{n:'Flor de azahar',d:'Aroma dulce, muy agradable antes de dormir.'},
+{n:'Rooibos',d:'Sin cafeína, de sabor suave y ligeramente dulce.'},
+{n:'Leche templada con canela',d:'Si toleras la lactosa, una taza pequeña tibia; o bebida vegetal.'},
+{n:'Infusión de jengibre y limón',d:'Cálida y reconfortante; modera el jengibre si te molesta el estómago.'},
+{n:'Infusión de hinojo y anís',d:'Aroma suave, común tras las comidas.'},
+{n:'Agua tibia con limón',d:'Sencilla y sin nada añadido.'},
+{n:'Cacao suave (solo a media tarde)',d:'Contiene algo de cafeína: no es para la hora de dormir.'}
+];
+
+const DORMITORIO=[
+['Luz','Cortinas o persianas que oscurezcan bien la habitación'],['Luz','Sin pilotos ni luces LED visibles (cúbrelos con cinta)'],['Luz','Lámpara de mesilla de luz cálida y baja'],['Luz','Antifaz a mano si entra luz de la calle'],
+['Temperatura','Habitación fresca, en torno a 17-19 °C'],['Temperatura','Ventilar 10 minutos antes de acostarte'],['Temperatura','Ropa de cama adecuada a la estación, transpirable'],['Temperatura','Pijama cómodo de tejido suave'],
+['Ruido','Ventanas que aíslen razonablemente del ruido'],['Ruido','Tapones o ruido blanco suave si hace falta'],['Ruido','Móvil en silencio o modo avión'],['Ruido','Aparatos que zumban (ventiladores, cargadores) revisados'],
+['Cama','Colchón que no te duela al despertar'],['Cama','Almohada que mantenga el cuello alineado'],['Cama','Sábanas limpias y cambiadas con regularidad'],['Cama','Cama hecha de forma que invite a acostarse'],
+['Orden','Mesilla despejada: solo lo imprescindible'],['Orden','Sin trabajo ni papeles a la vista'],['Orden','Sin tele en el dormitorio'],['Orden','Ropa del día siguiente preparada fuera'],
+['Pantallas','Móvil cargando fuera de la cama'],['Pantallas','Reloj sin luz o girado hacia otro lado'],['Pantallas','Un libro de papel en la mesilla'],
+['Calma','Aroma suave si te gusta (lavanda en sachet, sin forzar)'],['Calma','Un rincón o lista de «qué hago si me desvelo»']];
+const CRONO=[
+['Si pudieras elegir libremente, ¿a qué hora te levantarías?',['Antes de las 6:30','Entre 6:30 y 7:45','Entre 7:45 y 9:45','Entre 9:45 y 11:00','Después de las 11:00']],
+['Si pudieras elegir libremente, ¿a qué hora te acostarías?',['Antes de las 21:30','21:30-22:45','22:45-00:30','00:30-01:45','Después de las 01:45']],
+['¿Cómo te sientes los primeros 30 minutos tras despertarte?',['Muy espabilada','Bastante despierta','Algo cansada','Cansada','Muy cansada']],
+['¿A qué hora del día sientes que rindes más mentalmente?',['Primera hora de la mañana','Media mañana','Mediodía-tarde','Tarde','Noche']],
+['¿Cuánto te cuesta madrugar con despertador?',['Nada','Poco','Algo','Bastante','Muchísimo']],
+['¿A qué hora te entra sueño por la noche?',['Antes de las 21:30','21:30-22:30','22:30-00:00','00:00-01:30','Después de la 01:30']],
+['¿Cuándo prefieres hacer ejercicio intenso?',['Muy temprano','Mañana','Mediodía o tarde','Tarde-noche','Noche']],
+['¿Cuánto cambia tu horario de sueño en vacaciones?',['Casi nada','Poco, me levanto temprano','Algo','Duermo mucho más tarde','Mucho más tarde']],
+['Si tuvieras que hacer un examen importante, ¿a qué hora preferirías hacerlo?',['8:00','10:00','13:00','17:00','20:00']],
+['Te describirías como persona...',['Claramente de mañanas','Más bien de mañanas','Intermedia','Más bien de noches','Claramente de noches']]];
+const CRONO_RES=[
+[10,19,'Alondra','Rindes mejor temprano. Tu reloj interno va adelantado: acuéstate pronto, busca la luz nada más levantarte y evita las actividades estimulantes por la noche. Ventana típica: 21:30 - 5:30.'],
+[20,29,'Alondra moderada','Prefieres la mañana, sin extremos. Mantén horarios regulares y reserva las tareas exigentes para primera hora. Ventana típica: 22:30 - 6:30.'],
+[30,39,'Intermedio','Tu reloj es flexible. Lo más importante es la regularidad. Ventana típica: 23:00 - 7:00.'],
+[40,46,'Búho moderado','Tu cuerpo tiende a retrasar el sueño. Refuerza la luz de mañana y baja las luces por la noche. Ventana típica: 23:30 - 7:30.'],
+[47,50,'Búho','Tu reloj va retrasado. No te fuerces a dormir muy pronto: adelanta poco a poco 15 minutos, con luz intensa por la mañana y poca luz tras la cena.']];
+const SOS_PASOS=[
+['No mires la hora','Gira el móvil y el reloj. Calcular cuánto te queda empeora el desvelo.'],
+['Respira lento','Inspira 4 segundos, espira 6. Repítelo unas diez veces.'],
+['Suelta el cuerpo','Relaja frente, mandíbula, hombros, manos y pies, uno a uno.'],
+['Aparca el pensamiento','Si viene una preocupación: «te anoto, mañana te atiendo». Vuelve a la respiración.'],
+['Si sigues despierta, levántate','Cuando pasen unos 20 minutos y sigas muy despierta, ve a otra estancia con luz tenue.'],
+['Haz algo tranquilo','Lee en papel, escucha música suave o un audio guiado. Nada de pantallas brillantes ni comida.'],
+['Vuelve cuando tengas sueño','Regresa a la cama solo cuando notes sueño real. A la hora fija, levántate igual.']];
+const SOS_PLAN=[
+'Antes de acostarte, deja listo un rincón con luz cálida, manta, libro de papel y un audio descargado.',
+'Si te despiertas: no mires la hora, respira 4-6 durante 3 minutos y haz un escaneo corporal.',
+'Si pasan unos 20 minutos y sigues muy despierta: levántate y haz algo tranquilo con luz tenue.',
+'Vuelve a la cama solo con sueño. Mantén la hora fija de levantarte, aunque hayas dormido poco.',
+'Al día siguiente: luz de mañana, movimiento suave, cafeína solo por la mañana y siesta máx. 20 minutos antes de las 15:00.',
+'Tras 3 noches seguidas difíciles: revisa el diario, vuelve al control de estímulos y usa la ventana de sueño de la semana.',
+'Si el insomnio dura más de 3 meses con malestar, o hay ronquidos fuertes y pausas al respirar, consulta con tu médico.'];
+const ART={
+luna:'<svg viewBox="0 0 120 80"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a7a"/><stop offset="1" stop-color="#1f2a52"/></linearGradient></defs><rect width="120" height="80" fill="url(#gl)"/><circle cx="82" cy="28" r="14" fill="#f6e7c1"/><circle cx="90" cy="24" r="12" fill="#2c3868"/><g fill="#f6e7c1"><circle cx="20" cy="18" r="1.4"/><circle cx="40" cy="30" r="1"/><circle cx="58" cy="14" r="1.2"/><circle cx="30" cy="52" r="1"/><circle cx="104" cy="56" r="1.2"/></g><path d="M0 70 Q30 56 60 68 T120 62 V80 H0z" fill="#17204a"/></svg>',
+caja:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#e9eefb"/><rect x="38" y="16" width="44" height="44" rx="6" fill="none" stroke="#4a5d9a" stroke-width="3"/><circle cx="38" cy="16" r="4.5" fill="#d98a5e"/><path d="M52 38l6 6 10-12" stroke="#4a5d9a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+olas:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#f8e6cf"/><circle cx="90" cy="22" r="12" fill="#f3b27a"/><path d="M0 48 Q15 40 30 48 T60 48 T90 48 T120 48 V80H0z" fill="#8fb3d9"/><path d="M0 58 Q15 50 30 58 T60 58 T90 58 T120 58 V80H0z" fill="#5f87c4"/><path d="M0 68 Q15 60 30 68 T60 68 T90 68 T120 68 V80H0z" fill="#3e5f9f"/></svg>',
+nube:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#e6eefb"/><g fill="#fff"><ellipse cx="50" cy="44" rx="26" ry="14"/><ellipse cx="72" cy="40" rx="22" ry="13"/><ellipse cx="34" cy="48" rx="16" ry="10"/></g><ellipse cx="96" cy="18" rx="10" ry="5" fill="#b9c8ea"/></svg>',
+cuerpo:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#f4e8dc"/><circle cx="60" cy="20" r="8" fill="#4a5d9a"/><path d="M60 28v24M60 34l-14 12M60 34l14 12M60 52l-10 18M60 52l10 18" stroke="#4a5d9a" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="40" r="22" fill="none" stroke="#d98a5e" stroke-width="1.5" stroke-dasharray="3 4"/></svg>',
+bosque:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#1d2a4d"/><g fill="#f6e7c1"><circle cx="20" cy="12" r="1.2"/><circle cx="60" cy="8" r="1"/><circle cx="96" cy="18" r="1.3"/></g><g fill="#24503f"><path d="M18 70l14-34 14 34z"/><path d="M50 70l16-40 16 40z"/><path d="M84 70l12-28 12 28z"/></g><rect x="0" y="66" width="120" height="14" fill="#14301f"/></svg>',
+lluvia:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#c8d3e7"/><path d="M30 44l30-24 30 24z" fill="#8a5a3c"/><rect x="38" y="44" width="44" height="26" fill="#b27a53"/><rect x="54" y="52" width="12" height="18" fill="#f6d78c"/><g stroke="#5f7bb0" stroke-width="1.5" stroke-linecap="round"><path d="M12 8v8M30 4v8M48 10v8M72 6v8M92 10v8M108 4v8M20 22v8M62 22v8M100 24v8"/></g></svg>',
+escalera:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3d3"/><g fill="#4a5d9a"><rect x="14" y="62" width="92" height="8"/><rect x="26" y="52" width="80" height="8"/><rect x="38" y="42" width="68" height="8"/><rect x="50" y="32" width="56" height="8"/><rect x="62" y="22" width="44" height="8"/></g><circle cx="24" cy="46" r="5" fill="#d98a5e"/></svg>',
+lago:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#f9dfc2"/><path d="M0 40l20-18 18 14 22-22 24 24 16-12 20 14v40H0z" fill="#6f7fa8"/><rect y="46" width="120" height="34" fill="#a9c1df"/><g fill="none" stroke="#fff" stroke-width="1.2"><ellipse cx="60" cy="62" rx="8" ry="3"/><ellipse cx="60" cy="62" rx="16" ry="6"/><ellipse cx="60" cy="62" rx="26" ry="9" opacity=".6"/></g></svg>',
+globos:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#fdeedd"/><ellipse cx="34" cy="26" rx="10" ry="13" fill="#d98a5e"/><ellipse cx="62" cy="20" rx="10" ry="13" fill="#7f9bd0"/><ellipse cx="88" cy="30" rx="10" ry="13" fill="#e4c26a"/><g stroke="#8a7a6a" stroke-width="1" fill="none"><path d="M34 39q-4 20 10 36M62 33q4 22-6 42M88 43q-6 18-22 32"/></g></svg>',
+cartas:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#eef1f8"/><rect x="22" y="22" width="34" height="46" rx="5" fill="#fff" stroke="#4a5d9a" stroke-width="2" transform="rotate(-10 39 45)"/><rect x="62" y="16" width="34" height="46" rx="5" fill="#fff" stroke="#4a5d9a" stroke-width="2" transform="rotate(8 79 39)"/><text x="32" y="50" font-size="20" fill="#d98a5e" font-family="serif" transform="rotate(-10 39 45)">A</text><text x="72" y="44" font-size="20" fill="#4a5d9a" font-family="serif" transform="rotate(8 79 39)">Z</text></svg>',
+libreta:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#f4eadb"/><rect x="34" y="10" width="52" height="62" rx="5" fill="#fff" stroke="#8a7a6a" stroke-width="2"/><g stroke="#c9b9a2" stroke-width="2"><path d="M42 26h36M42 36h36M42 46h28"/></g><rect x="34" y="10" width="8" height="62" fill="#4a5d9a"/></svg>',
+cuna:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#fbe9dd"/><rect x="26" y="34" width="68" height="26" rx="4" fill="#fff" stroke="#8a7a6a" stroke-width="2"/><path d="M26 34V20M94 34V20M26 60v10M94 60v10" stroke="#8a7a6a" stroke-width="3"/><circle cx="54" cy="44" r="7" fill="#f3c9a8"/><path d="M62 44h28v10H62z" fill="#9fb3dd"/></svg>',
+sol:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#fdf0d6"/><circle cx="60" cy="40" r="16" fill="#f3b44a"/><g stroke="#f3b44a" stroke-width="3" stroke-linecap="round"><path d="M60 12v8M60 60v8M32 40h8M80 40h8M40 20l6 6M74 54l6 6M80 20l-6 6M46 54l-6 6"/></g></svg>',
+pantalla:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#e8eefb"/><rect x="28" y="16" width="64" height="40" rx="4" fill="#fff" stroke="#4a5d9a" stroke-width="3"/><path d="M50 66h20M60 56v10" stroke="#4a5d9a" stroke-width="3"/><circle cx="60" cy="36" r="8" fill="#d98a5e" opacity=".8"/></svg>',
+turnos:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#26335e"/><circle cx="36" cy="30" r="12" fill="#f6e7c1"/><circle cx="42" cy="26" r="10" fill="#26335e"/><circle cx="86" cy="40" r="12" fill="#f3b44a"/><path d="M0 70h120" stroke="#f6e7c1" stroke-width="1"/></svg>',
+bucle:'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe9f6"/><path d="M30 40c0-16 24-16 24 0s24 16 24 0-24-16-24 0-24 16-24 0z" fill="none" stroke="#6b5ca5" stroke-width="3"/><circle cx="90" cy="40" r="8" fill="#d98a5e"/></svg>'
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='dormir.mensasana.v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.hechos=S.hechos||{};S.meses=S.meses||{};S.diario=S.diario||{};S.cuarto=S.cuarto||{};S.cena=S.cena||{sel:[],comp:{}};S.rutina=S.rutina||{dur:45,pasos:[]};S.notas=S.notas||{};S.ant=S.ant||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hoy=()=>iso(new Date());
+const m2t=m=>{m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const t2m=t=>{const [h,m]=String(t||'').split(':').map(Number);return isNaN(h)||isNaN(m)?null:h*60+m};
+const dur=m=>{m=Math.round(m);return Math.floor(m/60)+' h '+pad(m%60)+' min'};
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const MOON='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="38" fill="#f6e7c1"/><circle cx="78" cy="48" r="34" fill="#25325f"/><g fill="#f6e7c1"><circle cx="22" cy="24" r="2"/><circle cx="96" cy="100" r="2"/></g></svg>';
+const AVISO='<div class="aviso"><b>Cuándo consultar al médico.</b> Si roncas fuerte, notas pausas al respirar o te ahogas al dormir, o si llevas más de 3 meses durmiendo mal con malestar durante el día, consúltalo con tu médico. Esta app es una guía de hábitos y no sustituye una valoración médica.</div>';
+function diaActual(){if(!S.inicio)return 0;const a=new Date(S.inicio+'T00:00'),b=new Date(hoy()+'T00:00');return Math.floor((b-a)/864e5)+1}
+function hechosN(){return Object.keys(S.hechos).filter(k=>S.hechos[k]).length}
+function semHechos(w){let c=0;for(let i=0;i<7;i++)if(S.hechos[w*7+i])c++;return c}
+// ---------- INICIO
+function vInicio(){
+ const d=diaActual(),hn=hechosN(),pct=Math.round(hn/56*100);
+ let prox=0;while(prox<56&&S.hechos[prox])prox++;
+ const hasta=prox<56?prox:null;
+ const di=hasta!=null?DIAS[hasta]:null;
+ const ult=lastEntries(7),ef=avgEf(ult);
+ return `<section class="hero"><div class="stars"><i style="left:14%;top:20%"></i><i style="left:44%;top:12%;animation-delay:1s"></i><i style="left:60%;top:60%;animation-delay:2s"></i></div><div class="moon">${MOON}</div>
+ <span class="tag" style="color:#f3d7bd">Programa de 8 semanas + 12 meses</span><h1>Duerme mejor,<br>paso a paso</h1><p>Un método basado en terapia cognitivo-conductual del insomnio e higiene del sueño. Sin trucos mágicos: hábitos que se notan.</p>
+ ${S.inicio?'':'<button class="btn amber" data-act="empezar">Empezar hoy el programa</button>'}</section>
+ <section class="card"><div class="row between"><div><span class="tag">Tu progreso</span><div class="big">${hn}<small class="muted" style="font:600 16px 'Nunito Sans'"> / 56 días</small></div></div><div style="width:46%"><div class="bar"><i style="width:${pct}%"></i></div><div class="small muted" style="margin-top:6px;text-align:right">${pct} % del programa</div></div></div></section>
+ ${di?`<a class="card" href="#dia/${hasta}"><span class="tag">${S.inicio?'Siguiente lección':'Lección 1'} · día ${hasta+1}</span><h3>${esc(di[0])}</h3><p class="muted" style="margin:6px 0 0">${esc(di[1].slice(0,120))}…</p><div class="row" style="margin-top:12px;color:var(--navy);font-weight:700">Abrir lección <span>→</span></div></a>`:`<a class="card" href="#mantenimiento"><span class="tag">Programa completado</span><h3>Sigue con el mantenimiento</h3></a>`}
+ <button class="sosbtn" data-go="sos">Me he despertado y no me duermo<small>Paso a paso y temporizador de 20 min</small></button>
+ <h2>Tu semana de sueño</h2>
+ <div class="kpis"><div class="card"><div class="big" style="font-size:26px">${ult.length?Math.round(ef)+' %':'—'}</div><small>eficiencia media</small></div><div class="card"><div class="big" style="font-size:26px">${ult.length?(avg(ult.map(e=>e.sleep))/60).toFixed(1)+' h':'—'}</div><small>dormida de media</small></div><div class="card"><div class="big" style="font-size:26px">${ult.length}</div><small>noches anotadas</small></div></div>
+ <a class="btn block" href="#diario" style="margin-top:12px">Anotar mi noche</a>
+ <h2>Todo en una app</h2>
+ <div class="grid g2">${[['programa','Programa 8 semanas','luna'],['tecnicas','Técnicas guiadas','olas'],['perfiles','Rutas por perfil','cuna'],['cenar','Cenar para dormir','sol'],['rutina','Rutina de desconexión','libreta'],['bonos','Bonos y audios','bosque']].map(x=>`<a class="tile" href="#${x[0]}"><div class="art">${ART[x[2]]}</div><div class="tb"><b>${x[1]}</b></div></a>`).join('')}</div>
+ <h2>Aviso de salud</h2>${AVISO}`}
+// ---------- PROGRAMA
+function vPrograma(){
+ let h=`<h1>Programa de 8 semanas</h1><p class="muted">56 lecciones cortas, una por día, cada una con una tarea. Marca cada día cuando lo hagas.</p>
+ <div class="card"><div class="row between"><b>${hechosN()} de 56 días</b><span class="muted small">${Math.round(hechosN()/56*100)} %</span></div><div class="bar" style="margin-top:8px"><i style="width:${hechosN()/56*100}%"></i></div></div>`;
+ SEMANAS.forEach((s,w)=>{const c=semHechos(w);h+=`<a class="card" href="#semana/${w}"><div class="row"><div class="day"><div class="num">${s.n}</div></div><div class="grow"><b class="serif" style="font-size:18px">${esc(s.t)}</b><div class="muted small">${esc(s.d)}</div><div class="bar" style="margin-top:8px"><i style="width:${c/7*100}%"></i></div></div><span class="muted small">${c}/7</span></div></a>`});
+ h+=`<a class="card" href="#mantenimiento" style="background:var(--bg2)"><span class="tag">Después del programa</span><b class="serif" style="font-size:18px">Mantenimiento 12 meses</b><div class="muted small">Una revisión al mes y tu plan antirrecaída</div></a>`;
+ return h}
+function vSemana(w){w=+w;const s=SEMANAS[w];if(!s)return vPrograma();
+ let h=`<a class="back" href="#programa">← Programa</a><span class="tag">Semana ${s.n}</span><h1>${esc(s.t)}</h1><p class="muted">${esc(s.d)}</p>`;
+ for(let i=0;i<7;i++){const k=w*7+i,x=DIAS[k];h+=`<div class="card"><div class="day"><div class="num">${k+1}</div><div class="grow"><a href="#dia/${k}" style="text-decoration:none"><b class="serif" style="font-size:17px">${esc(x[0])}</b></a><div class="muted small">${esc(x[1].slice(0,90))}…</div></div><span class="check ${S.hechos[k]?'on':''}" data-act="hecho" data-k="${k}" role="checkbox" aria-checked="${!!S.hechos[k]}" aria-label="Hecho">${CHECK}</span></div></div>`}
+ return h}
+function vDia(k){k=+k;const x=DIAS[k];if(!x)return vPrograma();const w=Math.floor(k/7),done=!!S.hechos[k];
+ return `<a class="back" href="#semana/${w}">← Semana ${w+1}: ${esc(SEMANAS[w].t)}</a><span class="tag">Día ${k+1} de 56</span><h1>${esc(x[0])}</h1>
+ <div class="card" style="margin-top:14px"><p style="font-size:18px">${esc(x[1])}</p><div class="task"><small>Tu tarea de hoy</small>${esc(x[2])}</div>
+ <div class="row" style="margin-top:6px"><span class="check ${done?'on':''}" data-act="hecho" data-k="${k}" role="checkbox" aria-checked="${done}">${CHECK}</span><b>${done?'Hecho. Bien hecho.':'Marcar como hecho'}</b></div></div>
+ <textarea data-nota="${k}" rows="3" placeholder="Tus notas del día (opcional)">${esc(S.notas[k]||'')}</textarea>
+ <div class="row" style="margin-top:12px">${k>0?`<a class="btn ghost grow" href="#dia/${k-1}">← Anterior</a>`:''}${k<55?`<a class="btn grow" href="#dia/${k+1}">Siguiente →</a>`:`<a class="btn grow" href="#mantenimiento">Mantenimiento →</a>`}</div>`}
+function vMant(){
+ let h=`<a class="back" href="#programa">← Programa</a><h1>Mantenimiento 12 meses</h1><p class="muted">Una revisión al mes. Sirven para que lo aprendido se quede contigo.</p><div class="card"><div class="row between"><b>${Object.keys(S.meses).filter(k=>S.meses[k]).length} de 12 revisiones</b></div><div class="bar" style="margin-top:8px"><i style="width:${Object.keys(S.meses).filter(k=>S.meses[k]).length/12*100}%"></i></div></div>`;
+ MESES.forEach((m,i)=>{h+=`<div class="card"><div class="row"><div class="grow"><span class="tag">Revisión ${i+1}</span><b class="serif" style="font-size:18px">${esc(m[0])}</b></div><span class="check ${S.meses[i]?'on':''}" data-act="mes" data-k="${i}">${CHECK}</span></div><p style="margin:8px 0">${esc(m[1])}</p><div class="task"><small>Tarea del mes</small>${esc(m[2])}</div></div>`});
+ h+=`<h2>Plan antirrecaída</h2><div class="card"><ol class="list">${ANTIRRECAIDA.map((a,i)=>`<li><span class="n">${i+1}</span><span>${esc(a)}</span></li>`).join('')}</ol></div>
+ <label class="f">Mi plan personal (lo que haré yo)</label><textarea data-ant rows="4" placeholder="Por ejemplo: volver a levantarme a las 7:00, sin móvil en la cama...">${esc(S.ant.txt||'')}</textarea>${AVISO}`;return h}
+// ---------- DIARIO
+function entry(e){ // e: {bed,lat,aw,wake,cal}
+ const b=t2m(e.bed),w=t2m(e.wake);if(b==null||w==null)return null;
+ let tib=w-b;if(tib<=0)tib+=1440;
+ const lat=+e.lat||0,aw=+e.aw||0,sleep=Math.max(0,tib-lat-aw);
+ return {tib,sleep,ef:Math.min(100,sleep/tib*100),cal:+e.cal||0,wake:e.wake,bed:e.bed}}
+function lastEntries(n){return Object.keys(S.diario).sort().slice(-n).map(k=>Object.assign({date:k},entry(S.diario[k]))).filter(e=>e.tib)}
+const avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+const avgEf=a=>a.length?avg(a.map(e=>e.ef)):0;
+function recomendacion(){
+ const u=lastEntries(7);if(u.length<3)return {txt:'Anota al menos 3 noches para recibir tu recomendación semanal.',ok:false};
+ const ef=avgEf(u),tib=avg(u.map(e=>e.tib));
+ let cur=S.ventana||Math.round(tib/15)*15,nuevo=cur,msg;
+ if(ef>=90){nuevo=cur+15;msg='Eficiencia ≥ 90 %: amplía la ventana 15 minutos.'}
+ else if(ef<85){nuevo=cur-15;msg='Eficiencia < 85 %: reduce la ventana 15 minutos.'}
+ else msg='Eficiencia entre 85 y 90 %: mantén la ventana esta semana.';
+ let nota='';if(nuevo<360){nuevo=360;nota=' La ventana nunca baja de 6 horas.'}
+ const wk=u[u.length-1].wake;const wm=t2m(wk);
+ return {ok:true,ef,cur,nuevo,msg:msg+nota,wake:wk,bed:m2t(wm-nuevo)}}
+function chart(){
+ const u=lastEntries(14);if(!u.length)return '<p class="muted">Aún no hay datos. Anota tu primera noche arriba.</p>';
+ const W=330,H=170,L=26,B=22,T=10,bw=Math.min(18,(W-L)/u.length-4);
+ const y=v=>T+(H-T-B)*(1-v/100);let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Eficiencia del sueño de las últimas noches">`;
+ [0,50,85,90,100].forEach(v=>{s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v==85||v==90?'#d98a5e':'#e8dcc8'}" stroke-dasharray="${v==85||v==90?'3 3':''}"/><text x="2" y="${y(v)+3}">${v}</text>`});
+ u.forEach((e,i)=>{const x=L+8+i*((W-L-8)/u.length),hh=(H-T-B)*e.ef/100,col=e.ef>=90?'#4f8a6b':e.ef<85?'#d98a5e':'#4a5d9a';
+  s+=`<rect x="${x}" y="${H-B-hh}" width="${bw}" height="${hh}" rx="4" fill="${col}"><animate attributeName="height" from="0" to="${hh}" dur=".7s" fill="freeze"/><animate attributeName="y" from="${H-B}" to="${H-B-hh}" dur=".7s" fill="freeze"/></rect><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${e.date.slice(8)}</text>`});
+ return s+'</svg><div class="small muted">Barras: eficiencia por noche (%). Líneas discontinuas: 85 % y 90 %.</div>'}
+let dDate=null;
+function vDiario(){
+ const fecha=dDate||hoy(),e=S.diario[fecha]||{},r=entry(e),rec=recomendacion();
+ const cal=[1,2,3,4,5].map(n=>`<button type="button" class="${+e.cal===n?'on':''}" data-act="cal" data-n="${n}">${n}</button>`).join('');
+ return `<h1>Diario de sueño</h1><p class="muted">Un minuto cada mañana. Anota la noche que acabas de pasar.</p>
+ <div class="card"><label class="f" style="margin-top:0">Mañana del día</label><input type="date" id="dfecha" value="${fecha}" max="${hoy()}">
+ <div class="grid g2"><div><label class="f">Hora a la que te acostaste</label><input type="time" data-d="bed" value="${e.bed||''}"></div><div><label class="f">Hora a la que te levantaste</label><input type="time" data-d="wake" value="${e.wake||''}"></div>
+ <div><label class="f">Minutos hasta dormirte</label><input type="number" inputmode="numeric" min="0" max="600" data-d="lat" value="${e.lat??''}" placeholder="20"></div><div><label class="f">Nº de despertares</label><input type="number" inputmode="numeric" min="0" max="30" data-d="nd" value="${e.nd??''}" placeholder="1"></div></div>
+ <label class="f">Minutos despierta durante la noche (en total)</label><input type="number" inputmode="numeric" min="0" max="600" data-d="aw" value="${e.aw??''}" placeholder="30">
+ <label class="f">Calidad del sueño (1 mala, 5 excelente)</label><div class="stars5">${cal}</div>
+ <button class="btn block" style="margin-top:16px" data-act="guardar-d">Guardar noche</button></div>
+ ${r?`<div class="card"><div class="kpis"><div><div class="big" style="font-size:30px">${Math.round(r.ef)} %</div><small>eficiencia</small></div><div><div class="big" style="font-size:30px">${dur(r.sleep)}</div><small>dormida</small></div><div><div class="big" style="font-size:30px">${dur(r.tib)}</div><small>en cama</small></div></div></div>`:''}
+ <h2>Gráfica de eficiencia</h2><div class="card">${chart()}</div>
+ <h2>Ventana de sueño de la próxima semana</h2>
+ <div class="card rec">${rec.ok?`<p><b>Eficiencia media (7 noches): ${Math.round(rec.ef)} %.</b> ${esc(rec.msg)}</p><div class="row between wrapx"><div><span class="tag">Ventana recomendada</span><div class="big">${dur(rec.nuevo)}</div></div><div><span class="tag">Acuéstate y levántate</span><div class="big" style="font-size:28px">${rec.bed} – ${rec.wake}</div></div></div><p class="small muted" style="margin-top:10px">Regla: ≥ 90 % amplía 15 min; &lt; 85 % reduce 15 min; nunca por debajo de 6 h. Acuéstate solo si tienes sueño y no antes de esa hora.</p><button class="btn small ghost" data-act="aplicar-v" data-v="${rec.nuevo}">Aplicar esta ventana</button>`:`<p>${esc(rec.txt)}</p>`}</div>
+ <h2>Últimas noches</h2><div class="card"><table class="p" style="font-size:13px;color:var(--ink)"><tr><th>Día</th><th>Cama</th><th>Dormida</th><th>Efic.</th><th>Cal.</th></tr>${lastEntries(10).reverse().map(x=>`<tr style="border-color:#ccc"><td>${x.date.slice(5)}</td><td>${dur(x.tib)}</td><td>${dur(x.sleep)}</td><td>${Math.round(x.ef)} %</td><td>${x.cal||'-'}</td></tr>`).join('')||'<tr><td colspan=5>Sin datos</td></tr>'}</table></div>
+ <a class="btn ghost block" href="#b3">Imprimir diario de 8 semanas (Bono 3)</a>`}
+
+// ---------- TÉCNICAS + TEMPORIZADOR
+function vTecnicas(){
+ let h=`<h1>Biblioteca de técnicas</h1><p class="muted">${TECNICAS.length} técnicas guiadas con temporizador. Elige una y sigue el círculo.</p>`;
+ Object.keys(T_CATS).forEach(c=>{h+=`<h2>${T_CATS[c]}</h2><div class="grid g2">`+TECNICAS.filter(t=>t.cat===c).map(t=>`<a class="tile" href="#tecnica/${t.id}"><div class="art">${ART[t.art]}</div><div class="tb"><b>${esc(t.n)}</b><span>${tMin(t)} min</span></div></a>`).join('')+'</div>'});
+ return h}
+function fases(t){
+ if(t.resp){const [i,r,o,r2,c]=t.resp;let f=[];
+  if(t.special==='susp'){for(let k=0;k<8;k++)f.push(['Inspira',2,.5,.85],['Un poco más',1,.85,1],['Espira largo',6,1,.5]);return f}
+  for(let k=0;k<c;k++){f.push(['Inspira',i,.5,1]);if(r)f.push(['Retén',r,1,1]);f.push(['Espira',o,1,.5]);if(r2)f.push(['Retén',r2,.5,.5])}return f}
+ return t.pasos.map(p=>[p[0],p[1],null,null])}
+function tMin(t){return Math.max(1,Math.round(fases(t).reduce((a,f)=>a+f[1],0)/60))}
+let RUN=null;
+function stopRun(){if(RUN){clearInterval(RUN.iv);RUN=null}}
+function vTecnica(id,q){
+ const t=TECNICAS.find(x=>x.id===id);if(!t)return vTecnicas();
+ const f=fases(t),tot=f.reduce((a,x)=>a+x[1],0),isResp=!!t.resp;
+ setTimeout(()=>{if(q&&q.indexOf('auto')>=0)startRun(t)},50);
+ return `<a class="back" href="#tecnicas">← Técnicas</a><span class="tag">${T_CATS[t.cat]} · ${tMin(t)} min</span><h1>${esc(t.n)}</h1><p class="muted">${esc(t.d)}</p>
+ <div class="stage" id="stage"><div class="orbwrap"><svg class="orbring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="ring" cx="50" cy="50" r="47" stroke-dasharray="295.3" stroke-dashoffset="295.3"/></svg><div class="orb" id="orb" data-scale=".55"></div><div class="orbtxt"><div class="ph" id="ph">Listo</div><div class="cd" id="cd">${isResp?'':''}</div></div></div>
+ <div class="step" id="stp">${isResp?'Sigue el círculo: crece al inspirar y se encoge al espirar.':'Pulsa empezar y sigue las indicaciones.'}</div>
+ <div class="bar"><i id="pb" style="width:0%"></i></div><div class="small" id="pt" style="opacity:.8">0:00 / ${Math.floor(tot/60)}:${pad(tot%60)}</div>
+ <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="bgo" data-act="run" data-id="${t.id}">Empezar</button><button class="btn ghost" data-act="stop" id="bst" style="display:none">Parar</button></div></div>
+ ${t.audio?`<h2>Versión en audio</h2><div class="card"><b>${esc(t.n)}</b><audio controls preload="none" src="audios/${t.audio}"></audio></div>`:''}
+ ${isResp?`<h2>Cómo hacerlo</h2><div class="card"><ol class="list">${[['Siéntate o túmbate con la espalda cómoda.'],['Respira siempre por la nariz al inspirar, salvo que se indique otra cosa.'],['Si te mareas, respira con normalidad y reduce el ritmo.'],['Sin forzar: cuenta lo que te resulte cómodo.']].map((x,i)=>`<li><span class="n">${i+1}</span><span>${x[0]}</span></li>`).join('')}</ol></div>`:`<h2>Pasos</h2><div class="card"><ol class="list">${t.pasos.map((p,i)=>`<li><span class="n">${i+1}</span><span>${esc(p[0])}</span></li>`).join('')}</ol></div>`}`}
+function startRun(t,opts){
+ stopRun();const f=fases(t),tot=f.reduce((a,x)=>a+x[1],0),isResp=!!t.resp,st=performance.now();
+ $('#bgo').style.display='none';$('#bst').style.display='';
+ const orb=$('#orb'),ring=$('#ring'),ph=$('#ph'),cd=$('#cd'),stp=$('#stp'),pb=$('#pb'),pt=$('#pt');
+ const ease=x=>(1-Math.cos(Math.PI*x))/2;
+ const tick=()=>{
+  const el=(performance.now()-st)/1000;
+  if(el>=tot){stopRun();ph.textContent='Hecho';cd.textContent='';stp.textContent='Muy bien. Quédate un momento en calma.';orb.style.transform='scale(.55)';orb.dataset.scale='.55';pb.style.width='100%';ring.style.strokeDashoffset=0;$('#bgo').style.display='';$('#bgo').textContent='Repetir';$('#bst').style.display='none';return}
+  let a=0,i=0;for(;i<f.length;i++){if(el<a+f[i][1])break;a+=f[i][1]}
+  const p=f[i],fr=(el-a)/p[1];let sc;
+  if(isResp){sc=p[2]+(p[3]-p[2])*ease(fr);ph.textContent=p[0];cd.textContent=Math.ceil(p[1]-(el-a));stp.textContent=p[0]==='Inspira'?'Inspira por la nariz':p[0]==='Espira'||p[0]==='Espira largo'?'Suelta el aire despacio':p[0]==='Retén'?'Mantén el aire con suavidad':p[0]}
+  else{sc=.6+.12*Math.sin(el*2*Math.PI/8);ph.textContent=Math.floor((tot-el)/60)+':'+pad(Math.ceil((tot-el)%60)%60);cd.textContent='';stp.textContent=p[0]}
+  orb.style.transform='scale('+sc.toFixed(3)+')';orb.dataset.scale=sc.toFixed(3);
+  pb.style.width=(el/tot*100).toFixed(1)+'%';ring.style.strokeDashoffset=(295.3*(1-el/tot)).toFixed(1);
+  pt.textContent=Math.floor(el/60)+':'+pad(Math.floor(el%60))+' / '+Math.floor(tot/60)+':'+pad(tot%60)};
+ tick();RUN={iv:setInterval(tick,33)}}
+// ---------- SOS
+let sosI=0,sosT=null;
+function vSos(){
+ document.body.classList.add('sos');
+ const p=SOS_PASOS[sosI];
+ return `<div class="dark"><span class="tag" style="color:#d99a62">SOS madrugada</span><h1>No pasa nada.<br>Vamos paso a paso.</h1><p class="muted">Pantalla oscura y cálida. No mires la hora.</p>
+ <div class="orbwrap" style="width:min(56vw,200px)"><div class="orb" id="sorb" data-scale=".6" style="transform:scale(.6)"></div><div class="orbtxt"><div class="ph" id="sph" style="font-size:20px"></div></div></div>
+ <button class="btn small" data-act="sos-resp" id="sbr">Respirar conmigo (4-6)</button>
+ <div class="card" style="background:#241812;border-color:#3a271b;color:#f2d3ac;margin-top:18px;text-align:left"><span class="tag" style="color:#d99a62">Paso ${sosI+1} de ${SOS_PASOS.length}</span><h3 style="color:#f6d9b3">${esc(p[0])}</h3><p style="margin:8px 0 0">${esc(p[1])}</p></div>
+ <div class="row" style="justify-content:center">${sosI>0?'<button class="btn small" data-act="sos-prev">← Atrás</button>':''}${sosI<SOS_PASOS.length-1?'<button class="btn" data-act="sos-next">Siguiente →</button>':''}</div>
+ <h2 style="color:#f6d9b3">Temporizador de 20 minutos</h2><div class="serif" id="stm" style="font-size:54px;color:#f6d9b3">20:00</div><div class="bar" style="margin:10px 0"><i id="spb" style="width:0%"></i></div>
+ <div class="row" style="justify-content:center"><button class="btn" data-act="sos-t" id="sbt">Empezar 20 min</button><button class="btn small" data-act="sos-r">Reiniciar</button></div>
+ <p class="muted small" style="margin-top:12px">Si al acabar sigues muy despierta, levántate, ve a otra estancia con luz tenue y haz algo tranquilo hasta tener sueño.</p>
+ <h3 style="margin-top:18px;color:#f6d9b3">Audio para esta noche</h3><audio controls preload="none" src="audios/09-despertar-de-madrugada.mp3"></audio><p class="muted small">Baja el volumen al mínimo cómodo.</p></div>`}
+function sosTimer(){
+ if(sosT){clearInterval(sosT.iv);sosT=null;$('#sbt').textContent='Seguir';return}
+ const total=20*60,already=sosTimer.el||0,st=performance.now()-already*1000;$('#sbt').textContent='Pausar';
+ sosT={iv:setInterval(()=>{const el=(performance.now()-st)/1000;sosTimer.el=el;const r=Math.max(0,total-el);const m=$('#stm');if(!m){clearInterval(sosT.iv);sosT=null;return}
+  m.textContent=pad(Math.floor(r/60))+':'+pad(Math.floor(r%60));$('#spb').style.width=(el/total*100)+'%';
+  if(r<=0){clearInterval(sosT.iv);sosT=null;$('#sbt').textContent='Hecho';m.textContent='20 min';toast('Han pasado 20 minutos')}},250)}}
+function sosResp(){
+ stopRun();const sph=$('#sph'),o=$('#sorb'),b=$('#sbr'),st=performance.now();b.textContent='Parar';
+ const ease=x=>(1-Math.cos(Math.PI*x))/2;
+ RUN={iv:setInterval(()=>{if(!$('#sorb')){stopRun();return}const e=((performance.now()-st)/1000)%10;let sc;if(e<4){sc=.45+.5*ease(e/4);sph.textContent='Inspira'}else{sc=.95-.5*ease((e-4)/6);sph.textContent='Espira'}o.style.transform='scale('+sc.toFixed(3)+')';o.dataset.scale=sc.toFixed(3)},33),sos:1}}
+// ---------- RUTINA
+const CAT_RUT=[['Apagar pantallas y avisos',5],['Luz tenue en casa',2],['Ducha o baño tibio',10],['Preparar el día siguiente',5],['Cuaderno de preocupaciones',10],['Infusión sin cafeína',10],['Estiramientos suaves',8],['Lectura en papel',15],['Respiración 4-7-8',5],['Relajación muscular',10],['Ventilar y preparar el dormitorio',3],['Música suave o audio guiado',10],['Higiene dental y cara',4],['Escribir 3 cosas buenas del día',5]];
+let rutRun=null;
+function vRutina(){
+ const R=S.rutina,tot=R.pasos.reduce((a,p)=>a+p.m,0),ok=Math.abs(tot-R.dur)<=5;
+ return `<h1>Mi rutina de desconexión</h1><p class="muted">Pasos fijos, siempre en el mismo orden, entre 30 y 60 minutos. Tu cerebro aprende que se acerca el sueño.</p>
+ <div class="card"><label class="f" style="margin-top:0">Duración objetivo</label>${[30,45,60].map(d=>`<span class="chip ${R.dur===d?'on':''}" data-act="rdur" data-v="${d}">${d} min</span>`).join('')}
+ <div class="row between" style="margin-top:6px"><b>${tot} min en total</b><span class="small" style="color:${ok?'var(--ok)':'var(--amber)'}">${ok?'Encaja con tu objetivo':'Objetivo: '+R.dur+' min'}</span></div><div class="bar"><i style="width:${Math.min(100,tot/R.dur*100)}%"></i></div></div>
+ <h2>Tus pasos, en orden</h2><div class="card">${R.pasos.length?`<ol class="list">${R.pasos.map((p,i)=>`<li><span class="n">${i+1}</span><span class="grow">${esc(p.n)} <span class="muted">· ${p.m} min</span></span><button class="btn small ghost" data-act="rup" data-i="${i}" aria-label="Subir">↑</button><button class="btn small ghost" data-act="rdn" data-i="${i}" aria-label="Bajar">↓</button><button class="btn small ghost" data-act="rdel" data-i="${i}" aria-label="Quitar">✕</button></li>`).join('')}</ol>`:'<p class="muted">Aún no has elegido pasos. Toca los de abajo para añadirlos.</p>'}
+ ${R.pasos.length?'<button class="btn block" data-act="rgo" style="margin-top:12px">Empezar mi rutina</button>':''}</div>
+ <h2>Añadir pasos</h2><div>${CAT_RUT.map((c,i)=>`<span class="chip" data-act="radd" data-i="${i}">+ ${esc(c[0])} (${c[1]})</span>`).join('')}</div>
+ <p class="small muted">Tu rutina se guarda automáticamente en este dispositivo.</p>`}
+function vRutRun(){
+ const R=S.rutina.pasos,r=rutRun;if(!R.length)return vRutina();
+ if(r.i>=R.length)return `<div class="card" style="text-align:center"><div class="big">Rutina completada</div><p>Ahora, a la cama solo cuando tengas sueño. Buenas noches.</p><a class="btn" href="#rutina">Volver</a></div>`;
+ const p=R[r.i];return `<a class="back" href="#rutina">← Salir</a><span class="tag">Paso ${r.i+1} de ${R.length}</span><h1>${esc(p.n)}</h1>
+ <div class="stage"><div class="serif" id="rtm" style="font-size:60px">${pad(p.m)}:00</div><div class="bar"><i id="rpb" style="width:0%"></i></div><div class="row" style="justify-content:center"><button class="btn" data-act="rst" id="rbt">Iniciar ${p.m} min</button><button class="btn ghost" data-act="rnx">${r.i<R.length-1?'Siguiente':'Terminar'}</button></div></div>`}
+function rutTimer(){
+ const p=S.rutina.pasos[rutRun.i];
+ if(rutRun.iv){clearInterval(rutRun.iv);rutRun.iv=null;$('#rbt').textContent='Seguir';return}
+ const total=p.m*60,st=performance.now()-(rutRun.el||0)*1000;$('#rbt').textContent='Pausar';
+ rutRun.iv=setInterval(()=>{const m=$('#rtm');if(!m){clearInterval(rutRun.iv);return}const el=(performance.now()-st)/1000;rutRun.el=el;const rem=Math.max(0,total-el);m.textContent=pad(Math.floor(rem/60))+':'+pad(Math.floor(rem%60));$('#rpb').style.width=(el/total*100)+'%';if(rem<=0){clearInterval(rutRun.iv);rutRun.iv=null;toast('Paso completado')}},250)}
+// ---------- CALCULADORAS
+function calcHtml(){
+ const c=S.calc||{};
+ const wk=c.wake||'07:00',bd=c.bed||'23:00',cb=c.cbed||'23:00';
+ const w=t2m(wk),b=t2m(bd);
+ const L=[6,5,4].map(n=>[n,m2t(w-n*90-15)]),W=[6,5,4].map(n=>[n,m2t(b+15+n*90)]);
+ const lim=m2t(t2m(cb)-480),lim2=m2t(t2m(cb)-600);
+ return `<a class="back" href="#mas">← Más</a><h1>Calculadoras</h1>
+ <h2>Hora de acostarte por ciclos</h2><div class="card"><p class="small muted">El sueño se organiza en ciclos de unos 90 minutos. Se cuenta un margen de 15 minutos para dormirte.</p><label class="f">Quiero levantarme a las</label><input type="time" data-c="wake" value="${wk}">
+ <div class="row wrapx" style="margin-top:10px">${L.map(x=>`<div class="card" style="margin:0;padding:10px 14px;text-align:center"><div class="big" style="font-size:26px">${x[1]}</div><small class="muted">${x[0]} ciclos (${x[0]*1.5} h)</small></div>`).join('')}</div>
+ <label class="f">Si me acuesto a las</label><input type="time" data-c="bed" value="${bd}"><div class="row wrapx" style="margin-top:10px">${W.map(x=>`<div class="card" style="margin:0;padding:10px 14px;text-align:center"><div class="big" style="font-size:26px">${x[1]}</div><small class="muted">${x[0]} ciclos</small></div>`).join('')}</div>
+ <p class="small muted" style="margin-top:10px">Es una orientación: lo que importa es que respetes tu ventana de sueño y la hora fija de levantarte.</p></div>
+ <h2>Hora límite de cafeína</h2><div class="card"><label class="f" style="margin-top:0">Me acuesto a las</label><input type="time" data-c="cbed" value="${cb}">
+ <div class="row wrapx" style="margin-top:10px"><div class="card" style="margin:0;padding:10px 14px;text-align:center"><div class="big" style="font-size:26px">${lim}</div><small class="muted">última cafeína (8 h antes)</small></div><div class="card" style="margin:0;padding:10px 14px;text-align:center"><div class="big" style="font-size:26px">${lim2}</div><small class="muted">si eres sensible (10 h)</small></div></div>
+ <p class="small muted" style="margin-top:10px">Incluye café, té, cola, bebidas energéticas y chocolate negro. La sensibilidad varía mucho de unas personas a otras.</p></div>
+ <a class="btn block" href="#crono">Test de cronotipo (10 preguntas)</a>`}
+let cr={};
+function vCrono(){
+ const done=Object.keys(cr).length===10;let h=`<a class="back" href="#calc">← Calculadoras</a><h1>Test de cronotipo</h1><p class="muted">¿Eres más de mañanas o de noches? 10 preguntas, sin respuestas buenas ni malas. Es una orientación y no un diagnóstico.</p>`;
+ if(S.crono&&!cr._edit){const r=S.crono;h+=`<div class="card rec"><span class="tag">Tu resultado</span><div class="big">${esc(r.n)}</div><p style="margin-top:8px">${esc(r.t)}</p><button class="btn small ghost" data-act="crono-re">Repetir test</button></div>`;return h}
+ CRONO.forEach((q,i)=>{h+=`<div class="card"><b>${i+1}. ${esc(q[0])}</b><div style="margin-top:8px">${q[1].map((o,j)=>`<span class="chip ${cr[i]===j+1?'on':''}" data-act="cr" data-q="${i}" data-v="${j+1}">${esc(o)}</span>`).join('')}</div></div>`});
+ h+=`<div class="bar"><i style="width:${Object.keys(cr).filter(k=>k!=='_edit').length*10}%"></i></div><button class="btn block" style="margin-top:12px" data-act="crono-ok" ${done?'':'disabled style="opacity:.5"'}>Ver mi resultado</button>`;return h}
+// ---------- PERFILES
+function vPerfiles(){return `<h1>Rutas por perfil</h1><p class="muted">Cinco rutas con consejos y un plan de 4 semanas pensado para tu situación.</p><div class="grid g2">${PERFILES.map(p=>`<a class="tile" href="#perfil/${p.id}"><div class="art">${ART[p.art]}</div><div class="tb"><b>${esc(p.n)}</b><span>${p.consejos.length} consejos + plan</span></div></a>`).join('')}</div>`}
+const TURNOS={noche:'Turno de noche',manana:'Turno de mañana',tarde:'Turno de tarde',libre:'Día libre tras noche'};
+function planTurno(tipo,s,e){
+ let S0=t2m(s),E0=t2m(e);if(E0<=S0)E0+=1440;const L=[];const A=(m,t,d)=>L.push([m,t,d]);
+ if(tipo==='noche'){
+  A(S0-240,'Siesta preventiva','20-30 minutos, en oscuridad. No más.');A(S0-90,'Cena ligera','Algo ligero; evita platos pesados o picantes.');
+  A(S0,'Empieza el turno','Luz brillante durante las primeras horas.');A(Math.max(S0,E0-360),'Última cafeína','Unas 6 horas antes de dormir. Después, agua o infusión.');
+  A(E0-120,'Baja la luz','Reduce la luz intensa y evita pantallas brillantes.');A(E0,'Fin del turno','Gafas de sol en el camino a casa. Si hay riesgo de somnolencia, descansa antes de conducir.');
+  A(E0+30,'Desayuno ligero','Sin estimulantes.');A(E0+60,'A dormir','Habitación oscura, fresca y silenciosa. Móvil en silencio.');A(E0+60+450,'Hora de despertar orientativa','Unas 7-8 horas; luego luz y actividad.')}
+ else if(tipo==='manana'){
+  const w=S0-90;A(w-480,'Acuéstate','Con una rutina de desconexión corta.');A(w,'Levántate','Hora fija. Luz natural o luz intensa de inmediato.');A(S0,'Empieza el turno','Cafeína si la necesitas, hasta las 8 h antes de acostarte.');A(E0+30,'Comida','Ligera, para evitar la somnolencia.');A(E0+120,'Siesta opcional','20 min máximo, antes de las 15:00.');A(w-480-60,'Baja luces','Una hora antes de acostarte.')}
+ else if(tipo==='tarde'){
+  const bed=E0+90;A(S0-300,'Levántate','Luz natural y algo de movimiento.');A(S0-90,'Comida principal','Y, si hace falta, cafeína hasta aquí.');A(S0,'Empieza el turno','');A(E0,'Fin del turno','Evita pantallas y comidas pesadas.');A(E0+30,'Cena ligera','');A(bed-45,'Rutina de desconexión','Luz tenue.');A(bed,'Acuéstate','Con sueño; hora fija de levantarte al día siguiente.')}
+ else{
+  A(E0+60,'Sueño de anclaje','Duerme unas 3-4 horas, no más, para mantener presión de sueño para la noche.');A(E0+60+240,'Levántate y busca luz','Luz natural brillante y movimiento suave.');A(14*60,'Última cafeína','Mejor ninguna tras la comida.');A(20*60,'Cena ligera','');A(22*60+30,'Rutina de desconexión','Luces bajas.');A(23*60,'Acuéstate','Para volver al ritmo diurno.')}
+ return L.sort((a,b)=>a[0]-b[0])}
+function vPerfil(id){
+ const p=PERFILES.find(x=>x.id===id);if(!p)return vPerfiles();
+ let h=`<a class="back" href="#perfiles">← Rutas</a><div class="card" style="padding:0;overflow:hidden"><div class="art" style="aspect-ratio:5/2">${ART[p.art]}</div><div style="padding:16px 18px"><h1 style="font-size:26px">${esc(p.n)}</h1><p class="muted" style="margin-top:8px">${esc(p.intro)}</p></div></div>
+ <h2>${p.consejos.length} consejos para ti</h2><div class="card"><ol class="list">${p.consejos.map((c,i)=>`<li><span class="n">${i+1}</span><span>${esc(c)}</span></li>`).join('')}</ol></div>
+ <h2>Tu plan de 4 semanas</h2><div class="card"><div class="tl">${p.plan.map(x=>{const [a,b]=x.split(': ');return `<div class="it"><b>${esc(a)}</b><div>${esc(b)}</div></div>`}).join('')}</div></div>`;
+ if(id==='turnos'){const T=S.turno||{tipo:'noche',s:'22:00',e:'06:00'},pl=planTurno(T.tipo,T.s,T.e);
+  h+=`<h2>Planificador de turnos</h2><div class="card"><label class="f" style="margin-top:0">Tipo de turno</label><div>${Object.keys(TURNOS).map(k=>`<span class="chip ${T.tipo===k?'on':''}" data-act="tt" data-v="${k}">${TURNOS[k]}</span>`).join('')}</div>
+  <div class="grid g2"><div><label class="f">Empieza a las</label><input type="time" data-t="s" value="${T.s}"></div><div><label class="f">Termina a las</label><input type="time" data-t="e" value="${T.e}"></div></div>
+  <div class="tl" style="margin-top:16px">${pl.map(x=>`<div class="it"><b>${m2t(x[0])}</b> · ${esc(x[1])}<div class="muted small">${esc(x[2])}</div></div>`).join('')}</div>
+  <p class="small muted">Plan orientativo de luz, siestas, comidas y cafeína. Ajústalo a tu caso y a tu tolerancia.</p></div>`}
+ h+=`<h2>Técnicas recomendadas</h2><div class="grid g2">${({madres:['rabd','escaneo','paradoj','v-lluvia'],mayores:['r55','mpr','manos','v-bosque'],oficina:['r478','preocup','mandibula','v-escalera'],turnos:['rcaja','escaneo','v-playa','manos'],ansiedad:['rsusp','barajar','reest','v-lago']})[id].map(i=>TECNICAS.find(t=>t.id===i)).map(t=>`<a class="tile" href="#tecnica/${t.id}"><div class="art">${ART[t.art]}</div><div class="tb"><b>${esc(t.n)}</b><span>${tMin(t)} min</span></div></a>`).join('')}</div>`;return h}
+// ---------- CENAR
+let cenaTab='cenas';
+function vCenar(){
+ const sel=S.cena.sel;
+ let h=`<h1>Cenar para dormir</h1><p class="muted">28 ideas de cena ligera, 10 bebidas sin apenas estimulantes y una lista de la compra que se arma sola.</p><div>${[['cenas','28 cenas'],['bebidas','10 bebidas'],['lista','Lista de la compra ('+sel.length+')']].map(x=>`<span class="chip ${cenaTab===x[0]?'on':''}" data-act="ctab" data-v="${x[0]}">${x[1]}</span>`).join('')}</div>`;
+ if(cenaTab==='cenas')h+=CENAS.map((c,i)=>`<div class="card"><div class="row"><div class="n" style="background:var(--amber)">${i+1}</div><div class="grow"><b class="serif">${esc(c.n)}</b><div class="small muted">${c.t} · ${c.ing.map(x=>x[0]).join(', ')}</div></div><span class="check ${sel.includes(i)?'on':''}" data-act="csel" data-i="${i}" aria-label="Añadir a la lista">${CHECK}</span></div><p class="small" style="margin:8px 0 0">${esc(c.p)}</p></div>`).join('');
+ else if(cenaTab==='bebidas')h+=BEBIDAS.map(b=>`<div class="card"><b class="serif">${esc(b.n)}</b><div class="muted">${esc(b.d)}</div></div>`).join('')+'<p class="small muted">Toma líquidos sobre todo antes de las 19:00 para evitar despertares nocturnos para ir al baño.</p>';
+ else{if(!sel.length)h+='<div class="card muted">Marca cenas con el visto (pestaña «28 cenas») y aquí aparecerá la lista de la compra agrupada por pasillos.</div>';else{const m={};sel.forEach(i=>CENAS[i].ing.forEach(x=>{m[x[1]]=m[x[1]]||{};m[x[1]][x[0]]=(m[x[1]][x[0]]||0)+1}));
+  Object.keys(PASILLOS).forEach(k=>{if(m[k])h+=`<h2>${PASILLOS[k]}</h2><div class="card"><ul class="list">${Object.keys(m[k]).sort().map(n=>`<li><span class="check ${S.cena.comp[n]?'on':''}" data-act="ccomp" data-n="${esc(n)}">${CHECK}</span><span class="grow" style="${S.cena.comp[n]?'text-decoration:line-through;opacity:.5':''}">${esc(n)}</span>${m[k][n]>1?`<span class="muted">x${m[k][n]}</span>`:''}</li>`).join('')}</ul></div>`});
+  h+='<button class="btn ghost block noprint" data-act="print">Imprimir lista</button>'}}
+ return h}
+// ---------- DORMITORIO
+function vDorm(){
+ const n=Object.keys(S.cuarto).filter(k=>S.cuarto[k]).length;let cat='',h=`<a class="back" href="#mas">← Más</a><h1>Tu dormitorio</h1><p class="muted">25 puntos para dejarlo listo para dormir.</p><div class="card"><div class="row between"><b>${n} de 25</b><span class="muted">${Math.round(n/25*100)} %</span></div><div class="bar" style="margin-top:8px"><i style="width:${n/25*100}%"></i></div></div>`;
+ DORMITORIO.forEach((d,i)=>{if(d[0]!==cat){if(cat)h+='</div>';cat=d[0];h+=`<h2>${cat}</h2><div class="card">`}
+  h+=`<div class="row" style="padding:7px 0"><span class="check ${S.cuarto[i]?'on':''}" data-act="cuarto" data-i="${i}">${CHECK}</span><span class="grow">${esc(d[1])}</span></div>`});return h+'</div>'}
+// ---------- BONOS
+function vBonos(){
+ return `<h1>Bonos</h1><p class="muted">Tres extras incluidos en tu programa.</p>
+ <div class="card"><span class="tag">Bono 1</span><h3>10 audios guiados para dormir</h3><p class="muted small">Voz en español, ritmo lento, de 5 a 10 minutos. Ponlos con el volumen bajo y el móvil lejos de la cara.</p></div>
+ ${AUDIOS.map((a,i)=>`<div class="card"><div class="row"><div class="n">${i+1}</div><div class="grow"><b class="serif">${esc(a.t)}</b><div class="small muted">${a.min} min</div></div></div><audio controls preload="none" src="audios/${a.f}"></audio></div>`).join('')}
+ <a class="card" href="#b2"><span class="tag">Bono 2</span><h3>Plan SOS para noches difíciles</h3><p class="muted small" style="margin:4px 0 0">Imprimible. Pégalo en la mesilla.</p></a>
+ <a class="card" href="#b3"><span class="tag">Bono 3</span><h3>Diario de sueño de 8 semanas imprimible</h3><p class="muted small" style="margin:4px 0 0">Vista de impresión con tabla diaria de 8 semanas.</p></a>`}
+function vB2(){return `<a class="back" href="#bonos">← Bonos</a><button class="btn amber noprint" data-act="print">Imprimir</button><h1 style="margin-top:12px">Plan SOS para noches difíciles</h1><p class="muted">Mensasana · Dormir bien</p>
+ <div class="card"><ol class="list">${SOS_PLAN.map((a,i)=>`<li><span class="n">${i+1}</span><span>${esc(a)}</span></li>`).join('')}</ol></div>
+ <h2>Los 7 pasos de madrugada</h2><div class="card"><ol class="list">${SOS_PASOS.map((a,i)=>`<li><span class="n">${i+1}</span><span><b>${esc(a[0])}.</b> ${esc(a[1])}</span></li>`).join('')}</ol></div>
+ <h2>Frases para repetirte</h2><div class="card"><ul><li>Descansar con los ojos cerrados también repara.</li><li>Una mala noche no arruina mi semana.</li><li>No tengo que dormirme: solo dejar de pelear.</li><li>Mañana lo veo; ahora toca descansar.</li></ul></div>${AVISO}`}
+function vB3(){let h=`<a class="back" href="#bonos">← Bonos</a><button class="btn amber noprint" data-act="print">Imprimir diario de 8 semanas</button><h1 style="margin-top:12px">Diario de sueño de 8 semanas</h1><p class="muted noprint">Imprímelo (o guárdalo en PDF) y rellena cada mañana. Eficiencia = tiempo dormido / tiempo en cama x 100.</p>`;
+ for(let w=0;w<8;w++){h+=`<div class="${w?'pb':''}"><h2>Semana ${w+1}: ${esc(SEMANAS[w].t)}</h2><table class="p"><tr><th>Día</th><th>Fecha</th><th>Me acosté</th><th>Min. hasta dormirme</th><th>Despertares</th><th>Me levanté</th><th>Calidad 1-5</th><th>Efic. %</th></tr>${[0,1,2,3,4,5,6].map(d=>`<tr><td>${w*7+d+1}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}</table><p class="small">Ventana de esta semana: acostarme ___:___ · levantarme ___:___ &nbsp; Eficiencia media: ____ % &nbsp; Ajuste: + / = / − 15 min</p></div>`}
+ return h+'<p class="small">Regla: eficiencia ≥ 90 % amplía 15 min; &lt; 85 % reduce 15 min; nunca por debajo de 6 h en cama.</p>'}
+// ---------- MÁS
+function vMas(){const it=[['perfiles','Rutas por perfil','5 rutas con 10+ consejos','cuna'],['rutina','Rutina de desconexión','Constrúyela y guárdala','libreta'],['calc','Calculadoras','Ciclos, cafeína y cronotipo','caja'],['cenar','Cenar para dormir','28 cenas, bebidas y compra','sol'],['dormitorio','Dormitorio','Checklist de 25 puntos','lluvia'],['bonos','Bonos','Audios y plan SOS','bosque'],['mantenimiento','Mantenimiento','12 meses y antirrecaída','escalera']];
+ return `<h1>Más herramientas</h1><div class="grid g2">${it.map(x=>`<a class="tile" href="#${x[0]}"><div class="art">${ART[x[3]]}</div><div class="tb"><b>${x[1]}</b><span>${x[2]}</span></div></a>`).join('')}</div><h2>Tus datos</h2><div class="card"><p class="small muted">Todo se guarda solo en este dispositivo (localStorage). No hay cuentas ni envíos.</p><button class="btn ghost small" data-act="export">Descargar copia</button> <button class="btn ghost small" data-act="reset">Borrar mis datos</button></div>${AVISO}`}
+// ---------- ROUTER
+const ROUTES={inicio:vInicio,programa:vPrograma,semana:vSemana,dia:vDia,mantenimiento:vMant,diario:vDiario,tecnicas:vTecnicas,tecnica:vTecnica,sos:vSos,rutina:()=>rutRun?vRutRun():vRutina(),calc:calcHtml,crono:vCrono,perfiles:vPerfiles,perfil:vPerfil,cenar:vCenar,dormitorio:vDorm,bonos:vBonos,b2:vB2,b3:vB3,mas:vMas};
+const TABOF={inicio:'inicio',programa:'programa',semana:'programa',dia:'programa',mantenimiento:'programa',diario:'diario',tecnicas:'tecnicas',tecnica:'tecnicas'};
+function render(){
+ const hs=location.hash.replace('#','')||'inicio',[path,q]=hs.split('?'),[r,arg]=path.split('/');
+ stopRun();if(r!=='sos'){document.body.classList.remove('sos');if(sosT){clearInterval(sosT.iv);sosT=null}}
+ const fn=ROUTES[r]||vInicio;$('#app').innerHTML=fn(arg,q);
+ document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===(TABOF[r]||'mas')));
+ window.scrollTo(0,0)}
+function re(){const y=window.scrollY;const hs=location.hash.replace('#','')||'inicio',[path,q]=hs.split('?'),[r,arg]=path.split('/');const fn=ROUTES[r]||vInicio;$('#app').innerHTML=fn(arg,'');window.scrollTo(0,y)}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+ const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,k=+el.dataset.k,i=+el.dataset.i,v=el.dataset.v;
+ switch(a){
+ case 'empezar':S.inicio=hoy();save();re();break;
+ case 'hecho':S.hechos[k]=!S.hechos[k];if(!S.inicio)S.inicio=hoy();save();re();if(S.hechos[k])toast('Día '+(k+1)+' completado');break;
+ case 'mes':S.meses[k]=!S.meses[k];save();re();break;
+ case 'cal':{const f=dDate||hoy();S.diario[f]=S.diario[f]||{};S.diario[f].cal=+el.dataset.n;save();re();break}
+ case 'guardar-d':{const f=dDate||hoy();S.diario[f]=S.diario[f]||{};document.querySelectorAll('[data-d]').forEach(x=>{S.diario[f][x.dataset.d]=x.value});if(!entry(S.diario[f])){toast('Falta la hora de acostarte y levantarte');return}save();re();toast('Noche guardada');break}
+ case 'aplicar-v':S.ventana=+v;save();toast('Ventana aplicada');break;
+ case 'run':startRun(TECNICAS.find(t=>t.id===el.dataset.id));break;
+ case 'stop':stopRun();re();break;
+ case 'sos-next':sosI=Math.min(sosI+1,SOS_PASOS.length-1);re();break;
+ case 'sos-prev':sosI=Math.max(sosI-1,0);re();break;
+ case 'sos-t':sosTimer();break;
+ case 'sos-r':if(sosT){clearInterval(sosT.iv);sosT=null}sosTimer.el=0;re();break;
+ case 'sos-resp':if(RUN&&RUN.sos){stopRun();el.textContent='Respirar conmigo (4-6)'}else sosResp();break;
+ case 'rdur':S.rutina.dur=+v;save();re();break;
+ case 'radd':S.rutina.pasos.push({n:CAT_RUT[i][0],m:CAT_RUT[i][1]});save();re();break;
+ case 'rdel':S.rutina.pasos.splice(i,1);save();re();break;
+ case 'rup':if(i>0){const p=S.rutina.pasos;[p[i-1],p[i]]=[p[i],p[i-1]];save();re()}break;
+ case 'rdn':{const p=S.rutina.pasos;if(i<p.length-1){[p[i+1],p[i]]=[p[i],p[i+1]];save();re()}break}
+ case 'rgo':rutRun={i:0,el:0};re();break;
+ case 'rst':rutTimer();break;
+ case 'rnx':if(rutRun.iv)clearInterval(rutRun.iv);rutRun={i:rutRun.i+1,el:0};re();if(rutRun.i>=S.rutina.pasos.length)rutRun=null;break;
+ case 'cr':cr[+el.dataset.q]=+v;re();break;
+ case 'crono-ok':{if(Object.keys(cr).length<10)break;const sc=Object.keys(cr).reduce((s,x)=>s+cr[x],0);const r=CRONO_RES.find(x=>sc>=x[0]&&sc<=x[1]);S.crono={n:r[2],t:r[3],s:sc};save();cr={};re();break}
+ case 'crono-re':S.crono=null;cr={};save();re();break;
+ case 'tt':S.turno=Object.assign({tipo:'noche',s:'22:00',e:'06:00'},S.turno,{tipo:v});const d={noche:['22:00','06:00'],manana:['06:00','14:00'],tarde:['14:00','22:00'],libre:['06:00','07:00']}[v];S.turno.s=d[0];S.turno.e=d[1];save();re();break;
+ case 'ctab':cenaTab=v;re();break;
+ case 'csel':{const s=S.cena.sel,j=s.indexOf(i);j<0?s.push(i):s.splice(j,1);save();re();break}
+ case 'ccomp':{const n=el.dataset.n;S.cena.comp[n]=!S.cena.comp[n];save();re();break}
+ case 'cuarto':S.cuarto[i]=!S.cuarto[i];save();re();break;
+ case 'print':window.print();break;
+ case 'export':{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='dormir-bien-copia.json';l.click();break}
+ case 'reset':if(confirm('¿Borrar todos tus datos de este dispositivo?')){localStorage.removeItem(KEY);location.reload()}break}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.nota!=null){S.notas[t.dataset.nota]=t.value;save()}
+ else if(t.hasAttribute('data-ant')){S.ant.txt=t.value;save()}
+ else if(t.dataset.c){S.calc=S.calc||{};S.calc[t.dataset.c]=t.value;save();const p=t;re();const n=document.querySelector('[data-c="'+p.dataset.c+'"]');if(n)n.focus()}
+ else if(t.dataset.t){S.turno=Object.assign({tipo:'noche',s:'22:00',e:'06:00'},S.turno);S.turno[t.dataset.t]=t.value;save();re()}});
+document.addEventListener('change',e=>{if(e.target.id==='dfecha'){dDate=e.target.value;re()}});
+window.addEventListener('hashchange',render);
+render();
+
+</script></body></html>
