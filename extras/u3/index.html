@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turnos sin agotamiento · Dormir bien</title>
+<style>
+:root{--crema:#FBF6EC;--arena:#F1E7D3;--arena2:#E8DCC2;--ink:#26324B;--ink2:#4A5D82;--ink3:#6F82A8;--ambar:#C98B4A;--ambar-d:#8A5A22;--salvia:#8FA58A;--salvia-d:#4F6B4B;--rojo:#A8483A;--card:#FFFDF8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:700;line-height:1.2;margin:0 0 .5rem}
+h1{font-size:1.55rem}h2{font-size:1.3rem;margin-top:.25rem}h3{font-size:1.05rem}
+p{margin:.4rem 0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{background:var(--crema);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(38,50,75,.08)}
+.top .wrap:first-child{padding-top:10px}
+.brand{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0}
+.sub{margin:0;color:var(--ink2);font-size:.9rem}
+.prog{display:flex;align-items:center;gap:10px;margin:8px 0}
+.bar{flex:1;height:8px;background:var(--arena2);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--salvia);transition:width .5s ease}
+.progtxt{font-size:.8rem;color:var(--ink2);min-width:2.8em;text-align:right}
+.next{background:var(--ink);color:#fff;font-size:.9rem;padding:7px 0}
+.next .wrap{display:flex}
+.tabs{background:var(--arena);border-top:1px solid var(--arena2)}
+.tabrow{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:thin}
+.tabrow button{flex:0 0 auto;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink2);font:inherit;font-weight:600;border-radius:12px;cursor:pointer}
+.tabrow button[aria-selected=true]{background:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+main{padding-top:14px;padding-bottom:40px}
+.panel[hidden]{display:none}
+.card{background:var(--card);border-radius:18px;box-shadow:0 2px 12px rgba(38,50,75,.09);padding:16px;margin:0 0 14px}
+.card.sand{background:var(--arena)}
+.muted{color:var(--ink2);font-size:.9rem}
+.small{font-size:.82rem}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--ambar);background:var(--ambar);color:#2a1b08;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink3)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:.9rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>*{flex:1 1 130px}
+label.f{display:block;font-size:.85rem;font-weight:600;color:var(--ink2)}
+label.f input,label.f select{display:block;width:100%;min-height:44px;margin-top:3px;border:1.5px solid var(--arena2);border-radius:10px;background:#fff;padding:0 10px;font:inherit;color:var(--ink)}
+.seg{display:flex;flex-direction:column;gap:8px}
+.seg button{text-align:left;min-height:56px;border:2px solid var(--arena2);background:#fff;border-radius:14px;padding:8px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.seg button b{display:block}
+.seg button span{font-size:.85rem;color:var(--ink2)}
+.seg button[aria-pressed=true]{border-color:var(--ambar);background:#FFF3E0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ink3);background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.seqrow{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.seqrow input[type=number]{width:70px;min-height:44px;border:1.5px solid var(--arena2);border-radius:10px;padding:0 8px;font:inherit}
+.seqrow select{min-height:44px;border:1.5px solid var(--arena2);border-radius:10px;padding:0 8px;font:inherit;background:#fff;flex:1 1 150px}
+.seqprev{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.seqprev i{font-style:normal;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff}
+.k-M,.k-A,.k-B{background:#6F82A8}.k-T{background:#C98B4A}.k-N{background:#26324B}.k-D{background:#8FA58A}
+.tipcard{border-left:5px solid var(--ambar);background:#FFF8EC;border-radius:12px;padding:10px 14px;margin:10px 0}
+.tipcard.ok{border-color:var(--salvia);background:#F1F6EF}
+.tipcard.warn{border-color:var(--rojo);background:#FBEDEA}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+
+.clockwrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.clockwrap svg{width:min(100%,330px);height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--ink2);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.daysel{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.daysel button{flex:0 0 auto;min-height:44px;min-width:52px;border:1.5px solid var(--arena2);background:#fff;border-radius:12px;font:inherit;font-size:.82rem;color:var(--ink);cursor:pointer;line-height:1.2}
+.daysel button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.evlist{list-style:none;margin:8px 0 0;padding:0}
+.evlist li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--arena2)}
+.evlist time{flex:0 0 92px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.evlist .dot{flex:0 0 12px;height:12px;border-radius:4px;margin-top:6px}
+.evlist .tx b{display:block}
+.evlist .tx span{font-size:.85rem;color:var(--ink2)}
+.tblscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;font-size:.85rem}
+table.t th,table.t td{border:1px solid var(--arena2);padding:6px 7px;text-align:left;vertical-align:top}
+table.t th{background:var(--arena);font-size:.78rem}
+table.t td.today,table.t tr.today td{background:#FFF3E0}
+.cb{display:inline-flex;align-items:center;gap:4px;min-height:24px;cursor:pointer}
+.cb input{position:absolute;opacity:0;width:44px;height:44px;margin:0;cursor:pointer}
+.cb{position:relative}
+.cb .bx{display:inline-block;width:20px;height:20px;border:2px solid var(--ink3);border-radius:6px;background:#fff;flex:0 0 auto}
+.cb input:checked+.bx{background:var(--salvia);border-color:var(--salvia-d);box-shadow:inset 0 0 0 3px #fff}
+.cb input:focus-visible+.bx{outline:3px solid var(--ambar);outline-offset:2px}
+.cell{display:flex;flex-direction:column;gap:3px;min-width:96px}
+.cell .cbrow{display:flex;gap:6px;align-items:flex-start}
+.kit{list-style:none;padding:0;margin:0}
+.kit li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--arena2);align-items:flex-start}
+.kit li.done .kt{text-decoration:line-through;color:var(--ink3)}
+.kit .kt b{display:block}
+.kit .kt span{font-size:.85rem;color:var(--ink2)}
+.scripts{display:grid;gap:10px}
+.script q{display:block;font-family:Georgia,serif;font-style:italic;margin:6px 0;color:var(--ink)}
+.cartel{border:4px double var(--ink);border-radius:18px;background:#fff;padding:22px 16px;text-align:center;margin:10px auto;max-width:420px}
+.cartel .moon{width:64px;height:64px}
+.cartel h3{font-size:1.6rem;margin:6px 0}
+.cartel p{margin:4px 0}
+.cartel .big{font-family:Georgia,serif;font-size:1.25rem}
+.chartbox svg{width:100%;height:auto;display:block}
+.entries{list-style:none;padding:0;margin:8px 0}
+.entries li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--arena2);font-size:.9rem}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.stat div{flex:1 1 100px;background:var(--arena);border-radius:12px;padding:8px 12px}
+.stat b{display:block;font-size:1.3rem;font-family:Georgia,serif}
+.foot{margin-top:24px;border-top:1px solid var(--arena2);padding-top:12px}
+.note{font-size:.82rem;color:var(--ink2)}
+.hourtbl td:first-child{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;width:58px}
+.hourtbl tr.sleeprow td{background:#E9EEF8}
+.hourtbl tr.workrow td{background:#EFEAE0}
+.printhead{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.acto{width:100%;height:auto;display:block}
+
+@media print{
+ :root{--crema:#fff}
+ body{background:#fff;color:#000;font-size:11pt}
+ .top,.tabs,.next,.foot,.noprint,button,.btn,.daysel,details>summary{display:none!important}
+ .panel{display:none!important}
+ body[data-printing] .panel.printing{display:block!important}
+ body[data-printing] .panel.printing[hidden]{display:block!important}
+ .wrap{max-width:none;padding:0}
+ .card{box-shadow:none;border:1px solid #bbb;border-radius:8px;page-break-inside:avoid;break-inside:avoid;background:#fff}
+ .card.noprintcard{display:none!important}
+ .printhead{display:block;margin-bottom:6pt}
+ table.t{font-size:9pt}
+ table.t th,table.t td{border:1px solid #666;background:#fff!important}
+ table.t th{background:#eee!important}
+ .tblscroll{overflow:visible}
+ tr{page-break-inside:avoid}
+ .cb .bx{border:1.5px solid #000;width:14px;height:14px;background:#fff!important;box-shadow:none!important}
+ .cb input:checked+.bx{background:#000!important;box-shadow:inset 0 0 0 2px #fff!important}
+ .cartel{max-width:none;border-width:6px;padding:40px 20px;page-break-inside:avoid}
+ .cartel h3{font-size:34pt}.cartel .big{font-size:20pt}
+ .hourtbl tr.sleeprow td{background:#e6e6e6!important}
+ body[data-printing=kit] .panel .card:not(.cartelcard){display:none!important}
+ .acto{max-width:260px!important;max-height:34mm}
+ .cell{flex-direction:row!important;justify-content:space-between;gap:4px}
+ .printhead h2{margin:0 0 3pt;font-size:14pt}
+ .panel.printing .card{padding:8px}
+ table.weektbl{font-size:7.5pt}
+ table.weektbl td,table.weektbl th{padding:3px 4px}
+ .cell{min-width:0}
+ .hourtbl{font-size:8.5pt}.hourtbl td{padding:2px 5px!important;line-height:1.25}
+ a{color:#000;text-decoration:none}
+}
+
+</style>
+<style id="pagestyle"></style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="brand">Dormir bien · Mensasana</p>
+    <h1>Turnos sin agotamiento</h1>
+    <p class="sub">Plan de sueño para turnos de noche y rotativos</p>
+    <div class="prog" aria-label="Progreso"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progbar"><span id="progfill"></span></div><span id="progtxt" class="progtxt">0 %</span></div>
+  </div>
+  <div class="next" role="timer" aria-live="polite" id="nextbar"><div class="wrap"><span id="nexttxt">Calculando…</span></div></div>
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <div class="wrap tabrow">
+      <button role="tab" data-nav data-tab="plan" aria-selected="true">Planificador</button>
+      <button role="tab" data-nav data-tab="semana" aria-selected="false">Semana</button>
+      <button role="tab" data-nav data-tab="dia" aria-selected="false">Día tipo</button>
+      <button role="tab" data-nav data-tab="kit" aria-selected="false">Kit y familia</button>
+      <button role="tab" data-nav data-tab="seg" aria-selected="false">Seguridad</button>
+      <button role="tab" data-nav data-tab="reg" aria-selected="false">Registro</button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+<section class="panel" id="p-plan" role="tabpanel" data-printable="plan"></section>
+<section class="panel" id="p-semana" role="tabpanel" hidden data-printable="semana"></section>
+<section class="panel" id="p-dia" role="tabpanel" hidden data-printable="dia"></section>
+<section class="panel" id="p-kit" role="tabpanel" hidden data-printable="kit"></section>
+<section class="panel" id="p-seg" role="tabpanel" hidden data-printable="seg"></section>
+<section class="panel" id="p-reg" role="tabpanel" hidden data-printable="reg"></section>
+<footer class="foot">
+  <p class="note">Esto es educación para dormir mejor, no sustituye la consulta con un profesional sanitario. Si llevas más de 3 meses durmiendo mal, o hay ronquidos fuertes con pausas, tristeza persistente o somnolencia peligrosa al volante, consúltalo.</p>
+  <p class="note">Las horas que calcula la app son orientativas: ajústalas a tu cuerpo, a tu trayecto y a tu convenio.</p>
+  <button class="btn ghost" id="btn-borrar">Borrar mi progreso</button>
+</footer>
+</main>
+<script>
+var TURNOS=[
+ {id:'noche',nombre:'Noche fija',desc:'Siempre de noche (p. ej. 22:00-06:00)',
+  codes:{N:{label:'Noche',in:'22:00',out:'06:00'}},
+  presets:[{t:'5 noches + 2 libres',seq:[{n:5,c:'N'},{n:2,c:'D'}]},{t:'4 noches + 3 libres',seq:[{n:4,c:'N'},{n:3,c:'D'}]},{t:'3 noches + 4 libres',seq:[{n:3,c:'N'},{n:4,c:'D'}]}]},
+ {id:'rotativo',nombre:'Rotativo M/T/N',desc:'Mañana, tarde y noche en ciclo (p. ej. 2M-2T-2N-2 libres)',
+  codes:{M:{label:'Mañana',in:'06:00',out:'14:00'},T:{label:'Tarde',in:'14:00',out:'22:00'},N:{label:'Noche',in:'22:00',out:'06:00'}},
+  presets:[{t:'2M-2T-2N-2L',seq:[{n:2,c:'M'},{n:2,c:'T'},{n:2,c:'N'},{n:2,c:'D'}]},{t:'Semanal M-T-N',seq:[{n:5,c:'M'},{n:2,c:'D'},{n:5,c:'T'},{n:2,c:'D'},{n:5,c:'N'},{n:2,c:'D'}]},{t:'3M-3T-3N-3L',seq:[{n:3,c:'M'},{n:3,c:'T'},{n:3,c:'N'},{n:3,c:'D'}]}]},
+ {id:'doce',nombre:'Turnos de 12 h',desc:'Turnos largos con días de descanso (p. ej. 19:00-07:00)',
+  codes:{A:{label:'Turno 12 h',in:'19:00',out:'07:00'},B:{label:'Turno 12 h (2.º)',in:'07:00',out:'19:00'}},
+  presets:[{t:'2 turnos + 2 libres',seq:[{n:2,c:'A'},{n:2,c:'D'}]},{t:'3 turnos + 3 libres',seq:[{n:3,c:'A'},{n:3,c:'D'}]},{t:'2 día + 2 noche + 4 libres',seq:[{n:2,c:'B'},{n:2,c:'A'},{n:4,c:'D'}]}]}
+];
+var CODE_NAMES={M:'Mañana',T:'Tarde',N:'Noche',A:'Turno 12 h',B:'Turno 12 h (2.º)',D:'Descanso'};
+var COLORS={sleep:'#4A5D82',nap:'#6F82A8',work:'#26324B',commute:'#B8B2A4',light:'#E0A347',dark:'#7A6A8A',caf:'#8A5A22',meal:'#8FA58A',snack:'#A9BEA4',ex:'#C46A4A',wind:'#9AAFD0'};
+var KIND_NAMES={sleep:'Sueño principal',nap:'Siesta',work:'Turno',commute:'Trayecto',light:'Luz brillante',dark:'Luz baja / gafas',caf:'Cafeína',meal:'Comida',snack:'Snack',ex:'Ejercicio',wind:'Desconexión'};
+
+var KIT=[
+ {t:'Cortinas opacas o lámina oscura en la ventana',d:'Que no se vea la rendija de luz. Con la luz fuera, el cuerpo entiende que es de noche aunque sea mediodía.'},
+ {t:'Tapones de oídos cómodos',d:'Pruébalos antes: de espuma o moldeables. Pon una alarma que sí oigas (vibración o luz).'},
+ {t:'Antifaz suave',d:'Sin presión sobre los ojos. Ideal si no puedes oscurecer del todo la habitación.'},
+ {t:'Móvil en «No molestar» con excepciones',d:'Permite solo a familia cercana y a tu trabajo. Silencia grupos y avisos de compras.'},
+ {t:'Aviso a la familia y vecinos',d:'Comparte tu calendario de turnos y las horas de sueño en la nevera o en el grupo familiar.'},
+ {t:'Cartel de «No molestar» en la puerta',d:'Lo generas en la sección de abajo, con tu nombre y la hora hasta la que duermes.'},
+ {t:'Habitación fresca: unos 18-19 °C',d:'De día cuesta más: ventilador o ventilar a primera hora, antes de acostarte.'},
+ {t:'Gafas de sol para el trayecto de vuelta',d:'Mejor si son oscuras y envuelven. Evitan que la luz de la mañana te «despierte» el reloj interno.'},
+ {t:'Comida preparada para el turno',d:'Una cena ligera y un snack (fruta, yogur, frutos secos) en la bolsa. Evitas máquinas y fritos.'},
+ {t:'Rutina de desconexión de 20-30 min',d:'Ducha templada, luz tenue, respiración lenta y nada de pantallas con noticias o trabajo.'}
+];
+var CONDUCIR=[
+ {t:'Antes de salir',d:'Si has dormido menos de lo habitual o notas la cabeza pesada, no cojas el volante «por inercia»: valora transporte público, compañero o taxi.'},
+ {t:'Señales de que debes parar ya',d:'Bostezos repetidos, parpadeos pesados, no recordar el último tramo, irte del carril, cabezadas. Ábrete a la siguiente zona segura, no sigas «hasta casa».'},
+ {t:'Siesta de 20 minutos',d:'Para en un lugar seguro, con el coche apagado y la alarma a 20 min. Si puedes, toma antes un café pequeño: hace efecto al despertar. Espera 10 min antes de arrancar.'},
+ {t:'Lo que no funciona',d:'Ventanillas abiertas, música alta o aire frío solo te dan unos minutos de falsa alerta. No son una solución.'},
+ {t:'Comparte coche',d:'Turnarse al volante o hablar con un acompañante ayuda. Si hay otro compañero con el mismo horario, organizad quién conduce de vuelta.'},
+ {t:'Trayecto largo tras noche o turno de 12 h',d:'Descansa 20 min antes de salir, si es posible. Y avisa a tu jefe de que preferirías un relevo si estás a punto de caer.'}
+];
+var FAMILIA=[
+ {t:'Pareja',d:'Propón dos franjas de «tiempo juntos» al día (p. ej. al despertarte y antes de tu turno) y una de silencio.',q:'Necesito dormir de 7:00 a 15:00 para aguantar mis turnos. A cambio, cada tarde a las 17:00 estoy contigo sin móvil. ¿Te viene bien?'},
+ {t:'Hijos pequeños',d:'Un código visual sencillo: puerta con cartel y un «dibujo de la luna». Ofrece una actividad concreta cuando despiertes.',q:'Cuando la puerta tiene la luna, papá o mamá duerme. Cuando se abre, jugamos 30 minutos al juego que elijas.'},
+ {t:'Adolescentes o convivientes',d:'Pide pactos concretos: auriculares, aspiradora en una hora fija, no llamar al timbre.',q:'¿Podemos acordar que entre 8:00 y 15:00 no se usa la aspiradora ni se pone música alta? Te lo agradezco mucho.'},
+ {t:'Amigos y familia extensa',d:'Avisa con calendario y ofrece planes en tus días libres. No tienes que estar disponible siempre.',q:'Los días 12 y 13 libro. ¿Quedamos uno de ellos por la tarde? Cuando trabajo de noche no cojo llamadas por el día.'},
+ {t:'Tareas de casa',d:'Reparte según horas de energía real, no según quién «está en casa».',q:'¿Repartimos las tareas por franjas? Yo hago compra y comida en mis días libres y tú las de las mañanas de turno.'},
+ {t:'Cuando estás agotado',d:'Habla en primera persona, sin reproche. Pide una cosa concreta.',q:'Hoy llego muy cansado y me irritaría con facilidad. Necesito una hora de calma antes de hablar de nada importante.'}
+];
+
+var ALERTAS=[
+ {t:'Somnolencia peligrosa',d:'Te quedas dormido al conducir, en reuniones o con una máquina en marcha, o necesitas parar con frecuencia.'},
+ {t:'Microsueños',d:'Cabezadas de segundos, no recordar un tramo del camino, ojos que se cierran sin querer.'},
+ {t:'Más de 3 meses durmiendo mal',d:'Aunque ya apliques el plan: dormir menos de lo necesario o despertar cansado de forma continua.'},
+ {t:'Ronquidos fuertes con pausas',d:'Si alguien nota que dejas de respirar o te ahogas al dormir, consúltalo.'},
+ {t:'Tristeza persistente, ansiedad o irritabilidad intensa',d:'Si dura semanas y afecta a tu día a día.'},
+ {t:'Dependencia de estimulantes para aguantar',d:'Si necesitas cantidades crecientes de cafeína o similares para no caerte durante el turno.'},
+ {t:'Dolor en el pecho o palpitaciones fuertes',d:'Busca atención médica sin esperar.'}
+];
+var REGLAS=[
+ 'Sueño principal: objetivo de 7-9 h cuando el turno lo permite; tras una noche fija empieza unos 20 min después de llegar a casa. Antes de un turno de mañana temprano, se calcula hacia atrás desde la hora de levantarte.',
+ 'Siesta: 25 min unas 3 h antes de entrar a un turno de noche; en la primera noche de la racha, 90 min unas 5 h y media antes (un ciclo completo).',
+ 'Luz: luz brillante en la primera parte del turno de noche y luz baja las 2 últimas horas, con gafas de sol en el trayecto. Al despertarte, 45 min de luz natural si es de día.',
+ 'Cafeína: una dosis pequeña al empezar el turno de noche y última hora 7 h antes de acostarte.',
+ 'Comidas: cena ligera antes del turno de noche, snack a mitad del turno y nada copioso 2-3 h antes de dormir.',
+ 'Ejercicio: 40 min moderados entre 1 h 30 min tras despertar y 4 h antes de acostarte.',
+ 'Días de descanso: si el siguiente turno de noche es en 1-2 días, mantén horario nocturno (bloque ancla); si pasan 3 o más, duerme poco (3-4 h) la mañana tras la última noche y acuéstate a tu hora normal para recolocar el reloj.'
+];
+var DORMIR_META={id:'u3',counts:{turnos:TURNOS.length}};
+window.DORMIR_META=DORMIR_META;
+
+</script>
+<script>
+var PFX='dormir-u3-';
+function lsGet(k,d){try{var v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hm(s){var p=String(s||'0:0').split(':');return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0)}
+function fmt(m){m=((Math.round(m)%1440)+1440)%1440;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2)}
+function dur(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+r+' min':'')):(r+' min')}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function parseIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function dayDiff(a,b){return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5)}
+var DOW=['dom','lun','mar','mié','jue','vie','sáb'];
+function defaultState(){
+ var t=new Date(),mon=new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7));
+ var cfg={};TURNOS.forEach(function(x){cfg[x.id]={codes:JSON.parse(JSON.stringify(x.codes)),seq:JSON.parse(JSON.stringify(x.presets[0].seq))}});
+ return {tipo:'noche',nombre:'',bed:'23:00',wake:'07:00',commute:30,anchor:iso(mon),cfg:cfg,wk:null,sel:null,dayTipo:null,hasPlan:false}
+}
+var S=lsGet('state',null);
+(function(){var d=defaultState();if(!S||!S.cfg)S=d;else{for(var k in d)if(S[k]===undefined)S[k]=d[k];TURNOS.forEach(function(x){if(!S.cfg[x.id])S.cfg[x.id]=d.cfg[x.id]})}})();
+function save(){lsSet('state',S)}
+var CHK=lsGet('chk',{});var KITC=lsGet('kit',{});var LOG=lsGet('log',[]);var HOURS=lsGet('hours',{});
+function today(){return new Date()}
+function todayIdx(){return dayDiff(today(),parseIso(S.anchor))}
+function nowAbs(){var n=today();return todayIdx()*1440+n.getHours()*60+n.getMinutes()}
+function dateOfIdx(i){var a=parseIso(S.anchor);return new Date(a.getFullYear(),a.getMonth(),a.getDate()+i)}
+
+/* Motor de cálculo: todo en minutos absolutos desde las 00:00 del día 0 (día 1 del ciclo). */
+function expandSeq(seq){var o=[];(seq||[]).forEach(function(b){for(var i=0;i<(+b.n||0);i++)o.push(b.c)});return o}
+function cfgNow(){return S.cfg[S.tipo]}
+function codeAt(cfg,i){var q=expandSeq(cfg.seq);if(!q.length)return 'D';return q[((i%q.length)+q.length)%q.length]}
+function classify(i,s,e){
+ var ov=0;for(var k=i-1;k<=i+1;k++){var a=k*1440-120,b=k*1440+360;ov+=Math.max(0,Math.min(e,b)-Math.max(s,a))}
+ if(ov>=180)return 'night';
+ var sc=((s%1440)+1440)%1440;
+ return (sc>=240&&sc<=420)?'early':'day';
+}
+function build(st,lo,hi){
+ var cfg=st.cfg[st.tipo],com=+st.commute||0,bedMin=hm(st.bed),wakeMin=hm(st.wake);
+ if(bedMin<720)bedMin+=1440;
+ var D0=((wakeMin+1440-(bedMin%1440))%1440)||480;D0=Math.max(360,Math.min(600,D0));
+ var shifts=[],i,c,cd;
+ for(i=lo;i<=hi;i++){c=codeAt(cfg,i);cd=cfg.codes[c];
+  if(c==='D'||!cd)continue;
+  var s=hm(cd.in),e=hm(cd.out);if(e<=s)e+=1440;
+  shifts.push({day:i,code:c,label:(cd.label||CODE_NAMES[c]||c),S:i*1440+s,E:i*1440+e,d:e-s,kind:classify(i,i*1440+s,i*1440+e)});
+ }
+ var blocks=[],ev=[];
+ function overl(a0,a1,b0,b1){return Math.min(a1,b1)>Math.max(a0,b0)}
+ function addB(t0,d,role,label,note,kind){if(d<20)return null;var b={t0:t0,dur:d,kind:kind||'sleep',role:role,label:label,note:note};blocks.push(b);return b}
+ function clashSleep(t0,t1,m){return blocks.some(function(b){return b.kind==='sleep'&&overl(t0-m,t1+m,b.t0,b.t0+b.dur)})}
+ function clashShift(t0,t1,m){return shifts.some(function(h){return overl(t0-m,t1+m,h.S-com,h.E+com)})}
+ var j,k,n,p;
+ for(j=0;j<shifts.length;j++){k=shifts[j];n=shifts[j+1];p=shifts[j-1];
+  if(k.kind==='night'){
+   var startA=k.E+com+20,offDays=n?n.day-k.day-1:9,keep=n&&n.kind==='night'&&offDays<=2;
+   if(keep){
+    var d1=Math.max(300,Math.min(480,n.S-270-startA));
+    addB(startA,d1,'keep','Dormir tras la noche','Sueño completo: habrá otra noche pronto, mantén el horario nocturno.');
+    for(var q=1;q<=offDays;q++){var t0=k.E+q*1440-180;addB(t0,Math.min(480,n.S-270-t0),'keepoff','Sueño en tu día libre (ancla nocturna)','Mantén el horario de noche 1-2 días: acuéstate tarde y duerme hasta media mañana.')}
+   }else{
+    if(!n||n.S>startA+240)addB(startA,210,'reco','Sueño corto de recolocación (3-4 h)','Pon alarma. Sal a la luz natural y aguanta despierto hasta tu hora normal esta noche.');
+   }
+  }else{
+   var wI=k.S-com-75,dayStart=Math.floor(wI/1440)*1440,wN=dayStart+wakeMin;
+   if(wI<wN-5){
+    var bedFloor=dayStart-1440+1290,t1=Math.max(wI-D0,bedFloor);
+    addB(t1,wI-t1,'early','Sueño antes del turno de mañana','Acuéstate pronto y deja el móvil fuera de la cama. Si no te duermes, descansa sin forzar.');
+   }
+  }
+ }
+ /* primera noche de racha: acostarse más tarde la noche previa */
+ shifts.forEach(function(k,j){
+  if(k.kind!=='night')return;var p=shifts[j-1];
+  var first=!p||p.kind!=='night'||(k.day-p.day-1)>2;k.first=first;
+  if(!first)return;
+  var nn=k.day-1,t0=nn*1440+bedMin+120;
+  if(!clashShift(t0,t0+D0,0)&&!clashSleep(t0,t0+D0,60))addB(t0,D0,'prep','Sueño previo a la primera noche','Acuéstate 2 h más tarde de lo habitual y duerme hasta tarde: llegas con la noche «ya empezada».');
+ });
+ /* noches normales */
+ for(n=lo;n<=hi;n++){
+  var t0n=n*1440+bedMin,t1n=t0n+D0;
+  var blockers=shifts.filter(function(h){return overl(t0n,t1n,h.S-com,h.E+com+45)});
+  var ok=true;
+  blockers.forEach(function(h){if(h.kind==='night'||h.S>=t0n-com)ok=false;else t0n=Math.max(t0n,h.E+com+45)});
+  if(!ok)continue;
+  t1n=t0n+D0;
+  var nx=shifts.filter(function(h){return h.S>t0n})[0];
+  if(nx&&t1n>nx.S-com-75)t1n=nx.S-com-75;
+  if(t1n-t0n<300)continue;
+  if(clashShift(t0n,t1n,0)||clashSleep(t0n,t1n,180))continue;
+  addB(t0n,t1n-t0n,'normal','Sueño de la noche','Tu horario habitual: regularidad antes que perfección.');
+ }
+ /* siestas antes de turno de noche */
+ shifts.forEach(function(k){
+  if(k.kind!=='night')return;
+  var long=k.first,t0=long?k.S-330:k.S-180,d=long?90:25;
+  if(!clashSleep(t0,t0+d,45)&&!clashShift(t0,t0+d,0))addB(t0,d,'nap',long?'Siesta preventiva larga (primera noche)':'Siesta preventiva','Un ciclo completo si es la primera noche; si no, 25 min con alarma.','nap');
+ });
+ blocks.sort(function(a,b){return a.t0-b.t0});
+ var mains=blocks.filter(function(b){return b.kind==='sleep'});
+ function push(t0,d,kind,label,note){ev.push({t0:t0,dur:d,kind:kind,label:label,note:note||''})}
+ blocks.forEach(function(b){push(b.t0,b.dur,b.kind,b.label,b.note)});
+ shifts.forEach(function(k){
+  push(k.S,k.d,'work',k.label+' '+fmt(k.S)+'-'+fmt(k.E),'');
+  if(com>0){push(k.S-com,com,'commute','Trayecto al trabajo','');
+   push(k.E,com,'commute','Trayecto de vuelta',k.kind==='night'?'Gafas de sol y, si notas sueño al volante, para y descansa 20 min.':'')}
+  if(k.kind==='night'){
+   var lt=Math.max(60,Math.min(240,k.d-180));
+   push(k.S,lt,'light','Luz brillante','Busca la luz más intensa del puesto en la primera parte del turno.');
+   push(k.E-120,120+com,'dark','Baja la luz y gafas de sol','Luz tenue las 2 últimas horas, sin pantallas brillantes; gafas de sol en el trayecto.');
+   push(k.S-90,30,'meal','Cena ligera antes de entrar','Verdura, proteína y algo de hidrato; sin fritos.');
+   push(k.S+Math.round(k.d/2),20,'snack','Snack de mitad de turno','Fruta, yogur o frutos secos. Evita dulces y bollería.');
+   push(k.S+30,0,'caf','Café pequeño de inicio','Una sola dosis pequeña para arrancar.');
+  }else if(k.d>=600){push(k.S+Math.round(k.d/2),20,'snack','Snack a media jornada','Algo ligero con proteína.')}
+ });
+ mains.forEach(function(b,ix){
+  var after=b.role==='keep'||b.role==='reco',w=b.t0+b.dur,prevW=ix?mains[ix-1].t0+mains[ix-1].dur:-1e9;
+  var cut=b.t0-420;
+  if(cut>prevW+60)push(cut,0,'caf','Última cafeína del día','Unas 7 h antes de acostarte. Después, agua o infusión sin cafeína.');
+  push(b.t0-45,45,'wind',after?'Llegas a casa: luz tenue y kit de sueño':'Rutina de desconexión','Luz baja, ducha templada, móvil en no molestar.');
+  if(!after&&b.role!=='keepoff'&&b.role!=='early')push(b.t0-150,30,'meal','Cena ligera','Nada copioso en las 2-3 h antes de dormir.');
+  if(after)push(b.t0-25,20,'meal','Algo ligero (opcional)','Yogur o tostada. Nada copioso antes de dormir.');
+  var wc=((w%1440)+1440)%1440;
+  if(b.dur>=180){
+   push(w+45,30,'meal',wc<660?'Desayuno':'Comida completa','Come con proteína y fruta tras despertar.');
+   if(wc>=300&&wc<1080)push(w,45,'light',wc<720?'Luz natural de la mañana':'Luz natural de la tarde','Sal al exterior; ancla el reloj.');
+   var nx2=mains[ix+1],lim=nx2?nx2.t0-240:w+14*60,st2=w+90,fin=0;
+   for(var tt=st2;tt+40<=lim&&!fin;tt+=15){
+    if(!clashShift(tt,tt+40,30)&&!ev.some(function(e){return(e.kind==='nap'||e.kind==='meal'||e.kind==='snack')&&overl(tt-10,tt+50,e.t0,e.t0+Math.max(e.dur,1))})&&!blocks.some(function(x){return overl(tt,tt+40,x.t0,x.t0+x.dur)})){push(tt,40,'ex','Ejercicio moderado (40 min)','Caminar rápido, bici o fuerza ligera; termina 4 h antes de acostarte.');fin=1}
+   }
+  }
+ });
+ ev.sort(function(a,b){return a.t0-b.t0||(b.dur-a.dur)});
+ return {shifts:shifts,blocks:blocks,events:ev,D0:D0};
+}
+function rangeFor(extraFrom,extraTo){
+ var L=Math.max(1,expandSeq(cfgNow().seq).length),lo=Math.min(0,extraFrom,todayIdx())-L-4,hi=Math.max(L,extraTo,todayIdx()+1)+L+4;
+ return [lo,hi];
+}
+var _cache=null,_ckey='';
+function plan(wk){
+ var w=(wk==null)?curWeek():wk,r=rangeFor(w*7,w*7+7),key=JSON.stringify([S.tipo,S.cfg[S.tipo],S.bed,S.wake,S.commute,r]);
+ if(_cache&&_ckey===key)return _cache;
+ _cache=build(S,r[0],r[1]);_ckey=key;return _cache;
+}
+function curWeek(){return S.wk==null?Math.floor(todayIdx()/7):S.wk}
+function dayEvents(P,i){var a=i*1440,b=a+1440;return P.events.filter(function(e){return e.t0>=a&&e.t0<b})}
+function dayCode(i){return codeAt(cfgNow(),i)}
+
+/* Pestaña Planificador: ajustes, reloj de 24 h y lista del día */
+function selDay(){var w=curWeek(),s=S.sel;if(s==null||s<w*7||s>=w*7+7)s=(todayIdx()>=w*7&&todayIdx()<w*7+7)?todayIdx():w*7;return s}
+function dayLabel(i){var d=dateOfIdx(i);return DOW[d.getDay()]+' '+d.getDate()}
+function polar(r,m){var a=(m/1440)*2*Math.PI-Math.PI/2;return [150+r*Math.cos(a),150+r*Math.sin(a)]}
+function arc(r,m0,m1){
+ if(m1-m0>=1439)m1=m0+1439;var a=polar(r,m0),b=polar(r,m1);return 'M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' A'+r+' '+r+' 0 '+((m1-m0)>720?1:0)+' 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1)
+}
+function clockSvg(P,i){
+ var a=i*1440,b=a+1440,g='',rings={sleep:125,nap:125,work:104,commute:104,light:83,dark:83,wind:125};
+ g+='<circle cx="150" cy="150" r="140" fill="#FFFDF8" stroke="#E8DCC2" stroke-width="2"/>';
+ g+='<path d="'+arc(70,1320,1800)+'" stroke="#E4E9F4" stroke-width="130" fill="none" opacity=".55"/>';
+ [125,104,83].forEach(function(r){g+='<circle cx="150" cy="150" r="'+r+'" fill="none" stroke="#EFE6D2" stroke-width="15"/>'});
+ P.events.forEach(function(e){
+  var r=rings[e.kind];if(!r)return;var s0=Math.max(e.t0,a),s1=Math.min(e.t0+e.dur,b);if(s1<=s0)return;
+  var col=COLORS[e.kind];
+  g+='<path d="'+arc(r,s0-a,s1-a)+'" stroke="'+col+'" stroke-width="15" fill="none" stroke-linecap="butt"><title>'+esc(e.label)+' '+fmt(e.t0)+'</title></path>';
+ });
+ for(var h=0;h<24;h++){var p1=polar(135,h*60),p2=polar(h%6?131:126,h*60);g+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="#6F82A8" stroke-width="'+(h%6?1:2)+'"/>'}
+ [0,6,12,18].forEach(function(h){var q=polar(150-0,0);var pp=polar(146,h*60);g+=''});
+ g+='<text x="150" y="12" text-anchor="middle" font-size="11" fill="#26324B" font-weight="700">0</text><text x="292" y="154" text-anchor="middle" font-size="11" fill="#26324B" font-weight="700">6</text><text x="150" y="294" text-anchor="middle" font-size="11" fill="#26324B" font-weight="700">12</text><text x="8" y="154" text-anchor="middle" font-size="11" fill="#26324B" font-weight="700">18</text>';
+ var dots=P.events.filter(function(e){return e.t0>=a&&e.t0<b&&(e.kind==='caf'||e.kind==='meal'||e.kind==='snack'||e.kind==='ex')});
+ dots.forEach(function(e){var q=polar(62,e.t0-a);
+  g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(e.kind==='caf'?5:6)+'" fill="'+COLORS[e.kind]+'" stroke="#fff" stroke-width="1.5"><title>'+esc(e.label)+' '+fmt(e.t0)+'</title></circle>'});
+ if(i===todayIdx()){var m=nowAbs()-a,p0=polar(40,m),p3=polar(138,m);g+='<line x1="'+p0[0].toFixed(1)+'" y1="'+p0[1].toFixed(1)+'" x2="'+p3[0].toFixed(1)+'" y2="'+p3[1].toFixed(1)+'" stroke="#A8483A" stroke-width="2.5" stroke-linecap="round"/>'}
+ g+='<circle cx="150" cy="150" r="5" fill="#26324B"/><text x="150" y="185" text-anchor="middle" font-size="10" fill="#4A5D82">'+esc(dayLabel(i))+'</text><text x="150" y="130" text-anchor="middle" font-size="11" fill="#26324B" font-weight="700">'+esc(codeLabel(i))+'</text>';
+ return '<svg viewBox="0 0 300 300" role="img" aria-label="Reloj de 24 horas del día '+esc(dayLabel(i))+': sueño, turno y luz">'+g+'</svg>';
+}
+function codeLabel(i){var c=dayCode(i);return c==='D'?'Libre':(cfgNow().codes[c]?(cfgNow().codes[c].label||c):c)}
+function legendHtml(){
+ var l=[['sleep','Sueño'],['nap','Siesta'],['work','Turno'],['commute','Trayecto'],['light','Luz brillante'],['dark','Luz baja'],['caf','Cafeína'],['meal','Comida'],['ex','Ejercicio']];
+ return '<div class="legend">'+l.map(function(x){return '<span><i style="background:'+COLORS[x[0]]+'"></i>'+x[1]+'</span>'}).join('')+'</div>'
+}
+function weekNav(){
+ var w=curWeek(),h='<div class="row noprint" style="align-items:center"><button class="btn ghost sm" data-wk="-1" aria-label="Semana anterior">‹ Anterior</button><span class="muted" style="text-align:center;flex:2">Semana del '+dateOfIdx(w*7).getDate()+'/'+(dateOfIdx(w*7).getMonth()+1)+'</span><button class="btn ghost sm" data-wk="1" aria-label="Semana siguiente">Siguiente ›</button></div>';
+ return h;
+}
+function eventsHtml(P,i){
+ var ev=dayEvents(P,i).filter(function(e){return e.kind!=='commute'});
+ if(!ev.length)return '<p class="muted">Sin eventos calculados para este día.</p>';
+ return '<ul class="evlist">'+ev.map(function(e){
+  var t=fmt(e.t0)+(e.dur>0&&e.kind!=='caf'?'–'+fmt(e.t0+e.dur):'');
+  return '<li><time>'+t+'</time><span class="dot" style="background:'+COLORS[e.kind]+'"></span><div class="tx"><b>'+esc(e.label)+(e.dur>=60&&e.kind!=='work'?' <small>('+dur(e.dur)+')</small>':'')+'</b>'+(e.note?'<span>'+esc(e.note)+'</span>':'')+'</div></li>'
+ }).join('')+'</ul>'
+}
+function seqEditor(){
+ var cfg=cfgNow(),keys=Object.keys(cfg.codes).concat(['D']),h='';
+ cfg.seq.forEach(function(b,ix){
+  h+='<div class="seqrow"><input type="number" min="1" max="14" value="'+b.n+'" data-seqn="'+ix+'" aria-label="Número de días del bloque '+(ix+1)+'"><select data-seqc="'+ix+'" aria-label="Tipo de día del bloque '+(ix+1)+'">'+keys.map(function(k){return '<option value="'+k+'"'+(k===b.c?' selected':'')+'>'+esc(k==='D'?'Descanso':(cfg.codes[k].label||k))+'</option>'}).join('')+'</select><button class="btn ghost sm" data-seqdel="'+ix+'" aria-label="Quitar bloque '+(ix+1)+'">Quitar</button></div>'
+ });
+ return h;
+}
+function seqPrev(){return '<div class="seqprev" aria-label="Vista del ciclo">'+expandSeq(cfgNow().seq).map(function(c,ix){return '<i class="k-'+c+'" title="Día '+(ix+1)+'">'+c+'</i>'}).join('')+'</div>'}
+function renderPlan(){
+ var T=TURNOS.filter(function(x){return x.id===S.tipo})[0],cfg=cfgNow(),h='';
+ h+='<div class="card"><h2>1. ¿Qué tipo de turno haces?</h2><div class="seg" role="group" aria-label="Tipo de turno">'+TURNOS.map(function(x){return '<button data-tipo="'+x.id+'" aria-pressed="'+(x.id===S.tipo)+'"><b>'+x.nombre+'</b><span>'+x.desc+'</span></button>'}).join('')+'</div></div>';
+ h+='<div class="card"><h2>2. Tus horarios</h2><div class="row">';
+ Object.keys(cfg.codes).forEach(function(k){var c=cfg.codes[k];h+='<label class="f">'+esc(c.label)+' · entrada<input type="time" data-in="'+k+'" value="'+c.in+'"></label><label class="f">'+esc(c.label)+' · salida<input type="time" data-out="'+k+'" value="'+c.out+'"></label>'});
+ h+='</div><div class="row" style="margin-top:8px"><label class="f">Trayecto (min, un sentido)<input type="number" id="in-com" min="0" max="180" value="'+S.commute+'"></label><label class="f">Te acuestas normalmente<input type="time" id="in-bed" value="'+S.bed+'"></label><label class="f">Te levantas normalmente<input type="time" id="in-wake" value="'+S.wake+'"></label></div>';
+ h+='<p class="muted small">Cruce de medianoche: si la salida es anterior a la entrada, se entiende que termina al día siguiente (p. ej. 19:00-07:00).</p></div>';
+ h+='<div class="card"><h2>3. Tu ciclo de trabajo</h2><p class="muted">'+(S.tipo==='noche'?'Días de trabajo y descanso de la semana.':'Edita los bloques: número de días y tipo.')+'</p><div class="chips" role="group" aria-label="Ciclos habituales">'+T.presets.map(function(p,ix){return '<button class="chip" data-preset="'+ix+'">'+p.t+'</button>'}).join('')+'</div>';
+ h+='<div id="seqed">'+seqEditor()+'</div><div class="row"><button class="btn ghost sm" id="seq-add">Añadir bloque</button></div><div id="seqprev">'+seqPrev()+'</div>';
+ h+='<div class="row"><label class="f">El día 1 del ciclo cae el<input type="date" id="in-anchor" value="'+S.anchor+'"></label><label class="f">Tu nombre (para el cartel)<input type="text" id="in-name" value="'+esc(S.nombre)+'" maxlength="30" placeholder="p. ej. Marta"></label></div></div>';
+ h+='<div class="card" id="results"></div>';
+ h+='<details class="card sand"><summary>Cómo calcula el plan (reglas orientativas)</summary><ul>'+REGLAS.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul><p class="note">Son pautas generales de higiene del sueño y trabajo a turnos; ajústalas a tu cuerpo y a tu trabajo.</p></details>';
+ $('#p-plan').innerHTML=h;
+ renderResults();
+}
+function renderResults(){
+ var el=$('#results');if(!el)return;
+ var P=plan(),i=selDay(),w=curWeek(),h='<h2>4. Tu día calculado</h2>'+weekNav()+'<div class="daysel" role="group" aria-label="Día de la semana">';
+ for(var d=w*7;d<w*7+7;d++)h+='<button data-selday="'+d+'" aria-pressed="'+(d===i)+'">'+dayLabel(d)+'<br><small>'+esc(codeShort(d))+'</small></button>';
+ h+='</div><div class="clockwrap">'+clockSvg(P,i)+'</div>'+legendHtml()+eventsHtml(P,i);
+ var tp=transitionTip(P,i);if(tp)h+='<div class="tipcard">'+tp+'</div>';
+ el.innerHTML=h;
+}
+function codeShort(i){var c=dayCode(i);return c==='D'?'libre':c}
+function transitionTip(P,i){
+ var a=i*1440,b=a+1440,r=P.blocks.filter(function(x){return x.kind==='sleep'&&x.t0>=a&&x.t0<b})[0];
+ if(!r)return '';
+ var m={keep:'<b>Transición:</b> vuelves a trabajar de noche en 1-2 días, así que mantén el horario nocturno y un bloque de sueño fijo.',keepoff:'<b>Día libre entre noches:</b> mantén el horario nocturno (acuéstate tarde, duerme hasta media mañana). Si puedes, un bloque ancla de 4 h siempre a la misma hora.',reco:'<b>Última noche de la racha:</b> duerme solo 3-4 h esta mañana, luz natural después y acuéstate a tu hora normal: así recolocas el reloj.',prep:'<b>Mañana empiezas noches:</b> acuéstate 2 h más tarde y duerme hasta tarde.',early:'<b>Turno de mañana:</b> acuéstate pronto; el sueño de hoy se calcula hacia atrás desde la hora de levantarte.'};
+ return m[r.role]||'';
+}
+
+/* Semana y día tipo (imprimibles) */
+function cbHtml(key,label){return '<label class="cb"><input type="checkbox" data-chk="'+key+'"'+(CHK[key]?' checked':'')+' aria-label="'+esc(label)+'"><span class="bx"></span></label>'}
+function rng(e){return fmt(e.t0)+(e.dur>0?'–'+fmt(e.t0+e.dur):'')}
+function cellFor(P,i,cat){
+ var ev=dayEvents(P,i),f;
+ if(cat==='sleep')f=ev.filter(function(e){return e.kind==='sleep'});
+ else if(cat==='nap')f=ev.filter(function(e){return e.kind==='nap'});
+ else if(cat==='light')f=ev.filter(function(e){return e.kind==='light'||e.kind==='dark'});
+ else if(cat==='caf')f=ev.filter(function(e){return e.kind==='caf'});
+ else if(cat==='meal')f=ev.filter(function(e){return e.kind==='meal'||e.kind==='snack'});
+ else f=ev.filter(function(e){return e.kind==='ex'});
+ if(!f.length)return '<span class="muted">—</span>';
+ var key=iso(dateOfIdx(i))+'|'+cat;
+ var txt=f.map(function(e){
+  var sh=e.kind==='light'?(e.label==='Luz brillante'?'Buscar luz ':'Luz natural '):e.kind==='dark'?'Evitar luz ':e.kind==='caf'?(e.label.indexOf('Última')===0?'Tope ':'Inicio '):e.kind==='meal'?(e.label.replace(' completa','').replace(' antes de entrar','')+' '):e.kind==='snack'?'Snack ':'';
+  return sh+rng(e)}).join('<br>');
+ return '<div class="cell"><div>'+txt+'</div>'+cbHtml(key,'Hecho: '+cat+' '+dayLabel(i))+'</div>';
+}
+var CATS=[['sleep','Dormir'],['nap','Siesta'],['light','Luz'],['caf','Cafeína'],['meal','Comidas'],['ex','Ejercicio']];
+function weekTable(P,w){
+ var h='<div class="tblscroll"><table class="t weektbl"><thead><tr><th>Día</th><th>Turno</th>'+CATS.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr></thead><tbody>';
+ for(var i=w*7;i<w*7+7;i++){
+  var c=dayCode(i),cd=cfgNow().codes[c],tur=c==='D'?'Libre':esc(cd?cd.label:c)+'<br>'+(cd?cd.in+'–'+cd.out:'');
+  h+='<tr'+(i===todayIdx()?' class="today"':'')+'><td><b>'+dayLabel(i)+'</b></td><td>'+tur+'</td>'+CATS.map(function(k){return '<td>'+cellFor(P,i,k[0])+'</td>'}).join('')+'</tr>';
+ }
+ return h+'</tbody></table></div>';
+}
+function actogram(P,w){
+ var W=340,rowH=26,h='<svg viewBox="0 0 '+W+' '+(7*rowH+22)+'" role="img" aria-label="Vista semanal: barras de sueño (azul) y turno (oscuro) por día" class="acto">',x0=44,sw=W-x0-6;
+ for(var t=0;t<=24;t+=6)h+='<line x1="'+(x0+sw*t/24)+'" y1="14" x2="'+(x0+sw*t/24)+'" y2="'+(7*rowH+16)+'" stroke="#E8DCC2"/><text x="'+(x0+sw*t/24)+'" y="10" font-size="9" text-anchor="middle" fill="#4A5D82">'+t+'</text>';
+ for(var d=0;d<7;d++){
+  var i=w*7+d,a=i*1440,y=18+d*rowH;
+  h+='<text x="2" y="'+(y+14)+'" font-size="10" fill="#26324B">'+dayLabel(i)+'</text><rect x="'+x0+'" y="'+y+'" width="'+sw+'" height="18" rx="4" fill="#F7EFDD"/>';
+  P.events.forEach(function(e){
+   if(e.kind!=='sleep'&&e.kind!=='nap'&&e.kind!=='work')return;
+   var s0=Math.max(e.t0,a),s1=Math.min(e.t0+e.dur,a+1440);if(s1<=s0)return;
+   h+='<rect x="'+(x0+sw*(s0-a)/1440).toFixed(1)+'" y="'+(y+(e.kind==='work'?10:0))+'" width="'+(sw*(s1-s0)/1440).toFixed(1)+'" height="'+(e.kind==='work'?8:10)+'" rx="2" fill="'+COLORS[e.kind]+'"/>';
+  });
+ }
+ return h+'</svg>';
+}
+function renderSemana(){
+ var P=plan(),w=curWeek(),h='<div class="card noprintcard"><h2>Plan semanal</h2><p class="muted">Pensado para imprimir en una página A4 apaisada. Marca las casillas conforme lo cumplas.</p>'+weekNav()+'<div class="row noprint"><button class="btn" id="print-week">Imprimir la semana</button></div></div>';
+ h+='<div class="card"><div class="printhead"><h2>Mi plan semanal de sueño · '+esc(S.nombre||'')+'</h2></div>'+actogram(P,w)+'<div class="legend"><span><i style="background:'+COLORS.sleep+'"></i>Sueño</span><span><i style="background:'+COLORS.nap+'"></i>Siesta</span><span><i style="background:'+COLORS.work+'"></i>Turno</span></div>'+weekTable(P,w)+'<p class="note">Horas orientativas. Esto es educación para dormir mejor, no sustituye la consulta con un profesional sanitario.</p></div>';
+ $('#p-semana').innerHTML=h;
+}
+function dayOptions(){
+ var L=expandSeq(cfgNow().seq).length,o='';
+ for(var c=0;c<L;c++){var code=dayCode(c),cd=cfgNow().codes[code];o+='<option value="'+c+'">Día '+(c+1)+' · '+(code==='D'?'Descanso':esc(cd?cd.label+' '+cd.in+'-'+cd.out:code))+'</option>'}
+ return o;
+}
+function defaultDayTipo(){var L=expandSeq(cfgNow().seq);for(var i=0;i<L.length;i++)if(L[i]!=='D')return i;return 0}
+function hourRows(P,i){
+ var a=i*1440,rows=[];
+ for(var h=0;h<24;h++){
+  var s=a+h*60,e=s+60,items=[],cls='';
+  P.events.forEach(function(ev){
+   var s1=ev.t0,e1=ev.t0+ev.dur;
+   if(ev.dur>0){if(!(s1<e&&e1>s))return}else if(!(s1>=s&&s1<e))return;
+   if(ev.kind==='sleep'){cls='sleeprow';items.push(s1>=s?'Dormir desde '+fmt(s1):'Durmiendo')}
+   else if(ev.kind==='work'){if(!cls)cls='workrow';items.push(s1>=s?'Turno desde '+fmt(s1):'En el turno')}
+   else if(ev.kind==='commute'){items.push(ev.label+' '+fmt(ev.t0))}
+   else if(s1>=s)items.push(ev.label+' ('+fmt(s1)+(ev.dur>0&&ev.kind!=='caf'?'–'+fmt(e1):'')+')');
+  });
+  rows.push({h:h,cls:cls,items:items,i:i});
+ }
+ return rows;
+}
+function renderDia(){
+ var P=plan(),c=S.dayTipo==null?defaultDayTipo():S.dayTipo;S.dayTipo=c;
+ var i=Math.max(c,0)+(0),L=Math.max(1,expandSeq(cfgNow().seq).length);
+ /* usa la repetición del ciclo más cercana a la semana actual para tener contexto */
+ var base=Math.floor(todayIdx()/L)*L;i=base+c;
+ var P2=plan(Math.floor(i/7)),rows=hourRows(P2,i);
+ var h='<div class="card noprintcard"><h2>Día tipo hora a hora</h2><p class="muted">Elige un día de tu ciclo y obtén la tabla para imprimir.</p><div class="row"><label class="f">Día del ciclo<select id="sel-dia">'+dayOptions()+'</select></label><button class="btn" id="print-dia">Imprimir el día tipo</button></div></div>';
+ h+='<div class="card"><div class="printhead"><h2>Mi día tipo · '+esc(S.nombre||'')+'</h2></div><h3>'+esc(codeLabel(i))+' (día '+(c+1)+' del ciclo)</h3><div class="tblscroll"><table class="t hourtbl"><thead><tr><th>Hora</th><th>Qué toca</th><th>✓</th></tr></thead><tbody>';
+ rows.forEach(function(r){h+='<tr class="'+r.cls+'"><td>'+('0'+r.h).slice(-2)+':00</td><td>'+(r.items.length?r.items.map(esc).join('<br>'):'<span class="muted">Libre</span>')+'</td><td>'+cbHtml('dia|'+S.tipo+'|'+c+'|'+r.h,'Hecho '+r.h+':00')+'</td></tr>'});
+ h+='</tbody></table></div><p class="note">Horas orientativas, no sustituyen la consulta con un profesional sanitario.</p></div>';
+ $('#p-dia').innerHTML=h;$('#sel-dia').value=String(c);
+}
+function printPanel(id,page){
+ var p=$('#p-'+id);document.body.setAttribute('data-printing',id);p.classList.add('printing');
+ $('#pagestyle').textContent='@page{size:A4 '+page+';margin:10mm}';
+ var done=function(){document.body.removeAttribute('data-printing');p.classList.remove('printing')};
+ window.addEventListener('afterprint',function f(){window.removeEventListener('afterprint',f);done()});
+ setTimeout(function(){try{window.print()}catch(e){done()}},50);
+}
+
+/* Kit y familia, seguridad, cartel */
+function moonSvg(){return '<svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 10a24 24 0 1 0 10 38A20 20 0 0 1 44 10z" fill="#26324B"/><circle cx="50" cy="16" r="2" fill="#C98B4A"/><circle cx="56" cy="28" r="1.5" fill="#C98B4A"/></svg>'}
+function firstWake(){
+ var P=plan(),t=nowAbs(),b=P.blocks.filter(function(x){return x.kind==='sleep'&&x.t0+x.dur>t})[0];
+ return b?fmt(b.t0+b.dur):'15:00'
+}
+function cartelHtml(){
+ var nm=S.nombre?esc(S.nombre):'Alguien de casa',hasta=esc(lsGet('hasta',firstWake()));
+ return '<div class="cartel" id="cartel">'+moonSvg()+'<h3>Shhh… '+nm+' está durmiendo</h3><p class="big">Trabajo de noche</p><p>Por favor, no llames al timbre ni hagas ruido hasta las <b>'+hasta+'</b>.</p><p class="muted">Gracias por cuidar mi descanso.</p></div>'
+}
+function renderKit(){
+ var done=0,h='<div class="card"><h2>Kit de sueño diurno</h2><p class="muted">Marca lo que ya tienes listo. Dormir de día necesita oscuridad, silencio y avisos claros.</p><ul class="kit">';
+ KIT.forEach(function(k,ix){var on=!!KITC[ix];if(on)done++;h+='<li class="'+(on?'done':'')+'"><label class="cb"><input type="checkbox" data-kit="'+ix+'"'+(on?' checked':'')+' aria-label="'+esc(k.t)+'"><span class="bx"></span></label><div class="kt"><b>'+esc(k.t)+'</b><span>'+esc(k.d)+'</span></div></li>'});
+ h+='</ul><p class="muted" id="kitcount">'+done+' de '+KIT.length+' listos</p></div>';
+ h+='<div class="card cartelcard"><h2>Cartel de «No molestar»</h2><div class="row noprint"><label class="f">Tu nombre<input type="text" id="c-nombre" maxlength="30" value="'+esc(S.nombre)+'" placeholder="p. ej. Marta"></label><label class="f">Duermo hasta las<input type="time" id="c-hasta" value="'+esc(lsGet('hasta',firstWake()))+'"></label></div><div id="cartelbox">'+cartelHtml()+'</div><div class="row noprint"><button class="btn" id="print-cartel">Imprimir el cartel</button></div></div>';
+ h+='<div class="card"><h2>Conversaciones con la familia</h2><p class="muted">Frases para pedir lo que necesitas sin reproche. Cópialas y adáptalas.</p><div class="scripts">'+FAMILIA.map(function(f,ix){return '<div class="card sand script"><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><q>«'+esc(f.q)+'»</q><button class="btn ghost sm" data-copy="'+ix+'">Copiar la frase</button></div>'}).join('')+'</div></div>';
+ $('#p-kit').innerHTML=h;
+}
+function renderSeg(){
+ var h='<div class="card"><h2>Conducir con seguridad tras el turno</h2><p class="muted">El tramo de vuelta es el más peligroso: llevas muchas horas despierto y es de día.</p>'+CONDUCIR.map(function(c){return '<div class="tipcard"><b>'+esc(c.t)+'</b><br>'+esc(c.d)+'</div>'}).join('')+'</div>';
+ h+='<div class="card"><h2>Señales de alerta: cuándo consultar</h2><p class="muted">Consulta con tu médico de cabecera o con el servicio de prevención de tu empresa si reconoces alguna.</p>'+ALERTAS.map(function(a){return '<div class="tipcard warn"><b>'+esc(a.t)+'</b><br>'+esc(a.d)+'</div>'}).join('')+'<p class="note">Esto es educación para dormir mejor, no sustituye la consulta con un profesional sanitario. Si llevas más de 3 meses durmiendo mal, o hay ronquidos fuertes con pausas, tristeza persistente o somnolencia peligrosa al volante, consúltalo.</p></div>';
+ $('#p-seg').innerHTML=h;
+}
+
+/* Registro, cuenta atrás, progreso y eventos */
+function logHours(b,w){var d=(hm(w)-hm(b)+1440)%1440;return d===0?0:d/60}
+function lastLog(){return LOG.slice().sort(function(a,b){return a.d<b.d?-1:1}).slice(-14)}
+function chartSvg(L){
+ var W=340,H=190,x0=28,x1=W-8,y0=H-26,yt=12,mx=12,bw=(x1-x0)/14,h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Horas de sueño de las últimas '+L.length+' jornadas">';
+ h+='<rect x="'+x0+'" y="'+(y0-(y0-yt)*9/mx)+'" width="'+(x1-x0)+'" height="'+((y0-yt)*2/mx)+'" fill="#E3EBE0"/>';
+ [0,3,6,9,12].forEach(function(v){var y=y0-(y0-yt)*v/mx;h+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="#E8DCC2"/><text x="'+(x0-4)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="#4A5D82">'+v+'</text>'});
+ var sum=0;
+ L.forEach(function(e,ix){
+  var v=Math.min(e.h,mx),bh=(y0-yt)*v/mx,x=x0+ix*bw+3,ok=e.h>=7;sum+=e.h;
+  h+='<rect x="'+x.toFixed(1)+'" y="'+(y0-bh).toFixed(1)+'" width="'+(bw-6).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3" fill="'+(ok?'#8FA58A':'#6F82A8')+'"><title>'+e.d+': '+e.h.toFixed(1)+' h</title></rect><text x="'+(x+(bw-6)/2).toFixed(1)+'" y="'+(y0-bh-3).toFixed(1)+'" font-size="8" text-anchor="middle" fill="#26324B">'+e.h.toFixed(1)+'</text><text x="'+(x+(bw-6)/2).toFixed(1)+'" y="'+(y0+11)+'" font-size="8" text-anchor="middle" fill="#4A5D82">'+e.d.slice(8)+'</text>';
+ });
+ if(L.length){var av=sum/L.length,ya=y0-(y0-yt)*Math.min(av,mx)/mx;h+='<line x1="'+x0+'" x2="'+x1+'" y1="'+ya+'" y2="'+ya+'" stroke="#C98B4A" stroke-width="2" stroke-dasharray="5 3"/><text x="'+x1+'" y="'+(ya-3)+'" font-size="9" text-anchor="end" fill="#8A5A22" font-weight="700">media '+av.toFixed(1)+' h</text>'}
+ return h+'</svg>';
+}
+function renderReg(){
+ var L=lastLog(),av=L.length?L.reduce(function(a,e){return a+e.h},0)/L.length:0,td=iso(today()),P=plan(),t=nowAbs();
+ var h='<div class="card"><h2>Registro de sueño</h2><p class="muted">Apunta cuándo te dormiste y cuándo te despertaste en cada jornada. Se guarda solo en este dispositivo.</p><div class="row"><label class="f">Jornada (fecha)<input type="date" id="r-d" value="'+td+'"></label><label class="f">Me dormí a las<input type="time" id="r-b" value="'+S.bed+'"></label><label class="f">Me desperté a las<input type="time" id="r-w" value="'+S.wake+'"></label></div><div class="row" style="margin-top:8px"><button class="btn" id="r-save">Guardar jornada</button><button class="btn ghost" id="r-plan">Usar mi plan de hoy</button></div><p class="muted" id="r-msg" aria-live="polite"></p></div>';
+ h+='<div class="card chartbox"><h2>Últimas 14 jornadas</h2>'+(L.length?chartSvg(L):'<p class="muted">Aún no hay registros: guarda tu primera jornada y aparecerá aquí.</p>')+'<div class="stat"><div><b>'+(L.length?av.toFixed(1)+' h':'—')+'</b>media de sueño</div><div><b>'+L.length+'</b>jornadas</div><div><b>'+L.filter(function(e){return e.h>=7}).length+'</b>con 7 h o más</div></div></div>';
+ h+='<div class="card"><h3>Mis registros</h3>'+(L.length?'<ul class="entries">'+L.slice().reverse().map(function(e){return '<li><span><b>'+e.d.split('-').reverse().join('/')+'</b> · '+e.bed+' → '+e.wake+' · '+e.h.toFixed(1)+' h</span><button class="btn ghost sm" data-logdel="'+e.d+'" aria-label="Borrar registro del '+e.d+'">Borrar</button></li>'}).join('')+'</ul>':'<p class="muted">Todavía vacío.</p>')+'</div>';
+ $('#p-reg').innerHTML=h;
+}
+function nextEvent(){
+ var P=plan(),t=nowAbs(),n=P.events.filter(function(e){return e.t0>t&&e.kind!=='commute'&&e.kind!=='dark'}).sort(function(a,b){return a.t0-b.t0})[0];
+ if(!n)return null;return n;
+}
+function untilTxt(m){m=Math.round(m);if(m<1)return 'ahora mismo';var d=Math.floor(m/1440),h=Math.floor((m%1440)/60),r=m%60;return 'en '+(d?d+' d ':'')+(h?h+' h ':'')+(r&&!d?r+' min':'')}
+function lcFirst(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function tickNext(){
+ var n=nextEvent(),el=$('#nexttxt'),t=nowAbs(),txt;
+ if(!n)txt='Configura tu turno para ver el siguiente aviso.';
+ else{var nm=n.kind==='work'?'entrada al turno':lcFirst(n.label);txt='Siguiente: '+nm+' a las '+fmt(n.t0)+', '+untilTxt(n.t0-t).trim()}
+ if(el.textContent!==txt)el.textContent=txt;
+}
+function updateProgress(){
+ var kit=Object.keys(KITC).filter(function(k){return KITC[k]}).length/KIT.length,reg=Math.min(14,LOG.length)/14,p=Math.round((S.hasPlan?20:0)+kit*40+reg*40);
+ $('#progfill').style.width=p+'%';$('#progtxt').textContent=p+' %';$('#progbar').setAttribute('aria-valuenow',p);
+}
+function renderAll(){renderPlan();renderSemana();renderDia();renderKit();renderSeg();renderReg();tickNext();updateProgress()}
+function refresh(){renderResults();renderSemana();renderDia();tickNext();updateProgress()}
+function touch(){S.hasPlan=true;save();refresh()}
+function showTab(id){
+ $$('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===id)});
+ $$('.panel').forEach(function(p){p.hidden=p.id!=='p-'+id});
+ lsSet('tab',id);window.scrollTo(0,0);
+}
+document.addEventListener('click',function(ev){
+ var t=ev.target.closest('button');if(!t)return;
+ if(t.dataset.tab)return showTab(t.dataset.tab);
+ if(t.dataset.tipo){S.tipo=t.dataset.tipo;S.dayTipo=null;S.anchor=S.tipo==='noche'?iso(new Date(today().getFullYear(),today().getMonth(),today().getDate()-((today().getDay()+6)%7))):iso(today());S.sel=null;S.wk=null;save();touch();renderPlan();renderDia();return}
+ if(t.dataset.preset!=null){var T=TURNOS.filter(function(x){return x.id===S.tipo})[0];cfgNow().seq=JSON.parse(JSON.stringify(T.presets[+t.dataset.preset].seq));S.dayTipo=null;touch();renderPlan();return}
+ if(t.dataset.seqdel!=null){cfgNow().seq.splice(+t.dataset.seqdel,1);S.dayTipo=null;touch();renderPlan();return}
+ if(t.id==='seq-add'){cfgNow().seq.push({n:1,c:'D'});S.dayTipo=null;touch();renderPlan();return}
+ if(t.dataset.selday!=null){S.sel=+t.dataset.selday;save();renderResults();return}
+ if(t.dataset.wk){S.wk=curWeek()+(+t.dataset.wk);S.sel=null;save();refresh();return}
+ if(t.id==='print-week')return printPanel('semana','landscape');
+ if(t.id==='print-dia')return printPanel('dia','portrait');
+ if(t.id==='print-cartel')return printPanel('kit','portrait');
+ if(t.dataset.copy!=null){var q=FAMILIA[+t.dataset.copy].q;var ok=function(){t.textContent='¡Copiada!';setTimeout(function(){t.textContent='Copiar la frase'},1500)};
+  try{navigator.clipboard.writeText(q).then(ok,function(){t.textContent='Selecciona y copia a mano'})}catch(e){t.textContent='Selecciona y copia a mano'}return}
+ if(t.id==='r-save'){var d=$('#r-d').value,b=$('#r-b').value,w=$('#r-w').value,m=$('#r-msg');
+  if(!d||!b||!w){m.textContent='Rellena la fecha y las dos horas.';return}
+  LOG=LOG.filter(function(e){return e.d!==d});LOG.push({d:d,bed:b,wake:w,h:logHours(b,w)});lsSet('log',LOG);renderReg();updateProgress();$('#r-msg').textContent='Guardado.';return}
+ if(t.id==='r-plan'){var P=plan(),tt=nowAbs(),bl=P.blocks.filter(function(x){return x.kind==='sleep'&&x.t0<=tt}).pop();if(bl){$('#r-b').value=fmt(bl.t0);$('#r-w').value=fmt(bl.t0+bl.dur);$('#r-msg').textContent='Horas del plan cargadas: ajústalas a la realidad.'}return}
+ if(t.dataset.logdel){LOG=LOG.filter(function(e){return e.d!==t.dataset.logdel});lsSet('log',LOG);renderReg();updateProgress();return}
+ if(t.id==='btn-borrar'){if(confirm('¿Seguro que quieres borrar todo tu progreso, tus turnos y tu registro?')){try{Object.keys(localStorage).filter(function(k){return k.indexOf(PFX)===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()}}
+});
+document.addEventListener('change',function(ev){
+ var t=ev.target,cfg=cfgNow();
+ if(t.dataset.in){cfg.codes[t.dataset.in].in=t.value||'00:00';return touch()}
+ if(t.dataset.out){cfg.codes[t.dataset.out].out=t.value||'00:00';return touch()}
+ if(t.id==='in-com'){S.commute=Math.max(0,Math.min(180,+t.value||0));return touch()}
+ if(t.id==='in-bed'){S.bed=t.value||'23:00';return touch()}
+ if(t.id==='in-wake'){S.wake=t.value||'07:00';return touch()}
+ if(t.id==='in-anchor'&&t.value){S.anchor=t.value;S.wk=null;S.sel=null;return touch()}
+ if(t.dataset.seqn!=null){cfg.seq[+t.dataset.seqn].n=Math.max(1,Math.min(14,+t.value||1));$('#seqprev').innerHTML=seqPrev();S.dayTipo=null;return touch()}
+ if(t.dataset.seqc!=null){cfg.seq[+t.dataset.seqc].c=t.value;$('#seqprev').innerHTML=seqPrev();S.dayTipo=null;return touch()}
+ if(t.id==='sel-dia'){S.dayTipo=+t.value;save();renderDia();return}
+ if(t.dataset.chk){CHK[t.dataset.chk]=t.checked;lsSet('chk',CHK);
+  $$('[data-chk="'+t.dataset.chk+'"]').forEach(function(x){x.checked=t.checked});return}
+ if(t.dataset.kit!=null){KITC[t.dataset.kit]=t.checked;lsSet('kit',KITC);renderKit();updateProgress();return}
+ if(t.id==='c-hasta'){lsSet('hasta',t.value);$('#cartelbox').innerHTML=cartelHtml();return}
+});
+document.addEventListener('input',function(ev){
+ var t=ev.target;
+ if(t.id==='in-name'||t.id==='c-nombre'){S.nombre=t.value;save();var o=$(t.id==='in-name'?'#c-nombre':'#in-name');if(o)o.value=t.value;var cb=$('#cartelbox');if(cb)cb.innerHTML=cartelHtml()}
+});
+window.U3={S:function(){return S},build:build,plan:plan,nowAbs:nowAbs};
+renderAll();
+showTab(lsGet('tab','plan'));
+setInterval(tickNext,15000);
+
+</script>
+</body>
+</html>

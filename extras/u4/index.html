@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energía de día: rutina de mañana y adiós al bajón de las 4 · Dormir bien</title>
+<style>
+:root{--crema:#FBF6EC;--arena:#F1E7D3;--arena2:#E8DCC2;--noche:#26324B;--noche2:#4A5D82;--noche3:#6F82A8;--ambar:#C98B4A;--ambar-d:#8A5217;--salvia:#8FA58A;--salvia-d:#3F5A3B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--noche);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0 0 .5em;color:var(--noche)}
+h1{font-size:1.5rem}h2{font-size:1.35rem}h3{font-size:1.1rem}
+p{margin:0 0 .9em}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{background:var(--crema);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--arena2);padding:10px 0 8px}
+.marca{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--noche2);margin:0}
+.titulo{font-family:Georgia,serif;font-size:1.15rem;margin:2px 0 6px;font-weight:700}
+.prog{height:10px;background:var(--arena2);border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--salvia);border-radius:99px;transition:width .5s}
+.progtxt{font-size:.8rem;color:var(--noche2);margin:4px 0 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+nav.tabs button{flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--noche2);font:600 .95rem system-ui;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--arena);color:var(--noche);box-shadow:inset 0 -3px 0 var(--ambar)}
+:focus-visible{outline:3px solid var(--noche2);outline-offset:2px}
+main{padding:16px 0 120px}
+section.panel{display:none}section.panel.on{display:block}
+.card{background:#fff9ee;border:1px solid var(--arena2);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 2px 10px rgba(38,50,75,.07)}
+.card.arena{background:var(--arena)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--noche3);background:#fff;color:var(--noche);font:600 .95rem system-ui;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--ambar-d);border-color:var(--ambar-d);color:#fff}
+.btn.sal{background:var(--salvia-d);border-color:var(--salvia-d);color:#fff}
+.btn.mal{border-color:#9a3b2f;color:#9a3b2f}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+.muted{color:var(--noche2);font-size:.9rem}
+.tag{display:inline-block;background:var(--arena2);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.tag.ok{background:#dfe9dc;color:var(--salvia-d)}
+label{font-weight:600;display:block;margin:10px 0 4px}
+input[type=text],input[type=date],textarea,select{width:100%;min-height:44px;border:1px solid var(--noche3);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:var(--noche)}
+textarea{min-height:90px;resize:vertical}
+ol.pasos{padding-left:1.3em;margin:.5em 0}ol.pasos li{margin-bottom:.4em}
+.lectura p{font-size:1.05rem}
+.escala{display:flex;flex-wrap:wrap;gap:6px}
+.escala button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--noche3);background:#fff;font:700 1rem system-ui;color:var(--noche);cursor:pointer}
+.escala button[aria-checked=true]{background:var(--noche2);color:#fff;border-color:var(--noche2)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--salvia-d)}
+.mapa{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mapa button{min-height:46px;border-radius:12px;border:1px solid var(--arena2);background:var(--arena);color:var(--noche);font:700 .95rem system-ui;cursor:pointer;position:relative}
+.mapa button.hecho{background:var(--salvia);color:#16260f;border-color:var(--salvia-d)}
+.mapa button.hoy{box-shadow:0 0 0 3px var(--ambar)}
+.mapa button.bloq{background:transparent;border-style:dashed;color:var(--noche2)}
+.mapa button.sel{outline:3px solid var(--noche2);outline-offset:1px}
+.leyenda{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;margin-top:10px}
+.leyenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--arena);border:1px solid var(--arena2)}
+.leyenda .l-h::before{background:var(--salvia)}.leyenda .l-t::before{box-shadow:0 0 0 2px var(--ambar)}.leyenda .l-b::before{border-style:dashed;background:transparent}
+.circ-w{display:flex;flex-direction:column;align-items:center;margin:14px 0}
+.circ-area{width:240px;height:240px;display:flex;align-items:center;justify-content:center}
+.circ{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a9bbd9,#4A5D82);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;box-shadow:0 0 0 14px rgba(111,130,168,.18);transform:scale(.6)}
+.circ span{font-size:1rem;line-height:1.2}
+.big{font:700 2.6rem Georgia,serif;font-variant-numeric:tabular-nums;text-align:center;margin:6px 0}
+.chart{width:100%;height:auto;background:#fffdf7;border:1px solid var(--arena2);border-radius:14px}
+.chart text{fill:var(--noche);font:11px system-ui}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;margin-top:6px}
+.leg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.item{border:1px solid var(--arena2);border-radius:14px;padding:12px;margin:0 0 10px;background:#fff}
+.item.cerr{background:var(--arena)}
+.item .txt{font-weight:600;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tools .btn{min-height:40px;padding:0 12px;font-size:.88rem}
+.sosbtn{position:fixed;right:14px;bottom:14px;z-index:30;min-height:52px;padding:0 20px;border-radius:99px;border:0;background:var(--noche);color:#fff;font:700 1rem system-ui;box-shadow:0 6px 18px rgba(38,50,75,.35);cursor:pointer}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(94vw,560px);width:100%;max-height:90vh;color:var(--noche);background:var(--crema)}
+dialog::backdrop{background:rgba(38,50,75,.55)}
+dialog .in{padding:20px;overflow:auto;max-height:90vh}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--noche);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:.9rem;max-width:90vw}
+.aviso{font-size:.88rem;color:var(--noche2);border-left:4px solid var(--ambar);padding-left:12px}
+.sr{position:absolute;left:-9999px}
+#printArea{display:none}
+.fila-esc{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.ring-w{display:flex;flex-direction:column;align-items:center;margin:10px 0}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:200px;height:200px;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:var(--arena2);stroke-width:12}
+.ring .fg{fill:none;stroke:var(--ambar);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring .cen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .cen b{font:700 2.1rem Georgia,serif;font-variant-numeric:tabular-nums}
+.ring .cen span{font-size:.8rem;color:var(--noche2)}
+.pasoact{text-align:center;max-width:460px}
+.pasoact h3{margin:6px 0}
+.lista-pasos{list-style:none;padding:0;margin:10px 0}
+.lista-pasos li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;margin-bottom:4px}
+.lista-pasos li.act{background:var(--arena);font-weight:600}
+.lista-pasos li.ok{opacity:.55;text-decoration:line-through}
+.lista-pasos .mm{flex:0 0 auto;background:var(--arena2);border-radius:99px;padding:0 9px;font-size:.8rem;font-weight:700;min-width:46px;text-align:center}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tabs2 button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--arena2);background:var(--arena);font:600 .9rem system-ui;color:var(--noche);cursor:pointer}
+.tabs2 button[aria-pressed=true],.tabs2 button[aria-selected=true]{background:var(--noche2);color:#fff;border-color:var(--noche2)}
+.sem{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ambar-d);font-weight:700}
+.opt{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1px solid var(--arena2);border-radius:12px;background:#fff;margin:0 0 6px;cursor:pointer;font-weight:500}
+.opt input{width:22px;height:22px;margin-top:2px;accent-color:var(--ambar-d);flex:0 0 auto}
+.opt:has(input:checked){border-color:var(--noche2);background:var(--arena)}
+.herr{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.herr{grid-template-columns:1fr 1fr}}
+.herr .item{margin:0}
+.herr h3{font-size:1rem;margin-bottom:4px}
+.pausas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:620px){.pausas{grid-template-columns:repeat(3,1fr)}}
+.pcard{border:1px solid var(--arena2);border-radius:16px;background:#fff;padding:8px;text-align:left;cursor:pointer;font:inherit;color:var(--noche);display:block;width:100%}
+.pcard svg{width:100%;height:auto;display:block;background:#fffdf7;border-radius:10px}
+.pcard b{display:block;font-size:.88rem;line-height:1.25;margin-top:6px}
+.pcard small{color:var(--noche2)}
+.fig{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;background:#fffdf7;border:1px solid var(--arena2);border-radius:14px}
+.fig .l{fill:none;stroke:#26324B;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.fig .t{fill:none;stroke:#26324B;stroke-width:10;stroke-linecap:round}
+.fig .hd{fill:#F1E7D3;stroke:#26324B;stroke-width:4}
+.fig .ob{fill:none;stroke:#8A7A5A;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fig .obf{fill:#E8DCC2;stroke:#8A7A5A;stroke-width:3}
+.fig .ar{fill:none;stroke:#C98B4A;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fig .hl{fill:rgba(201,139,74,.28);stroke:none}
+.fig text{fill:#8A5217;font:700 11px system-ui}
+.banner{position:fixed;left:12px;right:12px;bottom:78px;max-width:520px;margin:0 auto;background:var(--noche);color:#fff;border-radius:16px;padding:14px;z-index:50;box-shadow:0 10px 30px rgba(38,50,75,.4)}
+.banner b{display:block;margin-bottom:4px}
+.banner .btn{min-height:44px;background:#fff9ee}
+.banner .btn.pri{background:var(--ambar-d);color:#fff}
+.cuenta{font:700 1.8rem Georgia,serif;font-variant-numeric:tabular-nums}
+.barras{display:flex;align-items:flex-end;gap:4px;height:80px;margin:8px 0}
+.barras i{flex:1;background:var(--ambar);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.barras i span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:11px system-ui;color:var(--noche2);font-style:normal}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.kpis div{background:var(--arena);border-radius:14px;padding:10px;text-align:center}
+.kpis b{display:block;font:700 1.5rem Georgia,serif}
+.kpis span{font-size:.78rem;color:var(--noche2)}
+.pulso{animation:pulso 4s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.55}}
+#printArea{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ body{background:#fff!important;color:#000;font-size:11.5pt}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important}
+ #printArea h1,#printArea h2,#printArea h3{color:#000}
+ #printArea .card,#printArea .item,#printArea .pi{page-break-inside:avoid;box-shadow:none;background:#fff;border:1px solid #888;padding:8px;margin-bottom:8px;border-radius:6px}
+ #printArea .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #printArea svg{max-width:100%;height:auto;max-height:150px}
+ #printArea table{width:100%;border-collapse:collapse}
+ #printArea th,#printArea td{border:1px solid #888;padding:4px 6px;text-align:left;vertical-align:top}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="marca">Dormir bien · Mensasana</p>
+<p class="titulo">Energía de día: rutina de mañana y adiós al bajón de las 4</p>
+<div class="prog" role="progressbar" id="progbar" aria-label="Progreso de la rutina de 30 días" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i id="progfill"></i></div>
+<p class="progtxt"><span id="progtxt">0 de 30 días hechos</span><span id="racha">Racha: 0</span></p>
+<nav class="tabs" role="tablist" aria-label="Módulos">
+<button role="tab" data-nav="rutina" id="t-rutina" aria-controls="p-rutina" aria-selected="true">Rutina</button>
+<button role="tab" data-nav="bajon" id="t-bajon" aria-controls="p-bajon" aria-selected="false">Anti-bajón</button>
+<button role="tab" data-nav="pausas" id="t-pausas" aria-controls="p-pausas" aria-selected="false">Pausas</button>
+</nav>
+</div></header>
+<main class="wrap">
+<section class="panel on" id="p-rutina" role="tabpanel" aria-labelledby="t-rutina"><div id="rutBody"></div></section>
+<section class="panel" id="p-bajon" role="tabpanel" aria-labelledby="t-bajon"><div id="bajBody"></div></section>
+<section class="panel" id="p-pausas" role="tabpanel" aria-labelledby="t-pausas"><div id="pauBody"></div></section>
+<div class="card arena"><p class="aviso">Esto es educación para dormir mejor, no sustituye la consulta con un profesional sanitario. Si llevas más de 3 meses durmiendo mal, o hay ronquidos fuertes con pausas, tristeza persistente o somnolencia peligrosa al volante, consúltalo.</p>
+<div class="row"><button class="btn mal" id="btnBorrar" type="button">Borrar mi progreso</button><span id="confBorrar"></span></div></div>
+</main>
+<div id="bannerBox" aria-live="assertive"></div>
+<div id="printArea"></div>
+<script>
+const SEMANAS=[{n:1,t:'Anclar el despertar',d:'Misma hora, luz y agua. El objetivo es que tu cuerpo sepa cuándo empieza el día.'},{n:2,t:'Luz y movimiento',d:'Más luz natural y movimiento suave para activar el cuerpo sin prisa.'},{n:3,t:'Desayuno y foco',d:'Desayuno con proteína y un plan corto para que la mañana tenga dirección.'},{n:4,t:'Hábitos que se quedan',d:'Consolida lo que mejor te funciona y deja la rutina a tu medida.'}];
+const DIAS=[];
+DIAS.push(
+{t:'Fija tu hora de levantarte',n:'Hoy eliges una hora realista y la repites cada día, también el fin de semana (con margen de una hora como mucho).',p:[['Incorpórate sin pantalla',1,'Siéntate en el borde de la cama, apoya los pies y no cojas el móvil durante este minuto.'],['Un vaso de agua',2,'Bebe un vaso (200-250 ml) despacio, mejor a temperatura ambiente.'],['Luz natural',4,'Abre la persiana o asómate a la ventana. Si puedes, sal 4 minutos al balcón o al portal.'],['Tres respiraciones largas',2,'Inspira 4 segundos por la nariz y suelta 6 por la boca. Repite 8 veces.'],['Apunta tu hora',2,'Escribe en un papel la hora de levantarte que vas a mantener y ponla en tu alarma.']]},
+{t:'Luz antes que pantalla',n:'La luz del día en los ojos temprano es la señal más potente para ajustar tu reloj interno.',p:[['Persiana arriba',1,'Sube la persiana a tope antes de hacer nada más.'],['Agua y estirar brazos',2,'Un vaso de agua y brazos arriba, alargando la espalda 5 respiraciones.'],['Luz exterior',5,'Sal a la calle o al balcón sin gafas de sol, mirando al cielo (no al sol directo) durante 5 minutos.'],['Móvil, después',1,'Hasta que termines la luz, el móvil se queda en otra habitación o boca abajo.'],['Un propósito',2,'Di en voz alta qué es lo primero que harás hoy después de esta rutina.']]},
+{t:'Agua y cuerpo despierto',n:'Después de unas horas sin beber, empezar por agua te ayuda a sentirte más despejado.',p:[['Vaso grande de agua',2,'Prepárate el vaso la noche anterior si puedes. Bébelo sentado, sin prisa.'],['Rotación de hombros',2,'10 círculos hacia atrás y 10 hacia delante, con los brazos relajados.'],['Luz natural',4,'Ponte junto a la ventana más luminosa o sal 4 minutos fuera.'],['Cuello suave',2,'Inclina la cabeza a cada lado 20 segundos, sin forzar.'],['Respiración 4-6',2,'Inspira 4, suelta 6, durante 2 minutos mirando por la ventana.']]},
+{t:'Estira el cuerpo entero',n:'Hoy añades un estiramiento completo y sencillo. Nada de esfuerzo: notar que te alargas.',p:[['Agua',1,'Un vaso de agua para empezar.'],['Estiramiento en la cama',2,'Boca arriba, brazos por encima de la cabeza y puntas de los pies hacia delante, 15 segundos. Suelta y repite 3 veces.'],['Gato y vaca',3,'A cuatro apoyos: arquea y redondea la espalda lentamente, 10 repeticiones.'],['Luz en la ventana',4,'Abre del todo y quédate de pie mirando fuera mientras respiras.'],['Plan del día en una línea',2,'Escribe una frase con lo más importante de hoy.']]},
+{t:'Sin pantalla los primeros 15 minutos',n:'No es una norma moral: es dar a tu mente un arranque tranquilo antes del ruido.',p:[['Móvil lejos de la cama',1,'Déjalo cargando en otra habitación (la alarma, con un despertador sencillo si hace falta).'],['Agua',2,'Un vaso de agua mientras miras por la ventana.'],['Luz exterior',5,'Sal 5 minutos. Si llueve, ponte junto a la ventana: la luz de un día nublado sigue siendo mucho más intensa que la de casa.'],['Estiramiento de pie',2,'Brazos arriba, inclínate a un lado y a otro, 5 respiraciones por lado.'],['Aviso a ti mismo',1,'Piensa en una cosa por la que te alegra empezar el día.']]},
+{t:'Mismo ritmo en fin de semana',n:'Un cambio grande de horario en sábado y domingo desajusta el reloj. Hoy practicas la versión suave.',p:[['Hora acordada',1,'Levántate como máximo una hora más tarde que entre semana.'],['Agua',2,'Un vaso de agua y mira cuánto has dormido de verdad esta noche.'],['Luz y paseo',6,'Sal a dar una vuelta a la manzana o al parque cercano, 6 minutos con luz.'],['Respiración',2,'4 segundos de inspiración, 6 de espiración, 8 veces, sentado en un banco o en casa.'],['Un detalle agradable',2,'Elige algo que te guste del día (un café tranquilo, una llamada, una lectura).']]},
+{t:'Balance de la semana 1',n:'Una semana de ancla. Hoy no se trata de hacer más, sino de revisar qué te ha funcionado.',p:[['Agua',1,'Un vaso de agua y revisa en el mapa cuántos días llevas.'],['Luz natural',5,'Sal 5 minutos fuera: es tu hábito base de las próximas semanas.'],['Movimiento suave',2,'Cuello, hombros y espalda, sin forzar.'],['Tres preguntas',4,'Anota: ¿qué hora de levantarte me ha ido mejor? ¿Qué paso me cuesta más? ¿Cuál repetiría siempre?'],['Respiración',1,'Tres respiraciones lentas para cerrar.']]},
+{t:'Más luz: 10 minutos fuera',n:'Empieza la semana 2. Subes la dosis de luz natural, que es lo que más empuja tu reloj interno.',p:[['Agua',1,'Un vaso de agua.'],['Salida a la luz',8,'Sal 8 minutos: puedes ir andando hasta la panadería, el parque o dar vueltas al portal. Sin gafas de sol si es seguro.'],['Hombros y cuello',2,'Rotación suave de hombros y media vuelta de cuello, 8 repeticiones.'],['Respirar',1,'Tres respiraciones largas mirando al cielo.']]}
+);
+DIAS.push(
+{t:'Paseo con luz y paso ligero',n:'Caminar a buen paso con luz del día combina dos señales de «ya es de día».',p:[['Agua',1,'Un vaso de agua.'],['Calentar articulaciones',2,'Tobillos, rodillas y caderas: 8 círculos suaves en cada una.'],['Paseo a paso vivo',8,'Camina 8 minutos a un ritmo en el que aún puedas hablar. Mira lejos, no al móvil.'],['Respiración',1,'Al volver, tres respiraciones largas en la puerta de casa.']]},
+{t:'Movilidad de columna',n:'Tras la noche, la espalda agradece movimiento lento. Hoy trabajas la columna sin esfuerzo.',p:[['Agua',1,'Un vaso de agua.'],['Gato y vaca',3,'A cuatro apoyos, 12 repeticiones lentas, coordinando con la respiración.'],['Torsión suave tumbado',3,'Boca arriba, rodillas dobladas, déjalas caer a un lado 30 segundos y al otro. Repite.'],['Luz de ventana',4,'De pie junto a la ventana, brazos arriba y bajando despacio, 6 veces.'],['Respirar',1,'Tres respiraciones diafragmáticas con las manos en el abdomen.']]},
+{t:'Saludo al sol, versión corta',n:'Una secuencia fluida de cinco movimientos que sube tu temperatura corporal sin cansarte.',p:[['Agua',1,'Un vaso de agua.'],['Brazos arriba y flexión',3,'De pie, sube los brazos, inspira; al bajar, flexiona rodillas y deja caer el tronco. 6 repeticiones.'],['Zancada atrás',3,'Da un paso atrás con cada pierna y baja la cadera 4 veces por lado, sin dolor en rodillas.'],['Luz en el exterior',4,'Sal al balcón o a la calle con la secuencia aún caliente.'],['Respirar',1,'Cinco respiraciones largas con los ojos cerrados.']]},
+{t:'Luz nublada también cuenta',n:'Aunque el día esté gris, fuera hay mucha más luz que dentro de casa. Hoy lo compruebas.',p:[['Agua',1,'Un vaso de agua.'],['Ventana abierta',2,'Abre la ventana unos minutos para renovar el aire de la habitación.'],['Diez minutos fuera',10,'Sal a la calle: una vuelta a la manzana vale. Cuanto más cielo veas, mejor.'],['Movimiento libre',1,'Estira lo que te pida el cuerpo.']]},
+{t:'Fuerza suave con tu peso',n:'Un poco de fuerza por la mañana te deja el cuerpo más despierto. Sin material, sin sudar.',p:[['Agua',1,'Un vaso de agua.'],['Sentadillas a la silla',3,'10 repeticiones: siéntate y levántate sin impulso con los brazos cruzados.'],['Flexiones en la pared',2,'10 repeticiones, brazos a la altura del pecho.'],['Plancha corta',2,'Apoyado en antebrazos y rodillas, 20 segundos. Descansa y repite.'],['Luz exterior',3,'Termina 3 minutos en el balcón, el portal o la terraza.'],['Respirar',1,'Cinco respiraciones largas para bajar el pulso.']]},
+{t:'Balance de la semana 2',n:'Dos semanas. Hoy mides cómo te sientes y eliges qué movimiento mantienes.',p:[['Agua',1,'Un vaso de agua.'],['Paseo con luz',7,'Camina 7 minutos al aire libre, sin música si puedes, notando el entorno.'],['Repaso de la semana',3,'Anota qué movimiento te ha gustado más y a qué hora te ha ido mejor la salida a la luz.'],['Respirar',1,'Tres respiraciones largas para cerrar.']]}
+);
+DIAS.push(
+{t:'Desayuno con proteína, primer paso',n:'Empieza la semana 3. Un desayuno con proteína ayuda a que la energía sea más estable hasta la comida.',p:[['Agua',1,'Un vaso de agua antes de comer.'],['Luz natural',4,'Mientras se prepara el desayuno, abre la ventana o sal a por el pan.'],['Prepara el plato',4,'Elige una fuente de proteína (huevos, yogur natural o queso fresco, legumbres, jamón o pavo) y súmale fruta o pan integral.'],['Come sin pantalla',3,'Come sentado y despacio, sin móvil ni televisión.'],['Respirar',1,'Una respiración larga al terminar.']]},
+{t:'Prepara el desayuno la noche anterior',n:'Quien lo deja listo la noche antes lo mantiene más tiempo. Hoy diseñas tu desayuno fácil.',p:[['Agua',1,'Un vaso de agua.'],['Luz exterior',4,'4 minutos fuera o junto a una ventana grande.'],['Monta el desayuno',4,'Ejemplo: yogur natural con avena y fruta, o tostada integral con huevo y tomate.'],['Come con calma',4,'Siéntate a la mesa. Mastica despacio y nota sabores y temperatura.'],['Apunta la lista',1,'Anota qué ingredientes te faltan para mañana.']]},
+{t:'Tres prioridades del día',n:'Una mente con plan gasta menos energía en dudar. Escribe solo tres cosas, no veinte.',p:[['Agua',1,'Un vaso de agua.'],['Luz natural',4,'Con una libreta en la mano, junto a la ventana o fuera.'],['Escribe tres prioridades',4,'Una tarea importante, una pequeña y una para ti (un paseo, una llamada, leer).'],['Primer paso concreto',2,'Para la primera prioridad, escribe cuál es el primer gesto de 5 minutos.'],['Respirar',2,'Cuatro respiraciones en cuadrado: 4 dentro, 4 retenido, 4 fuera, 4 retenido.']]},
+{t:'Fruta, proteína y agua',n:'Desayuno sencillo que puedes repetir sin pensar: tres elementos fáciles de montar.',p:[['Agua',1,'Un vaso grande de agua.'],['Movimiento de hombros',2,'Rotaciones y encogimientos de hombros, 10 repeticiones.'],['Luz exterior',4,'Sal 4 minutos y respira aire fresco.'],['Desayuno',5,'Pieza de fruta, una fuente de proteína (huevo, yogur natural, queso fresco) y algo de cereal integral o pan.'],['Mini registro',1,'Del 1 al 5, ¿cuánta hambre tenías al sentarte?']]},
+{t:'Ritual de foco de 3 minutos',n:'Antes de abrir el correo, 3 minutos que ordenan la cabeza. Mejor que empezar reaccionando.',p:[['Agua',1,'Un vaso de agua.'],['Luz natural',4,'Ponte de cara a la luz con los pies firmes en el suelo.'],['Respiración cuadrada',3,'Inspira 4, aguanta 4, suelta 4, aguanta 4: 6 rondas.'],['Prioridades',3,'Repasa en voz alta tus tres prioridades y elige la primera.'],['Desayuno ligero',1,'Un yogur o una fruta si aún no has comido nada.']]},
+{t:'Móvil fuera de la mesa del desayuno',n:'Desayunar mirando noticias o redes cambia cómo empiezas el día. Hoy lo pruebas sin.',p:[['Agua',1,'Un vaso de agua.'],['Luz natural',4,'Sal a la calle o a la ventana.'],['Desayuno sin pantalla',6,'Con proteína y algo de fruta, sin móvil ni televisión. Fíjate en lo que sientes al comer.'],['Una cosa buena',1,'Anota algo que esperas del día.'],['Respirar',1,'Tres respiraciones lentas.']]},
+{t:'Balance de la semana 3',n:'Tres semanas. Hoy cierras el bloque de desayuno y foco con un repaso breve.',p:[['Agua',1,'Un vaso de agua.'],['Luz natural',4,'Sal 4 minutos o ponte frente a la ventana.'],['Desayuno favorito',4,'Elige y monta tu desayuno con proteína preferido, y cómelo despacio.'],['Repaso',3,'Escribe qué desayunos te han dado más energía hasta la comida y cuáles menos.'],['Respirar',1,'Tres respiraciones largas.']]}
+);
+DIAS.push(
+{t:'Tu rutina base de 10 minutos',n:'Empieza la semana 4. Eliges los cuatro hábitos que más te han servido y los fijas como tu rutina.',p:[['Agua',1,'Un vaso de agua.'],['Luz natural',4,'Sal o ponte junto a la ventana.'],['Movimiento',3,'Elige el estiramiento que más te haya gustado estas semanas.'],['Escribe tu rutina',3,'En un papel: los 4 pasos que repetirás y en qué orden.']]},
+{t:'Plan B para días difíciles',n:'Habrá mañanas con prisa. Tener una versión de 5 minutos evita abandonar.',p:[['Agua',1,'Un vaso de agua.'],['Luz en 2 minutos',2,'Asómate al balcón o a la calle 2 minutos antes de salir.'],['Estira lo esencial',2,'Brazos arriba, hombros y cuello en 2 minutos.'],['Redacta tu plan B',5,'Escribe una versión de 5 minutos con 3 pasos y pégala en la nevera.'],['Respirar',1,'Tres respiraciones largas.']]},
+{t:'Después de una mala noche',n:'Si has dormido poco, ni exigir de más ni quedarse en la cama: mantener la hora y cuidar el día.',p:[['Levántate a tu hora',1,'Aunque sea tentador alargar la cama, mantén la hora fijada.'],['Agua',1,'Un vaso grande de agua.'],['Luz natural',6,'Sal 6 minutos: ayuda a ordenar el reloj tras una mala noche.'],['Estiramiento suave',2,'Sin intensidad: hombros, cuello y espalda.'],['Prioridad única',2,'Elige una sola cosa importante para hoy y reserva una pausa corta después de comer.']]},
+{t:'Movimiento que te gusta',n:'Lo que se disfruta se mantiene. Hoy eliges tu movimiento matinal de verdad, no el que «toca».',p:[['Agua',1,'Un vaso de agua.'],['Elige tu movimiento',2,'¿Paseo, baile, estiramientos, bici? Decide uno entre estas opciones.'],['Hazlo',8,'Haz tu movimiento elegido durante 8 minutos, con luz si puedes.'],['Anota cómo te sientes',1,'Del 1 al 5, ¿cómo estás de ánimo ahora?']]},
+{t:'Desayuno fuera de casa',n:'Los cambios de contexto rompen hábitos. Hoy practicas tu rutina en un entorno distinto.',p:[['Agua',1,'Lleva una botella pequeña.'],['Luz exterior',5,'Camina hacia el sitio donde vayas a desayunar, a pie si es posible.'],['Pide con proteína',4,'En un bar o cafetería: tostada con tomate y huevo o jamón, o yogur con fruta.'],['Tres prioridades',3,'Revisa tus tres prioridades del día mientras desayunas.']]},
+{t:'Menos café en ayunas',n:'No se trata de prohibir. Desplazar el café a después del desayuno suele suavizar el nerviosismo.',p:[['Agua',1,'Un vaso grande de agua.'],['Luz natural',4,'Sal 4 minutos o ponte frente a la ventana.'],['Desayuno',5,'Con proteína y algo de fruta, antes del primer café.'],['Café con margen',2,'Si tomas café, apunta cuál es tu último café del día: 8 horas antes de acostarte.'],['Respirar',1,'Tres respiraciones largas.']]},
+{t:'Rutina compartida',n:'Hacerlo en compañía lo sostiene. Hoy convives o llamas a alguien para probar tu rutina.',p:[['Agua',1,'Un vaso de agua.'],['Luz con alguien',6,'Camina 6 minutos con una persona o por teléfono mientras caminas.'],['Respiración',2,'4 dentro, 6 fuera, 8 veces.'],['Contar tu plan',3,'Cuéntale tus tres prioridades de hoy a alguien o a ti mismo en voz alta.'],['Desayuno',1,'Prepara algo con proteína para llevarte.']]},
+{t:'Elimina lo que sobra',n:'Casi al final: quita de tu rutina lo que no suma. Un buen hábito es corto y claro.',p:[['Agua',1,'Un vaso de agua.'],['Luz natural',4,'Sal 4 minutos o ponte frente a la ventana.'],['Poda de pasos',4,'Repasa tu rutina escrita y tacha lo que no hayas hecho nunca.'],['Versión final',4,'Reescribe tu rutina: 4 pasos, 12 minutos como máximo.']]},
+{t:'Balance final y siguiente paso',n:'Día 30. Mides cuánto has avanzado y decides qué rutina te llevas.',p:[['Agua',1,'Un vaso de agua.'],['Luz natural',5,'Sal 5 minutos: este hábito lo mantienes.'],['Mira tu gráfico',3,'Abre la pestaña de evolución de energía y compara el comienzo con las últimas semanas.'],['Tu rutina para seguir',4,'Escribe qué 4 pasos conservas y a qué hora.'],['Respirar',1,'Cinco respiraciones largas para cerrar el mes.']]}
+);
+const CAUSAS=[
+{t:'Tu reloj interno tiene un valle por la tarde',x:'El ritmo circadiano no es una línea recta: la alerta tiene un pico a media mañana, baja después de comer y vuelve a subir a primera hora de la tarde. Ese valle entre las 14 y las 17 horas existe aunque hayas dormido bien, y lo notas más cuando el día es monótono y con poca luz.'},
+{t:'Lo que comes a mediodía pesa',x:'Una comida muy abundante o rica en azúcares y harinas refinadas suele dejar más somnolencia que una comida moderada con verdura y proteína. No es un veneno: es una cuestión de cantidad y composición, y de cuánto te muevas después.'},
+{t:'El sueño acumulado manda',x:'Si duermes poco varias noches seguidas, la deuda de sueño se nota sobre todo por la tarde. Ninguna técnica sustituye dormir lo suficiente: estos trucos ayudan a sobrellevar el valle, no a compensar semanas de falta de sueño.'},
+{t:'Sin promesas',x:'Este plan no te garantiza que desaparezca el bajón ni sustituye el descanso nocturno. Es un conjunto de ajustes de baja dificultad que suelen ayudar; prueba durante dos semanas, registra qué te funciona y quédate con lo tuyo.'}];
+const PREGUNTAS=[
+{id:'sentado',q:'¿Cuánto tiempo pasas sentado/a seguido?',o:[
+{t:'Me levanto cada hora más o menos',r:'Ya te mueves con frecuencia: mantén una pausa de 2 minutos de pie cada hora y añade un paseo de 5 minutos entre las 15 y las 16 h.',h:['paseo']},
+{t:'Paso 2 o 3 horas sin moverme',r:'Programa una pausa activa cada 60-90 minutos (usa el programador de la pestaña Pausas) y haz 10 sentadillas a la silla o 1 minuto de movilidad de hombros y cuello.',h:['movimiento','cambio']},
+{t:'Casi todo el día sentado/a, sin pausas',r:'Empieza con lo mínimo: una alarma cada 60 minutos para levantarte 2 minutos. Después de comer, sal 10 minutos andando antes de volver a la silla.',h:['movimiento','paseo']}]},
+{id:'comida',q:'¿Cómo es tu comida del mediodía?',o:[
+{t:'Moderada: verdura, proteína y algo de cereal integral',r:'Mantén tu comida moderada y añade fruta como postre en lugar de dulce.',h:['snack']},
+{t:'Abundante, con mucho pan, pasta o fritos',r:'Reduce la ración de pan, pasta o arroz a un puño y completa el plato con verdura y proteína. Camina 10 minutos al terminar.',h:['paseo','snack']},
+{t:'Poco o nada, y luego me lanzo a picar',r:'Haz una comida completa con proteína a mediodía; si tienes poco tiempo, un bocadillo con tortilla o atún y una pieza de fruta es mejor que saltarla. Evita el picoteo azucarado de media tarde.',h:['snack','agua']}]},
+{id:'cafeina',q:'¿Cuánta cafeína tomas y a qué hora?',o:[
+{t:'Un café por la mañana, nada más',r:'Perfecto: el último café, siempre 8 horas antes de acostarte.',h:['agua']},
+{t:'Dos o tres cafés, alguno después de comer',r:'Corta la cafeína 8 horas antes de dormir: pasa a descafeinado o infusión sin cafeína. Evita un café «de rescate» a las 16 h: aumenta la dificultad para dormir.',h:['agua','luz']},
+{t:'Cuatro o más al día, o refrescos y bebidas energéticas',r:'Baja de forma gradual (un café menos cada tres días) para evitar dolor de cabeza. Sustituye el de media tarde por agua y 5 minutos de luz. Evita bebidas energéticas, sobre todo después de comer.',h:['agua','paseo']}]},
+{id:'luz',q:'¿Cuánta luz natural recibes durante el día?',o:[
+{t:'Salgo al exterior varias veces',r:'Mantén tus salidas y haz una al mediodía: la luz exterior alta mejora la alerta en la tarde.',h:['paseo']},
+{t:'Solo en trayectos cortos',r:'Programa 10 minutos al aire libre antes de las 11 h y 5 minutos tras la comida. Si trabajas dentro, coloca la mesa cerca de la ventana.',h:['paseo','luz']},
+{t:'Casi nada: trabajo en interior con luz artificial',r:'Prioriza la luz: sal a la calle al menos 15 minutos antes de las 12 h, usa lámpara de escritorio con luz blanca y evita la penumbra durante el día.',h:['luz','paseo']}]},
+{id:'sueno',q:'¿Cómo has dormido las últimas noches?',o:[
+{t:'Entre 7 y 9 horas, me siento descansado/a',r:'Mantén tus horarios regulares. Si aun así notas bajón, céntrate en comida, luz y movimiento.',h:['movimiento']},
+{t:'Entre 6 y 7 horas, con noches irregulares',r:'Acuéstate 30 minutos antes durante una semana y mantén fija la hora de levantarte. Una siesta corta de 10-20 minutos antes de las 15:30 puede ayudar, pero no la hagas cada día si afecta al sueño.',h:['siesta','luz']},
+{t:'Menos de 6 horas, o me despierto muchas veces',r:'Es probable que el bajón venga sobre todo del sueño. Prioriza dormir antes de buscar trucos de energía: horario fijo, cena ligera 2-3 h antes y luz por la mañana. Evita siestas largas; si haces una, que sea de 10-20 minutos antes de las 15:30.',h:['siesta','respiracion']}]},
+{id:'estres',q:'¿Cómo es tu nivel de estrés durante el día?',o:[
+{t:'Bajo: ritmo tranquilo',r:'Cuida tus pausas para que sigan siendo cortas pero regulares.',h:['cambio']},
+{t:'Moderado: picos de trabajo y de prisa',r:'Entre una tarea intensa y la siguiente, haz 3 minutos de respiración lenta (4 segundos dentro, 6 fuera) para bajar la activación y evitar el desplome posterior.',h:['respiracion','cambio']},
+{t:'Alto: tensión casi continua',r:'La tensión sostenida agota. Incluye 2 pausas de respiración lenta al día, camina al aire libre en vez de pantalla en el descanso y, si lo notas persistente, coméntalo con un profesional sanitario.',h:['respiracion','paseo']}]}
+];
+const HERR=[
+{id:'paseo',t:'Paseo de 5 minutos con luz',min:5,h:[[7,19.5]],pasos:['Sal a la calle sin gafas de sol si es seguro.','Camina a paso vivo, mirando lejos, no al móvil.','En el último minuto, respira lento: 4 dentro, 6 fuera.'],nota:'La luz exterior y el movimiento activan a la vez.'},
+{id:'agua',t:'Vaso de agua',min:2,h:[[0,24]],pasos:['Llena un vaso de 250 ml.','Bébelo despacio, en 4 o 5 sorbos, lejos de la pantalla.','Estira brazos y espalda mientras lo terminas.'],nota:'Una ligera deshidratación puede aumentar la sensación de cansancio.'},
+{id:'snack',t:'Snack de proteína y fruta',min:4,h:[[10,12],[16,18.5]],pasos:['Elige una pieza de fruta.','Combina con proteína: yogur natural, un puñado de frutos secos sin sal o queso fresco.','Come sentado, sin pantalla, durante 4 minutos.'],nota:'Evita bollería o azúcar suelto: da un subidón corto y luego baja.'},
+{id:'movimiento',t:'10 minutos de movimiento',min:10,h:[[7,19.5]],pasos:['Marcha en el sitio o sube y baja escaleras 3 minutos.','10 sentadillas a la silla y 10 flexiones en la pared.','Rota hombros, cuello y muñecas 2 minutos.','Termina con 5 respiraciones largas.'],nota:'No hace falta sudar: se trata de activar la circulación.'},
+{id:'siesta',t:'Siesta de 10-20 minutos con alarma',min:15,h:[[13,15.5]],pasos:['Pon una alarma de 15 minutos antes de tumbarte.','Siéntate reclinado o túmbate en un sitio con poca luz; no hace falta dormirse.','Al sonar, levántate, bebe agua y sal a la luz 2 minutos.'],nota:'Siempre antes de las 15:30 y sin pasar de 20 minutos, para no robar sueño a la noche.'},
+{id:'respiracion',t:'Respiración activa',min:3,h:[[7,21]],pasos:['Siéntate recto con los pies en el suelo.','Inspira por la nariz en 2 segundos y suelta por la boca en 2, a ritmo regular durante 1 minuto.','Haz 3 respiraciones más lentas: 4 segundos dentro, 6 fuera.'],nota:'Si te mareas, para y respira normal.'},
+{id:'luz',t:'Luz brillante cerca de la ventana',min:5,h:[[7,20]],pasos:['Ponte frente a la ventana más luminosa o sal al balcón.','Mira el cielo, no el sol directo, durante 5 minutos.','Mientras, bebe un sorbo de agua y estira el cuello.'],nota:'Incluso en un día nublado, fuera hay mucha más luz que en una oficina.'},
+{id:'cambio',t:'Cambio de tarea',min:5,h:[[9,20]],pasos:['Guarda lo que estás haciendo y apunta dónde lo dejas.','Haz algo distinto 5 minutos: ordenar, llamar, escribir a mano o regar plantas.','Vuelve con una sola subtarea pequeña.'],nota:'El cerebro se cansa de lo mismo: cambiar de actividad también descansa.'},
+{id:'ducha',t:'Agua más fresca en cara y manos',min:3,h:[[7,19]],pasos:['Ve a un lavabo.','Moja la cara, el cuello y las muñecas con agua fresca, 30 segundos.','Si te apetece, termina una ducha con 20-30 segundos de agua más fresca (nunca helada).'],nota:'Si tienes problemas de circulación o de corazón, evita los cambios bruscos de temperatura.'},
+{id:'pie',t:'Estiramiento de pie',min:3,h:[[7,21]],pasos:['Ponte de pie con los pies separados.','Sube los brazos y alárgate 5 respiraciones.','Inclínate hacia delante con rodillas flexionadas y deja caer la cabeza 5 respiraciones.'],nota:'Despierta la espalda tras horas sentado.'},
+{id:'charla',t:'Charla breve de pie',min:5,h:[[9,19]],pasos:['Escribe o llama a alguien con quien hablar 5 minutos.','Hazlo de pie o caminando.','Cuéntale algo bueno del día.'],nota:'La conversación y estar de pie elevan la activación.'},
+{id:'aire',t:'Ventilar y respirar aire fresco',min:3,h:[[0,24]],pasos:['Abre ventana o balcón por completo.','Respira lento 10 veces, notando el aire en la nariz.','Cierra y mira lejos 20 segundos.'],nota:'Una estancia cerrada y caldeada aumenta la modorra.'}
+];
+/* Helpers de dibujo SVG (pictogramas) */
+const f1=n=>n.toFixed(1);
+const P=(a,c)=>'<polyline class="'+(c||'l')+'" points="'+a.map(p=>p.join(',')).join(' ')+'"/>';
+const HD=(x,y,r)=>'<circle class="hd" cx="'+x+'" cy="'+y+'" r="'+(r||12)+'"/>';
+const GH=(x,y,r)=>'<circle class="ob" stroke-dasharray="4 4" cx="'+x+'" cy="'+y+'" r="'+(r||12)+'"/>';
+const HL=(x,y,r)=>'<circle class="hl" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+const TX=(x,y,s,an)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(an||'middle')+'">'+s+'</text>';
+function AL(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),h=8,d=2.6;return '<path class="ar" d="M'+x1+' '+y1+' L'+x2+' '+y2+' M'+f1(x2+h*Math.cos(a+d))+' '+f1(y2+h*Math.sin(a+d))+' L'+x2+' '+y2+' L'+f1(x2+h*Math.cos(a-d))+' '+f1(y2+h*Math.sin(a-d))+'"/>'}
+function AA(cx,cy,r,a0,a1){const rd=Math.PI/180,p=a=>[cx+r*Math.cos(a*rd),cy+r*Math.sin(a*rd)],s=p(a0),e=p(a1),sg=a1>a0?1:0,lg=Math.abs(a1-a0)>180?1:0,t=(sg?1:-1),tx=-Math.sin(a1*rd)*t,ty=Math.cos(a1*rd)*t,b=Math.atan2(-ty,-tx),h=8,d=0.5;
+return '<path class="ar" d="M'+f1(s[0])+' '+f1(s[1])+' A'+r+' '+r+' 0 '+lg+' '+sg+' '+f1(e[0])+' '+f1(e[1])+' M'+f1(e[0]+h*Math.cos(b+d))+' '+f1(e[1]+h*Math.sin(b+d))+' L'+f1(e[0])+' '+f1(e[1])+' L'+f1(e[0]+h*Math.cos(b-d))+' '+f1(e[1]+h*Math.sin(b-d))+'"/>'}
+const SVG=(inner,label)=>'<svg class="fig" viewBox="0 0 240 180" role="img" aria-label="'+label+'"><line class="ob" x1="8" y1="168" x2="232" y2="168"/>'+inner+'</svg>';
+const SILLA='<polyline class="ob" points="84,66 84,118 130,118"/><line class="ob" x1="90" y1="118" x2="90" y2="166"/><line class="ob" x1="124" y1="118" x2="124" y2="166"/>';
+const MESA='<polyline class="obf" points="150,96 236,96 236,102 150,102"/><line class="ob" x1="230" y1="102" x2="230" y2="166"/>';
+const SENT=(h)=>HD(112,44)+P([[110,64],[104,112]],'t')+P([[104,112],[146,112],[148,160]])+SILLA+(h===0?'':MESA);
+const BUSTO=(hx,hy)=>HD(hx,hy,18)+P([[72,96],[120,92],[168,96]],'t')+P([[120,92],[120,168]],'t');
+const DEPIE=()=>HD(100,34)+P([[100,56],[96,104]],'t')+P([[96,104],[100,138],[104,166]])+P([[96,104],[96,140],[96,166]]);
+const PAUSAS=[];
+PAUSAS.push(
+{id:'cuello-lat',t:'Inclinación lateral del cuello',cat:'Cuello',donde:'mesa',min:2,para:'Cuando notes el cuello cargado de mirar la pantalla.',pasos:['Siéntate recto con los hombros sueltos.','Inclina la oreja derecha hacia el hombro derecho sin subir el hombro.','Apoya con suavidad la mano derecha sobre la cabeza, sin tirar. Mantén 20-30 segundos.','Vuelve al centro despacio y repite al otro lado. Haz 2 rondas.'],svg:SVG(BUSTO(104,54)+P([[120,90],[110,70]],'t')+P([[72,96],[64,132],[66,164]])+P([[168,96],[188,62],[128,36]])+HL(142,82,14)+AL(98,26,74,40)+TX(194,150,'20-30 s'),'Figura de frente con la cabeza inclinada hacia el hombro y la mano sobre la cabeza')},
+{id:'cuello-ment',t:'Mentón atrás (retracción)',cat:'Cuello',donde:'mesa',min:1,para:'Cuando la cabeza se te va hacia la pantalla.',pasos:['Mira al frente con la espalda erguida.','Lleva la barbilla hacia atrás, como si hicieras papada, sin bajar ni subir la cara.','Mantén 5 segundos y suelta. Repite 8 veces.'],svg:SVG(SENT()+GH(128,44)+P([[110,66],[130,88],[160,94]])+AL(152,64,128,64)+HL(104,58,12)+TX(148,22,'barbilla atrás','start'),'Figura de perfil sentada llevando la barbilla hacia atrás')},
+{id:'hombros-giro',t:'Círculos de hombros',cat:'Hombros',donde:'mesa',min:1,para:'Para soltar la tensión que se acumula sin darte cuenta.',pasos:['Deja los brazos sueltos a los lados.','Sube los hombros hacia las orejas y llévalos atrás haciendo un círculo amplio.','Haz 10 círculos hacia atrás y 10 hacia delante, respirando con calma.'],svg:SVG(BUSTO(120,54)+P([[72,96],[64,132],[66,164]])+P([[168,96],[176,132],[174,164]])+AA(72,96,22,200,500)+AA(168,96,22,-20,280),'Figura de frente con flechas circulares en ambos hombros')},
+{id:'hombros-enc',t:'Encoger y soltar',cat:'Hombros',donde:'de pie',min:1,para:'Cuando tengas los hombros subidos por el estrés.',pasos:['Inspira y sube los dos hombros hacia las orejas con fuerza suave.','Aguanta 3 segundos.','Suelta de golpe soltando el aire por la boca. Repite 8 veces.'],svg:SVG(HD(120,56,18)+P([[70,80],[120,78],[170,80]],'t')+P([[120,78],[120,168]],'t')+P([[70,80],[62,128],[66,164]])+P([[170,80],[178,128],[174,164]])+'<line class="ob" stroke-dasharray="4 4" x1="70" y1="98" x2="170" y2="98"/>'+AL(40,110,40,82)+AL(200,110,200,82),'Figura de frente con los hombros subidos y flechas hacia arriba')}
+);
+PAUSAS.push(
+{id:'muneca-flex',t:'Estiramiento de muñeca y antebrazo',cat:'Muñecas',donde:'de pie',min:2,para:'Después de teclear o usar el ratón mucho rato.',pasos:['Estira el brazo derecho al frente con la palma hacia delante y los dedos hacia arriba.','Con la otra mano, tira suavemente de los dedos hacia ti. Notarás el antebrazo. Mantén 20 segundos.','Cambia de brazo. Después gira la palma hacia abajo y tira de los dedos hacia ti otros 20 segundos por lado.'],svg:SVG(DEPIE()+P([[100,58],[148,66],[188,70]])+P([[188,70],[194,46]])+P([[100,58],[130,94],[204,60]])+AL(222,40,204,46)+HL(190,60,14)+TX(214,28,'20 s'),'Figura de pie con el brazo extendido y la otra mano tirando de los dedos hacia atrás')},
+{id:'muneca-circ',t:'Círculos de muñeca y puños',cat:'Muñecas',donde:'mesa',min:1,para:'Para activar la circulación de manos y dedos.',pasos:['Con los codos pegados al cuerpo, cierra los puños suavemente.','Gira las muñecas 10 veces en cada sentido.','Abre y cierra los dedos 10 veces, abriéndolos bien.'],svg:SVG(BUSTO(120,54)+P([[72,96],[58,134],[84,128]])+P([[168,96],[182,134],[156,128]])+HD(84,128,8)+HD(156,128,8)+AA(84,128,20,200,500)+AA(156,128,20,-20,280),'Figura de frente con los puños y flechas circulares en las muñecas')},
+{id:'espalda-tors',t:'Torsión de columna sentado',cat:'Espalda',donde:'mesa',min:2,para:'Cuando la espalda esté rígida de estar sentado.',pasos:['Siéntate con los dos pies en el suelo y la espalda alargada.','Gira el tronco hacia la derecha desde la cintura. Agarra el respaldo con la mano derecha y apoya la izquierda en la rodilla derecha.','Respira y gira un poco más al soltar el aire. Mantén 20 segundos y cambia de lado. Haz 2 rondas.'],svg:SVG(HD(122,50,17)+'<line class="l" stroke-width="3" x1="136" y1="50" x2="144" y2="50"/>'+P([[90,96],[152,96]],'t')+P([[120,96],[120,150]],'t')+P([[90,96],[118,126],[150,140]])+P([[152,96],[176,112],[190,92]])+'<polyline class="ob" points="196,60 196,150"/>'+AA(120,128,42,200,340)+P([[120,150],[84,152],[84,166]])+P([[120,150],[156,152],[156,166]])+TX(120,178,'gira desde la cintura'),'Figura sentada con el tronco girado agarrando el respaldo')},
+{id:'espalda-cascada',t:'Cascada: flexión hacia delante',cat:'Espalda',donde:'de pie',min:2,para:'Para soltar la zona lumbar y la parte posterior de las piernas.',pasos:['De pie, pies a la anchura de caderas y rodillas muy ligeramente flexionadas.','Deja caer la cabeza, los hombros y los brazos hacia el suelo, vértebra a vértebra.','Respira 5 veces dejando que el peso estire la espalda. Sube despacio, apilando la columna.'],svg:SVG(P([[96,104],[100,138],[104,166]])+P([[96,104],[96,140],[96,166]])+P([[96,104],[148,114]],'t')+HD(166,138,12)+P([[148,114],[152,146],[154,164]])+GH(98,34)+'<line class="ob" stroke-dasharray="4 4" x1="96" y1="104" x2="98" y2="54"/>'+AA(96,104,56,-80,-5)+HL(100,108,12),'Figura de pie inclinada hacia delante con los brazos colgando')},
+{id:'espalda-ext',t:'Extensión suave de la zona lumbar',cat:'Espalda',donde:'de pie',min:1,para:'Tras llevar mucho rato sentado o encorvado.',pasos:['De pie, coloca las manos en la zona lumbar con los dedos hacia abajo.','Empuja ligeramente la cadera hacia delante y arquea la espalda hacia atrás sin forzar.','Mantén 5 respiraciones y vuelve al centro. No lo hagas si te produce dolor.'],svg:SVG(HD(76,40)+P([[84,60],[98,104]],'t')+P([[98,104],[100,138],[104,166]])+P([[98,104],[98,140],[98,166]])+P([[84,62],[66,90],[94,98]])+HL(96,98,13)+AL(134,60,114,66)+TX(144,50,'sin dolor','start'),'Figura de perfil inclinada ligeramente hacia atrás con las manos en la zona lumbar')},
+{id:'ojos-20',t:'Regla 20-20-20 para los ojos',cat:'Ojos',donde:'mesa',min:1,para:'Cada 20 minutos de pantalla.',pasos:['Aparta la vista de la pantalla.','Mira un objeto lejano, a unos 6 metros o más, durante 20 segundos.','Parpadea despacio 10 veces para humedecer los ojos.'],svg:SVG(SENT(0)+'<rect class="obf" x="150" y="68" width="8" height="30" rx="2"/><line class="ob" x1="150" y1="98" x2="170" y2="98"/><rect class="ob" x="200" y="14" width="32" height="44" rx="3"/><line class="ob" x1="216" y1="14" x2="216" y2="58"/><line class="ob" x1="200" y1="36" x2="232" y2="36"/><line class="ar" stroke-dasharray="5 5" x1="122" y1="43" x2="196" y2="35"/>'+AL(184,37,198,35)+TX(166,24,'6 m · 20 s'),'Figura sentada que aparta la vista de la pantalla y mira por una ventana lejana')},
+{id:'ojos-palmeo',t:'Palmeo: descanso con las palmas',cat:'Ojos',donde:'mesa',min:2,para:'Para descansar la vista tras mucho rato leyendo en pantalla.',pasos:['Frótate las palmas para calentarlas.','Apoya los codos en la mesa y cubre los ojos cerrados con las palmas, sin presionar.','Respira lento en esa oscuridad durante 30-60 segundos y retira las manos poco a poco.'],svg:SVG(SENT()+P([[110,66],[142,96],[128,48]])+HD(128,48,6)+'<path class="ar" d="M116 42 q4 4 8 0" />'+HL(124,46,14)+TX(188,60,'30-60 s','start'),'Figura sentada con los codos en la mesa y las palmas sobre los ojos')},
+{id:'piernas-talon',t:'Elevación de talones',cat:'Piernas',donde:'de pie',min:2,para:'Para reactivar la circulación de las piernas.',pasos:['De pie, apoya una mano en la mesa o en el respaldo para tener equilibrio.','Sube sobre las puntas de los pies y baja despacio contando 2 segundos.','Haz 15 repeticiones, descansa y repite 1 ronda más.'],svg:SVG(HD(100,34)+P([[100,56],[96,104]],'t')+P([[96,104],[98,138],[104,152],[114,162]])+P([[96,104],[96,138],[100,152],[110,162]])+P([[100,58],[126,84],[150,76]])+'<polyline class="ob" points="154,64 154,166"/>'+AL(60,150,60,118)+HL(108,158,12),'Figura de perfil sobre las puntas de los pies sujeta a un respaldo')},
+{id:'piernas-silla',t:'Sentarse y levantarse de la silla',cat:'Piernas',donde:'mesa',min:3,para:'Para activar piernas y glúteos tras horas sentado.',pasos:['Siéntate en el borde de la silla con los pies firmes y los brazos cruzados.','Inclina el tronco al frente y levántate sin impulsarte con las manos.','Baja despacio contando 3 segundos. Haz 10 repeticiones, descansa y repite otra ronda.'],svg:SVG(P([[70,66],[70,118],[106,118]],'ob')+'<line class="ob" x1="76" y1="118" x2="76" y2="166"/>'+P([[100,106],[136,112],[134,160]])+P([[100,106],[128,64]],'t')+HD(142,44)+P([[128,68],[160,70],[184,72]])+AL(104,94,104,66)+AL(160,132,160,100),'Figura de perfil levantándose de una silla con el tronco inclinado')},
+{id:'piernas-rod',t:'Extensión de rodilla sentado',cat:'Piernas',donde:'mesa',min:1,para:'Cuando tengas las piernas dormidas o pesadas.',pasos:['Siéntate al borde de la silla con la espalda recta.','Estira la rodilla hasta que la pierna quede recta y flexiona el pie hacia ti.','Mantén 5 segundos y baja sin apoyar. Haz 10 por pierna.'],svg:SVG(HD(112,44)+P([[110,64],[104,112]],'t')+P([[104,112],[148,112],[192,104]])+P([[192,104],[196,86]])+P([[104,112],[140,112],[142,160]])+SILLA+P([[110,66],[122,96],[120,116]])+AL(206,128,206,106)+TX(180,150,'5 s'),'Figura sentada con una pierna estirada en horizontal')},
+{id:'resp-cuad',t:'Respiración cuadrada',cat:'Respiración',donde:'mesa',min:3,para:'Para bajar tensión entre dos tareas.',pasos:['Siéntate con la espalda apoyada y los hombros sueltos.','Inspira por la nariz contando 4, retén el aire 4.','Suelta despacio por la boca contando 4 y mantén vacío 4.','Repite durante 3 minutos siguiendo el cuadrado.'],svg:SVG(HD(50,60,14)+P([[24,100],[50,98],[76,100]],'t')+P([[50,98],[50,168]],'t')+'<rect class="ob" x="124" y="36" width="76" height="76" rx="4"/>'+AL(140,36,172,36)+AL(200,52,200,92)+AL(184,112,152,112)+AL(124,96,124,56)+TX(162,28,'inspira 4')+TX(206,78,'retén','start')+TX(162,132,'suelta 4')+TX(118,78,'retén','end')+HL(124,112,6),'Cuadrado con cuatro lados que guían inspirar, retener, soltar y retener contando cuatro')},
+{id:'caminar',t:'Caminar con propósito',cat:'Caminar',donde:'de pie',min:5,para:'Cuando necesites despejarte de verdad.',pasos:['Decide un destino de 2-3 minutos: otra planta, el patio, el buzón, un parque cercano.','Camina erguido a paso vivo, con los brazos oscilando y la mirada al frente.','Al llegar, para 20 segundos, respira lento y vuelve sin mirar el móvil.'],svg:SVG(HD(106,34)+P([[104,56],[100,102]],'t')+P([[100,102],[124,130],[138,164]])+P([[100,102],[88,132],[66,158]])+P([[104,60],[124,84],[134,70]])+P([[104,60],[88,84],[78,102]])+AL(150,100,196,100)+'<line class="ob" x1="216" y1="168" x2="216" y2="120"/><polygon class="obf" points="216,120 236,128 216,136"/>'+TX(170,90,'paso vivo'),'Figura caminando a paso vivo hacia una bandera')}
+);
+
+</script>
+<script>
+/* ===== Núcleo: almacenamiento, utilidades, temporizador, sonido, pestañas ===== */
+const PRE='dormir-u4-',MEM={};
+const VEL=(()=>{try{const v=parseFloat(new URLSearchParams(location.search).get('velocidad'));return v>0?v:1}catch(e){return 1}})();
+function sget(k,d){if(k in MEM)return MEM[k];try{const v=localStorage.getItem(PRE+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sset(k,v){MEM[k]=v;try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch(e){}}
+function sdel(){Object.keys(MEM).forEach(k=>delete MEM[k]);try{Object.keys(localStorage).filter(k=>k.indexOf(PRE)===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const hoyISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const horaDec=t=>{const p=String(t).split(':');return (+p[0])+(+p[1]||0)/60};
+window.DORMIR_META={id:'u4',counts:{dias:DIAS.length,pausas:PAUSAS.length}};
+/* Sonido suave opcional (WebAudio) */
+let AC=null;
+function pitido(){if(!sget('sonido',false))return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime;[[523.25,0],[659.25,.22]].forEach(n=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.12,t+n[1]+.05);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+.9);o.connect(g);g.connect(AC.destination);o.start(t+n[1]);o.stop(t+n[1]+1)})}catch(e){}}
+const chkSonido=()=>'<label class="check"><input type="checkbox" data-sonido '+(sget('sonido',false)?'checked':'')+'> Aviso sonoro suave</label>';
+/* Temporizador por pasos que avanza solo. durs en segundos; el reloj se acelera con ?velocidad=N */
+function Temp(durs,cb){let i=0,acc=0,last=0,tm=null,fin=false,run=false;
+ const T={get i(){return i},get run(){return run},get fin(){return fin},
+  start(){if(fin)return;run=true;last=performance.now();clearInterval(tm);tm=setInterval(tick,150);tick()},
+  pause(){run=false;clearInterval(tm)},
+  skip(){acc=0;i++;if(i>=durs.length){fin=true;T.pause();cb.fin()}else{cb.paso(i);cb.tick(i,durs[i],0)}},
+  stop(){run=false;clearInterval(tm)}};
+ function tick(){if(!run)return;const n=performance.now();acc+=(n-last)/1000*VEL;last=n;
+  while(acc>=durs[i]){acc-=durs[i];i++;if(i>=durs.length){fin=true;T.pause();cb.fin();return}cb.paso(i)}
+  cb.tick(i,durs[i]-acc,acc/durs[i])}
+ return T}
+/* Delegación de acciones */
+const ACT={};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act]){e.preventDefault();ACT[b.dataset.act](b.dataset,b)}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-sonido]')){sset('sonido',e.target.checked);document.querySelectorAll('[data-sonido]').forEach(x=>x.checked=e.target.checked);if(e.target.checked)pitido()}});
+/* Pestañas */
+function irTab(n){document.querySelectorAll('[data-nav]').forEach(b=>{const on=b.dataset.nav===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});document.querySelectorAll('section.panel').forEach(s=>s.classList.toggle('on',s.id==='p-'+n));sset('tab',n)}
+document.querySelectorAll('[data-nav]').forEach(b=>{b.addEventListener('click',()=>irTab(b.dataset.nav));b.addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('[data-nav]')],i=bs.indexOf(b);let j=-1;if(e.key==='ArrowRight')j=(i+1)%bs.length;if(e.key==='ArrowLeft')j=(i+bs.length-1)%bs.length;if(j>=0){e.preventDefault();bs[j].focus();bs[j].click()}})});
+function aviso(msg){let t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const ESCALA_E=['Muy baja','Baja','Normal','Buena','Muy buena'];
+
+/* ===== Módulo 1: rutina de mañana ===== */
+let HECHO=sget('hecho',{}),ENER=sget('ener',{}),SEL=sget('sel',null),G=null;
+const semDe=d=>d<=7?1:d<=14?2:d<=21?3:4;
+const minDia=d=>DIAS[d-1].p.reduce((a,x)=>a+x[1],0);
+const sigDia=()=>{for(let i=1;i<=DIAS.length;i++)if(!HECHO[i])return i;return DIAS.length};
+function rachaCalc(){const s=new Set(Object.values(HECHO));const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let d=new Date(),n=0;if(!s.has(f(d)))d.setDate(d.getDate()-1);while(s.has(f(d))){n++;d.setDate(d.getDate()-1)}return n}
+function cabecera(){const n=Object.keys(HECHO).length;$('#progfill').style.width=(n/DIAS.length*100)+'%';$('#progbar').setAttribute('aria-valuenow',n);$('#progtxt').textContent=n+' de '+DIAS.length+' días hechos';$('#racha').textContent='Racha: '+rachaCalc()+(rachaCalc()===1?' día':' días')}
+function graficoEnergia(){const W=360,Ht=190,l=34,r=10,t=12,b=26,pw=W-l-r,ph=Ht-t-b,N=DIAS.length;const X=d=>l+(d-1)/(N-1)*pw,Y=v=>t+(5-v)/4*ph;
+ let s='<svg class="chart" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Evolución de tu energía por día, de 1 a 5">';
+ for(let v=1;v<=5;v++)s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E8DCC2"/><text x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ [1,5,10,15,20,25,30].forEach(d=>s+='<text x="'+X(d)+'" y="'+(Ht-8)+'" text-anchor="middle">'+d+'</text>');
+ const pts=Object.keys(ENER).map(Number).sort((a,b)=>a-b);
+ if(pts.length>1)s+='<polyline fill="none" stroke="#4A5D82" stroke-width="2.5" stroke-linejoin="round" points="'+pts.map(d=>X(d)+','+Y(ENER[d])).join(' ')+'"/>';
+ pts.forEach(d=>s+='<circle cx="'+X(d)+'" cy="'+Y(ENER[d])+'" r="5" fill="#C98B4A" stroke="#fff" stroke-width="1.5"><title>Día '+d+': energía '+ENER[d]+'</title></circle>');
+ if(!pts.length)s+='<text x="'+(W/2)+'" y="'+(Ht/2)+'" text-anchor="middle" style="fill:#4A5D82">Aquí verás tu energía cuando valores tu primer día</text>';
+ return s+'</svg>'}
+function rutRender(){const n=sigDia();if(!SEL||SEL<1||SEL>DIAS.length)SEL=n;const d=SEL,dia=DIAS[d-1],w=SEMANAS[semDe(d)-1],hechos=Object.keys(HECHO).length,es=Object.values(ENER),med=es.length?(es.reduce((a,b)=>a+b,0)/es.length).toFixed(1).replace('.',','):'–';
+ let h='<div class="card"><div class="kpis"><div><b>'+hechos+'/'+DIAS.length+'</b><span>días hechos</span></div><div><b>'+rachaCalc()+'</b><span>racha (días seguidos)</span></div><div><b>'+med+'</b><span>energía media</span></div></div>';
+ h+='<h2>Mapa de 30 días</h2><div class="mapa" role="group" aria-label="Mapa de días">';
+ for(let i=1;i<=DIAS.length;i++)h+='<button type="button" data-act="selDia" data-d="'+i+'" class="'+(HECHO[i]?'hecho ':'')+(i===n&&!HECHO[i]?'hoy ':'')+(i===d?'sel':'')+'" aria-label="Día '+i+(HECHO[i]?', hecho':'')+(i===n&&!HECHO[i]?', toca hoy':'')+'" aria-pressed="'+(i===d)+'">'+(HECHO[i]?'✓ ':'')+i+'</button>';
+ h+='</div><div class="leyenda"><span class="l-h">Hecho</span><span class="l-t">Te toca</span></div></div>';
+ h+='<div class="card" id="detalleDia"><p class="sem">Semana '+w.n+' · '+esc(w.t)+'</p><h2>Día '+d+': '+esc(dia.t)+'</h2><p class="muted">'+esc(w.d)+'</p><p>'+esc(dia.n)+'</p><p><span class="tag">'+minDia(d)+' min</span> <span class="tag">'+dia.p.length+' pasos</span> '+(HECHO[d]?'<span class="tag ok">Hecho el '+esc(HECHO[d])+'</span>':'')+'</p>';
+ h+='<ol class="lista-pasos" style="list-style:none">'+dia.p.map((p,i)=>'<li><span class="mm">'+p[1]+' min</span><span><b>'+esc(p[0])+'.</b> '+esc(p[2])+'</span></li>').join('')+'</ol>';
+ h+='<div id="guiaBox"></div><div class="row"><button class="btn pri" type="button" data-act="guiar" id="btnGuiar">Empezar rutina guiada</button><button class="btn sal" type="button" data-act="marcar">'+(HECHO[d]?'Quitar marca de hecho':'Marcar como hecho')+'</button><button class="btn" type="button" data-act="imprimir" data-k="rutina">Imprimir rutina del día</button></div>'+chkSonido()+'</div>';
+ h+='<div class="card" id="valorBox">'+valorHtml(d)+'</div>';
+ h+='<div class="card"><h2>Evolución de tu energía</h2><p class="muted">Cada punto es la energía que valoraste al terminar ese día (1 baja, 5 muy buena).</p>'+graficoEnergia()+'</div>';
+ $('#rutBody').innerHTML=h;cabecera()}
+function valorHtml(d){const v=ENER[d]||0;return '<h3>¿Cómo está tu energía hoy? (día '+d+')</h3><div class="escala" role="radiogroup" aria-label="Valoración de energía de 1 a 5">'+[1,2,3,4,5].map(i=>'<button type="button" role="radio" aria-checked="'+(v===i)+'" data-act="energia" data-v="'+i+'" aria-label="'+i+', '+ESCALA_E[i-1]+'">'+i+'</button>').join('')+'</div><p class="muted">'+(v?'Valorado: '+v+' ('+ESCALA_E[v-1].toLowerCase()+')':'Valora al terminar el día; sirve para ver tu evolución.')+'</p>'}
+ACT.selDia=x=>{if(G)salirGuia();SEL=+x.d;sset('sel',SEL);rutRender();$('#detalleDia').scrollIntoView({block:'start',behavior:'smooth'})};
+ACT.marcar=()=>{if(HECHO[SEL])delete HECHO[SEL];else HECHO[SEL]=hoyISO();sset('hecho',HECHO);rutRender()};
+ACT.energia=x=>{ENER[SEL]=+x.v;sset('ener',ENER);rutRender();aviso('Energía guardada: '+x.v)};
+function hechoGuiado(){if(!HECHO[SEL])HECHO[SEL]=hoyISO();sset('hecho',HECHO)}
+function salirGuia(){if(G){G.T.stop();G=null}const b=$('#guiaBox');if(b)b.innerHTML=''}
+ACT.guiar=()=>{if(G){salirGuia();return}const dia=DIAS[SEL-1];sset('sel',SEL);AC&&AC.resume&&AC.resume();
+ const box=$('#guiaBox');box.innerHTML='<div class="ring-w"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="anillo" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="553"/></svg><div class="cen"><b id="gTiempo" aria-live="off">00:00</b><span id="gPaso">Paso 1 de '+dia.p.length+'</span></div></div><div class="pasoact" aria-live="polite"><h3 id="gNombre"></h3><p id="gTexto"></p></div><div class="row"><button class="btn pri" type="button" data-act="gPausa" id="gPausa">Pausa</button><button class="btn" type="button" data-act="gSaltar">Saltar paso</button><button class="btn mal" type="button" data-act="gSalir">Salir</button></div><p class="muted" id="gTotal"></p></div>';
+ const C=553,set=i=>{$('#gNombre').textContent=dia.p[i][0];$('#gTexto').textContent=dia.p[i][2];$('#gPaso').textContent='Paso '+(i+1)+' de '+dia.p.length;document.querySelectorAll('#detalleDia .lista-pasos li').forEach((li,k)=>{li.className=k<i?'ok':k===i?'act':''})};
+ set(0);$('#btnGuiar').textContent='Cerrar modo guiado';
+ const tot=minDia(SEL)*60;
+ G={T:Temp(dia.p.map(p=>p[1]*60),{tick(i,rest,fr){$('#anillo').style.strokeDashoffset=C*(1-fr);$('#gTiempo').textContent=mmss(rest);let hecho=0;for(let k=0;k<i;k++)hecho+=dia.p[k][1]*60;$('#gTotal').textContent='Quedan '+mmss(tot-hecho-fr*dia.p[i][1]*60)+' en total'},paso(i){set(i);pitido()},fin(){pitido();hechoGuiado();G=null;rutRender();aviso('¡Rutina del día '+SEL+' hecha!');$('#valorBox').scrollIntoView({block:'center'})}})};
+ G.T.start()};
+ACT.gPausa=()=>{if(!G)return;if(G.T.run){G.T.pause();$('#gPausa').textContent='Reanudar'}else{G.T.start();$('#gPausa').textContent='Pausa'}};
+ACT.gSaltar=()=>{G&&G.T.skip()};
+ACT.gSalir=()=>{salirGuia();$('#btnGuiar').textContent='Empezar rutina guiada';document.querySelectorAll('#detalleDia .lista-pasos li').forEach(li=>li.className='')};
+
+/* ===== Guía genérica con temporizador (herramientas y pausas) ===== */
+let GS=null;
+function guiaSimple(boxId,item,opts){salirGS();const box=$(boxId),n=item.pasos.length,tot=item.min*60,seg=tot/n,C=553;
+ box.innerHTML='<div class="card arena"><h3>'+esc(item.t)+'</h3><div class="ring-w"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="gsAnillo" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="553"/></svg><div class="cen"><b id="gsT">'+mmss(tot)+'</b><span id="gsP">Paso 1 de '+n+'</span></div></div><div class="pasoact" aria-live="polite"><p id="gsTxt"></p></div><div class="row"><button class="btn pri" type="button" data-act="gsPausa" id="gsPausa">Pausa</button><button class="btn" type="button" data-act="gsSaltar">Saltar paso</button><button class="btn mal" type="button" data-act="gsSalir">Cerrar</button></div></div></div>';
+ const set=i=>{$('#gsTxt').textContent=item.pasos[i];$('#gsP').textContent='Paso '+(i+1)+' de '+n};set(0);
+ GS={box:boxId,item:item,T:Temp(item.pasos.map(()=>seg),{tick(i,rest,fr){$('#gsAnillo').style.strokeDashoffset=C*(1-(i+fr)/n);$('#gsT').textContent=mmss(rest+(n-1-i)*seg);if(opts&&opts.tick)opts.tick((i+fr)/n*tot)},paso(i){set(i);pitido()},fin(){pitido();const it=GS.item;GS=null;$(boxId).innerHTML='';opts&&opts.fin&&opts.fin(it)}})};
+ box.scrollIntoView({block:'center',behavior:'smooth'});GS.T.start()}
+function salirGS(){if(GS){GS.T.stop();const b=$(GS.box);if(b)b.innerHTML='';GS=null}}
+ACT.gsPausa=()=>{if(!GS)return;if(GS.T.run){GS.T.pause();$('#gsPausa').textContent='Reanudar'}else{GS.T.start();$('#gsPausa').textContent='Pausa'}};
+ACT.gsSaltar=()=>{GS&&GS.T.skip()};ACT.gsSalir=()=>salirGS();
+/* ===== Módulo 2: plan anti-bajón ===== */
+let BED=sget('acost','23:00'),RESP=sget('resp',{}),LOG=sget('bajlog',[]),ULT=sget('ultima','');
+const hhmmSum=(t,mas)=>{let m=Math.round(horaDec(t)*60+mas);m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const herrPor=id=>HERR.find(x=>x.id===id);
+function planDatos(){if(PREGUNTAS.some(q=>RESP[q.id]===undefined))return null;const reglas=[],prio=[];PREGUNTAS.forEach(q=>{const o=q.o[RESP[q.id]];reglas.push({q:q.id,r:o.r});o.h.forEach(x=>{if(prio.indexOf(x)<0)prio.push(x)})});return {reglas:reglas,prio:prio,cafe:hhmmSum(BED,-480)}}
+function planHtml(){const p=planDatos();if(!p)return '<p class="muted">Responde las 6 preguntas para ver tu plan.</p>';
+ const nom={sentado:'Trabajo sentado',comida:'Comida',cafeina:'Cafeína',luz:'Luz',sueno:'Sueño',estres:'Estrés'};
+ return '<div class="card"><h2>Tu plan anti-bajón</h2><p><span class="tag">Último café: '+p.cafe+'</span> <span class="tag">Te acuestas a las '+esc(BED)+'</span></p><p class="muted">Regla de la cafeína: tu última dosis, 8 horas antes de acostarte.</p><ol class="pasos">'+p.reglas.map(r=>'<li><b>'+nom[r.q]+'.</b> '+esc(r.r)+'</li>').join('')+'</ol><h3>Tus herramientas prioritarias</h3><p>'+p.prio.slice(0,4).map(i=>herrPor(i)).filter(Boolean).map(t=>'<span class="tag">'+esc(t.t)+'</span>').join(' ')+'</p><p class="muted">Prueba el plan dos semanas y apunta en el registro qué te funciona.</p><div class="row"><button class="btn" type="button" data-act="imprimir" data-k="plan">Imprimir mi plan</button></div></div>'}
+function bajRender(){let h='<div class="card"><h2>Por qué llega el bajón</h2>'+CAUSAS.map(c=>'<h3>'+esc(c.t)+'</h3><p>'+esc(c.x)+'</p>').join('')+'</div>';
+ h+='<div class="card"><h2>Cuestionario de 6 preguntas</h2><label for="inpBed">¿A qué hora sueles acostarte?</label><input type="time" id="inpBed" value="'+esc(BED)+'" style="min-height:44px;border-radius:12px;border:1px solid var(--noche3);padding:0 12px;font:inherit">';
+ PREGUNTAS.forEach((q,qi)=>{h+='<fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:700;margin-bottom:6px">'+(qi+1)+'. '+esc(q.q)+'</legend>'+q.o.map((o,oi)=>'<label class="opt"><input type="radio" name="q-'+q.id+'" value="'+oi+'" '+(RESP[q.id]===oi?'checked':'')+'><span>'+esc(o.t)+'</span></label>').join('')+'</fieldset>'});
+ h+='<p class="muted" id="qEstado"></p></div><div id="planBox">'+planHtml()+'</div>';
+ h+='<div class="card"><div class="row sp"><h2 style="margin:0">Caja de herramientas</h2><button class="btn pri" type="button" data-act="ahora" id="btnAhora">Lo necesito ahora</button></div><div id="ahoraBox"></div><div id="herrGuia"></div><p class="muted">12 acciones de 2 a 15 minutos. Pulsa «Guiar» para hacerla con temporizador.</p><div class="herr">'+HERR.map(t=>'<div class="item"><h3>'+esc(t.t)+'</h3><p class="muted">'+t.min+' min · '+esc(t.nota)+'</p><ol class="pasos">'+t.pasos.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><button class="btn" type="button" data-act="guiarH" data-id="'+t.id+'">Guiar ('+t.min+' min)</button></div>').join('')+'</div></div>';
+ h+='<div class="card" id="regBox">'+regHtml()+'</div>';$('#bajBody').innerHTML=h;estadoQ()}
+function estadoQ(){const n=PREGUNTAS.filter(q=>RESP[q.id]!==undefined).length;const e=$('#qEstado');if(e)e.textContent=n+' de 6 preguntas respondidas'+(n===6?' · tu plan está abajo':'')}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='inpBed'){BED=t.value||'23:00';sset('acost',BED);$('#planBox').innerHTML=planHtml()}
+ if(t.name&&t.name.indexOf('q-')===0){RESP[t.name.slice(2)]=+t.value;sset('resp',RESP);$('#planBox').innerHTML=planHtml();estadoQ()}});
+function elegirAhora(){const hr=horaDec(hhmm()),p=planDatos(),prio=p?p.prio:[];let c=HERR.filter(t=>t.h.some(r=>hr>=r[0]&&hr<r[1]));if(c.length>1)c=c.filter(t=>t.id!==ULT);
+ const ok=id=>LOG.filter(x=>x.h===id&&x.r==='si').length;c.sort((a,b)=>{const pa=prio.indexOf(a.id),pb=prio.indexOf(b.id);return (pa<0?99:pa)-(pb<0?99:pb)||ok(b.id)-ok(a.id)});return c[0]}
+ACT.ahora=()=>{const t=elegirAhora(),hr=horaDec(hhmm());let m='Son las '+hhmm()+' (hora del dispositivo). ';if(hr>=20||hr<6)m+='A estas horas conviene no activarte demasiado: te sugiero algo suave. ';else if(hr>=15.5&&hr<19.5)m+='La siesta ya no encaja (después de las 15:30); mejor algo que active sin quitarte sueño de la noche. ';
+ $('#ahoraBox').innerHTML='<div class="aviso" aria-live="polite">'+esc(m)+'Te sugiero: <b>'+esc(t.t)+'</b> ('+t.min+' min).</div>';lanzarH(t.id)};
+function lanzarH(id){const t=herrPor(id);ULT=id;sset('ultima',ULT);guiaSimple('#herrGuia',t,{fin(it){$('#herrGuia').innerHTML='<div class="card arena" role="status"><h3>¡Hecho! ¿Te ha funcionado «'+esc(it.t)+'»?</h3><div class="row"><button class="btn sal" type="button" data-act="resH" data-h="'+it.id+'" data-r="si">Sí</button><button class="btn" type="button" data-act="resH" data-h="'+it.id+'" data-r="algo">Un poco</button><button class="btn" type="button" data-act="resH" data-h="'+it.id+'" data-r="no">No</button></div></div>'}})}
+ACT.guiarH=x=>lanzarH(x.id);
+ACT.resH=x=>{LOG.push({d:hoyISO(),t:hhmm(),h:x.h,r:x.r});sset('bajlog',LOG);$('#herrGuia').innerHTML='';regRender();aviso('Registrado')};
+function regRender(){const b=$('#regBox');if(b)b.innerHTML=regHtml()}
+function regHtml(){const rn={si:'Funcionó',algo:'Un poco',no:'No funcionó',na:'Sin probar'};const ult=LOG.slice(-8).reverse();
+ let h='<h2>Registro de tu bajón</h2><p class="muted">Anota cuándo te llega y qué probaste. Con unos días verás tu patrón.</p><div class="row"><div style="flex:1;min-width:120px"><label for="rHora">Hora del bajón</label><input type="time" id="rHora" value="'+hhmm()+'" style="width:100%;min-height:44px;border-radius:12px;border:1px solid var(--noche3);padding:0 12px;font:inherit"></div><div style="flex:2;min-width:180px"><label for="rHerr">Qué hiciste</label><select id="rHerr"><option value="">Nada</option>'+HERR.map(t=>'<option value="'+t.id+'">'+esc(t.t)+'</option>').join('')+'</select></div><div style="flex:1;min-width:130px"><label for="rRes">Resultado</label><select id="rRes"><option value="si">Funcionó</option><option value="algo">Un poco</option><option value="no">No funcionó</option><option value="na">Sin probar</option></select></div></div><div class="row" style="margin-top:10px"><button class="btn pri" type="button" data-act="addReg">Añadir al registro</button></div>';
+ if(LOG.length){const hs={};LOG.forEach(x=>{const k=Math.floor(horaDec(x.t));hs[k]=(hs[k]||0)+1});const mx=Math.max.apply(null,Object.values(hs));h+='<h3 style="margin-top:16px">Cuándo te llega ('+LOG.length+' registros)</h3><div class="barras" role="img" aria-label="Número de bajones por hora del día">';for(let k=10;k<=20;k++)h+='<i style="height:'+Math.round((hs[k]||0)/mx*100)+'%;opacity:'+(hs[k]?1:.25)+'" title="'+k+' h: '+(hs[k]||0)+'"><span>'+k+'</span></i>';h+='</div><p style="margin-top:22px">';const top=Object.keys(hs).sort((a,b)=>hs[b]-hs[a])[0];h+='Hora más frecuente: <b>'+top+':00</b>. ';const cnt={};LOG.filter(x=>x.h&&x.r==='si').forEach(x=>{cnt[x.h]=(cnt[x.h]||0)+1});const mj=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];h+=mj?'Lo que mejor te ha funcionado: <b>'+esc(herrPor(mj).t)+'</b> ('+cnt[mj]+(cnt[mj]===1?' vez':' veces')+').':'Aún no has marcado ninguna herramienta como «Funcionó».';h+='</p><ul class="pasos" style="list-style:none;padding:0">'+ult.map((x,i)=>'<li class="item" style="margin-bottom:6px">'+esc(x.d)+' · '+esc(x.t)+' · '+(x.h?esc(herrPor(x.h).t):'Nada')+' · <b>'+rn[x.r]+'</b> <button class="btn mal" style="min-height:44px;padding:0 10px" type="button" data-act="delReg" data-i="'+(LOG.length-1-i)+'" aria-label="Borrar registro">Borrar</button></li>').join('')+'</ul>'}else h+='<p class="muted" style="margin-top:12px">Todavía no hay registros. Al terminar una herramienta guiada, se anota sola.</p>';return h}
+ACT.addReg=()=>{LOG.push({d:hoyISO(),t:$('#rHora').value||hhmm(),h:$('#rHerr').value,r:$('#rRes').value});sset('bajlog',LOG);regRender();aviso('Registro añadido')};
+ACT.delReg=x=>{LOG.splice(+x.i,1);sset('bajlog',LOG);regRender()};
+
+/* ===== Módulo 3: pausas activas y programador ===== */
+let PSEL=sget('psel',0),PFIL=sget('pfil','todas'),PIV=sget('piv',30),PHOY=sget('pausashoy',{d:'',n:0}),PIDX=sget('pidx',0);
+let PG={on:false,rest:0,last:0,tm:null,espera:false};
+const pausasHoy=()=>PHOY.d===hoyISO()?PHOY.n:0;
+function sumaPausa(){if(PHOY.d!==hoyISO())PHOY={d:hoyISO(),n:0};PHOY.n++;sset('pausashoy',PHOY);const e=$('#pHoy');if(e)e.textContent=PHOY.n}
+function pauDetalle(){const p=PAUSAS[PSEL];$('#pauDet').innerHTML='<div class="card"><p class="sem">'+esc(p.cat)+' · '+(p.donde==='mesa'?'En la mesa':'De pie')+' · '+p.min+' min</p><h2>'+esc(p.t)+'</h2>'+p.svg+'<p class="muted" style="margin-top:10px">'+esc(p.para)+'</p><ol class="pasos">'+p.pasos.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="row"><button class="btn pri" type="button" data-act="pauGuiar">Empezar con temporizador ('+p.min+' min)</button></div>'+chkSonido()+'<div id="pauGuia"></div></div>'}
+ACT.pauGuiar=()=>{const p=PAUSAS[PSEL];const svg=document.querySelector('#pauDet svg.fig');let dot=null;if(p.id==='resp-cuad'&&svg){dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('r','7');dot.setAttribute('fill','#C98B4A');dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width','2');dot.setAttribute('id','dotCuad');svg.appendChild(dot)}
+ const mover=s=>{if(!dot)return;const k=(s%16)/4,i=Math.floor(k),f=k-i,pts=[[124,36],[200,36],[200,112],[124,112],[124,36]];dot.setAttribute('cx',pts[i][0]+(pts[i+1][0]-pts[i][0])*f);dot.setAttribute('cy',pts[i][1]+(pts[i+1][1]-pts[i][1])*f)};mover(0);
+ guiaSimple('#pauGuia',p,{tick:mover,fin(){if(dot)dot.remove();sumaPausa();$('#pauGuia').innerHTML='<p class="tag ok" role="status">¡Pausa hecha! Llevas '+pausasHoy()+' hoy.</p>'}})};
+function pauGrid(){return PAUSAS.map((p,i)=>({p:p,i:i})).filter(x=>PFIL==='todas'||x.p.donde===PFIL).map(x=>'<button type="button" class="pcard" data-act="selPausa" data-i="'+x.i+'" aria-label="'+esc(x.p.t)+', '+x.p.min+' minutos" '+(x.i===PSEL?'style="outline:3px solid var(--noche2)"':'')+'>'+x.p.svg.replace('class="fig"','class="fig" style="border:0"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"')+'<b>'+esc(x.p.t)+'</b><small>'+esc(x.p.cat)+' · '+x.p.min+' min</small></button>').join('')}
+ACT.selPausa=x=>{salirGS();PSEL=+x.i;sset('psel',PSEL);pauDetalle();$('#pauGrid').innerHTML=pauGrid();$('#pauDet').scrollIntoView({block:'start',behavior:'smooth'})};
+ACT.filtro=x=>{PFIL=x.f;sset('pfil',PFIL);document.querySelectorAll('[data-act=filtro]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===PFIL));$('#pauGrid').innerHTML=pauGrid()};
+function pauRender(){const opts=[15,20,30,45,60,90];
+ $('#pauBody').innerHTML='<div class="card"><h2>Programador de pausas</h2><p class="muted">Mientras esta pestaña esté abierta, te avisará cada cierto tiempo con una pausa sugerida. No funciona con la página cerrada.</p><label for="pivSel">Avísame cada</label><select id="pivSel">'+opts.map(o=>'<option value="'+o+'" '+(o===PIV?'selected':'')+'>'+o+' minutos</option>').join('')+'</select><div class="row" style="margin-top:10px"><button class="btn pri" type="button" data-act="progTog" id="progBtn">Activar avisos</button><span>Siguiente pausa en <span class="cuenta" id="progCuenta" aria-live="off">--:--</span></span></div>'+chkSonido()+'<p class="muted">Pausas hechas hoy: <b id="pHoy">'+pausasHoy()+'</b></p></div><div id="pauDet"></div><div class="card"><h2>Biblioteca de '+PAUSAS.length+' pausas</h2><div class="tabs2" role="group" aria-label="Filtrar pausas">'+[['todas','Todas'],['mesa','En la mesa'],['de pie','De pie']].map(f=>'<button type="button" data-act="filtro" data-f="'+f[0]+'" aria-pressed="'+(PFIL===f[0])+'">'+f[1]+'</button>').join('')+'</div><div class="pausas" id="pauGrid">'+pauGrid()+'</div><div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="imprimir" data-k="pausas">Imprimir hoja de pausas</button></div></div>';pauDetalle()}
+document.addEventListener('change',e=>{if(e.target.id==='pivSel'){PIV=+e.target.value;sset('piv',PIV);if(PG.on)progIniciar(PIV*60)}});
+function progIniciar(seg){PG.on=true;PG.espera=false;PG.rest=seg;PG.last=performance.now();clearInterval(PG.tm);PG.tm=setInterval(progTick,250);progPinta();const b=$('#progBtn');if(b)b.textContent='Desactivar avisos'}
+function progPinta(){const c=$('#progCuenta');if(c)c.textContent=PG.on?(PG.espera?'¡Ahora!':mmss(PG.rest)):'--:--'}
+function progTick(){if(PG.espera)return;const n=performance.now();PG.rest-=(n-PG.last)/1000*VEL;PG.last=n;if(PG.rest<=0){PG.espera=true;progAvisa()}progPinta()}
+function progAvisa(){const cand=PAUSAS.map((p,i)=>i);PIDX=(PIDX+1)%PAUSAS.length;sset('pidx',PIDX);const p=PAUSAS[PIDX];pitido();
+ $('#bannerBox').innerHTML='<div class="banner" role="alert"><b>Toca una pausa: '+esc(p.t)+' ('+p.min+' min)</b><span>'+esc(p.para)+'</span><div class="row" style="margin-top:10px"><button class="btn pri" type="button" data-act="banHacer" data-i="'+PIDX+'">Hacerla ahora</button><button class="btn" type="button" data-act="banPos">Posponer 5 min</button><button class="btn" type="button" data-act="banCerrar">Cerrar</button></div></div>'}
+function banReinicio(seg){$('#bannerBox').innerHTML='';if(PG.on)progIniciar(seg)}
+ACT.banHacer=x=>{PSEL=+x.i;sset('psel',PSEL);irTab('pausas');pauDetalle();$('#pauGrid').innerHTML=pauGrid();banReinicio(PIV*60);ACT.pauGuiar()};
+ACT.banPos=()=>banReinicio(300);ACT.banCerrar=()=>banReinicio(PIV*60);
+ACT.progTog=()=>{if(PG.on){PG.on=false;clearInterval(PG.tm);$('#bannerBox').innerHTML='';progPinta();$('#progBtn').textContent='Activar avisos'}else{AC&&AC.resume&&AC.resume();progIniciar(PIV*60)}};
+
+/* ===== Impresión, borrado e inicio ===== */
+function impRutina(){const d=SEL,dia=DIAS[d-1],w=SEMANAS[semDe(d)-1];return '<h1>Rutina de mañana · Día '+d+': '+esc(dia.t)+'</h1><p>Semana '+w.n+': '+esc(w.t)+' · '+minDia(d)+' minutos</p><p>'+esc(dia.n)+'</p><table><tr><th>Paso</th><th>Min</th><th>Qué hacer</th><th>Hecho</th></tr>'+dia.p.map((p,i)=>'<tr><td>'+(i+1)+'. '+esc(p[0])+'</td><td>'+p[1]+'</td><td>'+esc(p[2])+'</td><td>☐</td></tr>').join('')+'</table><p>Energía al terminar (1-5): ______</p>'+nota()}
+function impPlan(){const p=planDatos();if(!p)return '<h1>Plan anti-bajón</h1><p>Responde primero las 6 preguntas en la pestaña Anti-bajón.</p>'+nota();return '<h1>Mi plan anti-bajón de las 4</h1><p>Hora de acostarme: '+esc(BED)+' · Último café: '+p.cafe+' (8 horas antes)</p><ol>'+p.reglas.map(r=>'<li>'+esc(r.r)+'</li>').join('')+'</ol><h2>Herramientas prioritarias</h2><ul>'+p.prio.slice(0,4).map(herrPor).filter(Boolean).map(t=>'<li><b>'+esc(t.t)+'</b> ('+t.min+' min): '+esc(t.pasos.join(' '))+'</li>').join('')+'</ul>'+nota()}
+function impPausas(){return '<h1>Hoja de pausas activas</h1><div class="pgrid">'+PAUSAS.map(p=>'<div class="pi"><b>'+esc(p.t)+'</b> ('+p.min+' min, '+(p.donde==='mesa'?'en la mesa':'de pie')+')'+p.svg+'<ol>'+p.pasos.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>').join('')+'</div>'+nota()}
+const nota=()=>'<p style="font-size:9pt">Dormir bien · Mensasana. Esto es educación para dormir mejor, no sustituye la consulta con un profesional sanitario.</p>';
+ACT.imprimir=x=>{const m={rutina:impRutina,plan:impPlan,pausas:impPausas};$('#printArea').innerHTML=m[x.k]();setTimeout(()=>{try{window.print()}catch(e){}},50)};
+window.addEventListener('afterprint',()=>{$('#printArea').innerHTML=''});
+ACT.borrar=()=>{$('#confBorrar').innerHTML=' ¿Seguro? <button class="btn mal" type="button" data-act="borrarSi">Sí, borrar todo</button> <button class="btn" type="button" data-act="borrarNo">Cancelar</button>'};
+ACT.borrarNo=()=>{$('#confBorrar').innerHTML=''};
+ACT.borrarSi=()=>{salirGuia();salirGS();clearInterval(PG.tm);sdel();HECHO={};ENER={};SEL=null;RESP={};LOG=[];BED='23:00';PHOY={d:'',n:0};PSEL=0;PFIL='todas';PG.on=false;$('#bannerBox').innerHTML='';$('#confBorrar').innerHTML='';rutRender();bajRender();pauRender();irTab('rutina');aviso('Progreso borrado')};
+$('#btnBorrar').setAttribute('data-act','borrar');
+rutRender();bajRender();pauRender();irTab(sget('tab','rutina'));
+
+</script>
+</body>
+</html>

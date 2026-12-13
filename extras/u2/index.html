@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Niños que duermen · Dormir bien · Mensasana</title>
+<style>
+:root{--crema:#FBF6EC;--arena:#F1E7D3;--arena2:#E8DCC2;--noche:#26324B;--noche2:#4A5D82;--noche3:#6F82A8;--ambar:#C98B4A;--ambar-o:#9A6428;--salvia:#8FA58A;--salvia-o:#4F6B4A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--noche);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;color:var(--noche);line-height:1.2;margin:0 0 .5em}
+h1{font-size:1.9rem;margin:.1em 0 .1em}h2{font-size:1.3rem}h3{font-size:1.08rem;margin-top:1em}
+.brand{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--noche3)}
+.sub{margin:0 0 .8em;color:var(--noche2);font-size:1.05rem}
+.prog{margin:.6em 0 0}.proglabel{font-size:.85rem;color:var(--noche2);margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:var(--arena2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--salvia);border-radius:99px;transition:width .5s ease}
+.card{background:#fff;border:1px solid var(--arena2);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(38,50,75,.07)}
+.card p{margin:.4em 0}.card ul,.card ol{margin:.4em 0;padding-left:1.2em}.card li{margin:.35em 0}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--noche2);margin:6px 0 3px}
+input,select{font:inherit;color:var(--noche);background:var(--crema);border:1.5px solid var(--arena2);border-radius:12px;padding:9px 11px;min-height:44px;max-width:100%}
+input[type=range]{padding:0;width:100%;accent-color:var(--ambar)}
+input[type=checkbox],input[type=radio]{min-height:0;width:22px;height:22px;accent-color:var(--salvia-o)}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.fila>div{flex:1 1 130px;min-width:0}.fila>div input:not([type=range]){width:100%}
+.fila.add{margin-top:10px;padding-top:10px;border-top:1px dashed var(--arena2)}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:9px 18px;border-radius:12px;border:0;background:var(--ambar-o);color:#fff;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.btn.sec{background:var(--arena);color:var(--noche);border:1.5px solid var(--arena2)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--noche3);outline-offset:2px}
+.franja{margin:.6em 0 0;font-size:.92rem;color:var(--noche2)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px}
+.tabs button,.edades button{flex:1 0 auto;font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--arena2);background:var(--arena);color:var(--noche2);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true],.edades button[aria-selected=true]{background:var(--noche);color:#fff;border-color:var(--noche)}
+.edades{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.edades button{flex:1 1 70px}
+.kv{display:grid;gap:8px}.kv div{background:var(--arena);border-radius:12px;padding:10px 12px}.kv b{display:block;font-size:.82rem;color:var(--noche2);text-transform:uppercase;letter-spacing:.04em}
+.card.seguro{border-color:var(--salvia);background:#F3F7F1}.card.metodos{background:var(--arena)}
+.pasos{list-style:none;padding:0!important;margin:0}.pasos li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--arena);padding:7px 0}
+.pasos .min{flex:0 0 66px;font-weight:700;color:var(--ambar-o);font-variant-numeric:tabular-nums}
+.err{display:grid;gap:4px;border-bottom:1px solid var(--arena);padding:8px 0}.err .e{color:var(--noche2)}.err .q{font-weight:600}
+.err .q::before{content:"Qué hacer: ";color:var(--salvia-o)}
+.horario{width:100%;border-collapse:collapse;font-size:.95rem}.horario th,.horario td{padding:6px 5px;text-align:left;border-bottom:1px solid var(--arena2)}
+.horario th{font-size:.8rem;color:var(--noche2)}.horario input[type=time]{min-height:38px;padding:4px 6px;width:104px}
+.horario .dias,.horario td.dias{display:none}.horario tr.dia td{background:var(--arena)}
+.horario tr.cama td{font-weight:700}
+.hojasub{color:var(--noche2);margin:0 0 10px}.hojanota{font-size:.85rem;color:var(--noche2)}
+.nombrehoja{border:0;border-bottom:2px solid var(--noche3);border-radius:0;background:transparent;font:inherit;min-width:9em;padding:2px 4px;min-height:36px;max-width:60%}
+.hoja{background:#fff;border:1px solid var(--arena2);border-radius:18px;padding:16px;margin:14px 0;overflow-x:auto}
+.cuento h3{margin-top:0}.cuento .meta{font-size:.85rem;color:var(--noche2)}.cuento .prev{font-family:Georgia,serif;color:var(--noche2);font-style:italic}
+.checks label,.desp label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500;font-size:1rem;color:var(--noche);margin:0}
+fieldset{border:0;padding:0;margin:12px 0}legend{font-weight:700;color:var(--noche2);font-size:.9rem;padding:0}
+#despertares{display:flex;gap:6px}#despertares label{flex:1;justify-content:center;border:1.5px solid var(--arena2);border-radius:12px;background:var(--crema);cursor:pointer;font-weight:700}
+#despertares label:has(input:checked){background:var(--noche);color:#fff;border-color:var(--noche)}
+#despertares input{position:absolute;opacity:0;width:1px;height:1px}
+#despertares label:has(input:focus-visible){outline:3px solid var(--noche3);outline-offset:2px}
+.estado{color:var(--salvia-o);font-weight:600;font-size:.9rem;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stats div{background:var(--arena);border-radius:12px;padding:10px;text-align:center}.stats b{display:block;font:700 1.5rem Georgia,serif}
+.mini{height:8px;background:var(--arena2);border-radius:99px;overflow:hidden;margin:4px 0 10px}.mini i{display:block;height:100%;background:var(--salvia)}
+svg.graf{width:100%;height:auto;display:block}svg.graf text{font:11px system-ui,sans-serif;fill:#4A5D82}
+.leyenda{display:flex;gap:14px;font-size:.85rem;color:var(--noche2);flex-wrap:wrap;margin-top:4px}.leyenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+table.datos{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}.datos th,.datos td{border-bottom:1px solid var(--arena2);padding:5px;text-align:left}
+.nota{font-size:.85rem;color:var(--noche2);background:var(--arena);border-radius:14px;padding:12px 14px}
+footer{margin-top:18px}#borrarZona{margin-top:12px}#borrarZona .btn{margin-right:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* lector nocturno */
+.lector{position:fixed;inset:0;z-index:50;background:#0F1322;color:#E9DEC4;display:flex;flex-direction:column}
+.lector[hidden]{display:none}
+.lfilm{display:flex;flex-direction:column;flex:1;padding:14px 16px;filter:brightness(.55);transition:filter .3s;min-height:0;overflow-y:auto}
+.lbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lbar h2{color:#CDBF9E;font-size:1.05rem;margin:0}
+.lcuerpo{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 4px;min-height:200px}
+.ltexto{font:clamp(1.55rem,6vw,2.3rem)/1.5 Georgia,'Times New Roman',serif;text-align:center;margin:0;max-width:640px;animation:aparece .8s ease}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.lcount{text-align:center;color:#9A8F77;font-size:.9rem;margin-bottom:10px}
+.lctl{display:flex;gap:10px;justify-content:center}.lctl .lbtn{flex:1;max-width:240px}
+.lopts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:14px;font-size:.88rem}
+.lopts label{display:flex;gap:6px;align-items:center;color:#CDBF9E;margin:0;font-weight:500}
+.lopts select,.lopts input{background:#1B2138;color:#E9DEC4;border-color:#3A4160}
+.lopts input[type=range]{width:110px;min-height:30px}
+.lbtn{font:inherit;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid #3A4160;background:#1B2138;color:#E9DEC4;cursor:pointer}
+.lbtn[aria-pressed=true]{background:#3A4160;border-color:var(--ambar)}.lbtn:disabled{opacity:.35;cursor:default}
+.lbtn:focus-visible,.lopts select:focus-visible,.lopts input:focus-visible{outline:3px solid #8AA0D0;outline-offset:2px}
+.lcuenta{font-variant-numeric:tabular-nums;color:#CDBF9E}
+.lfin{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#9A8F77;font:1.6rem Georgia,serif;text-align:center;animation:aparece 2s ease}
+.lfin[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:600px){.kv{grid-template-columns:1fr 1fr}.horario .dias,.horario td.dias{display:none}}
+/* impresión */
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important;color:#000}
+  .wrap{max-width:none;padding:0}
+  .noprint,.tabs,.lector,footer,.btn,.bar{display:none!important}
+  .card,.hoja{box-shadow:none;border:1px solid #bbb;border-radius:8px;page-break-inside:avoid;break-inside:avoid;background:#fff;overflow:visible}
+  .card.seguro,.card.metodos{background:#fff}
+  .horario{font-size:11pt}.horario th,.horario td{border:1px solid #888;padding:5px 6px}
+  .horario .dias,.horario td.dias{display:table-cell!important;width:8mm;text-align:center;padding:0}
+  .horario td.dias::before{content:"";display:inline-block;width:5mm;height:5mm;border:1.2px solid #000;border-radius:2px;vertical-align:middle}
+  .horario td.dias.na::before{display:none}
+  .horario input[type=time]{border:0;background:transparent;min-height:0;padding:0;width:auto;font:inherit;color:#000;-webkit-appearance:none;appearance:none}
+  .horario input::-webkit-calendar-picker-indicator{display:none}
+  .horario tr.dia td{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nombrehoja{border-bottom:1.5px solid #000;font-size:inherit;min-width:70mm}
+  .printtitle{font-size:18pt}
+  h1,h2,h3{page-break-after:avoid}
+  #p-rutina,#p-guia,#p-cuentos,#p-noches{display:block}
+  .panel[hidden]{display:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top noprint">
+  <div class="brand">Dormir bien · Mensasana</div>
+  <h1>Niños que duermen</h1>
+  <p class="sub">Rutina de sueño para tus hijos (y tu descanso)</p>
+  <div class="prog">
+    <div class="proglabel" id="progLabel">Rutinas cumplidas esta semana: 0 de 7</div>
+    <div class="bar" role="progressbar" aria-label="Noches con rutina cumplida en los últimos 7 días" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progBar"><i id="progFill"></i></div>
+  </div>
+</header>
+
+<section class="card perfiles noprint" aria-labelledby="hPerf">
+  <h2 id="hPerf">Tus peques</h2>
+  <div class="fila">
+    <label for="selPerfil">Perfil activo</label>
+    <select id="selPerfil"></select>
+    <button type="button" class="btn sec" id="btnBorrarPerfil" aria-label="Eliminar el perfil activo">Eliminar perfil</button>
+  </div>
+  <p class="franja" id="franjaInfo" aria-live="polite"></p>
+  <form id="formPerfil" class="fila add" autocomplete="off">
+    <div><label for="pNombre">Nombre</label><input id="pNombre" type="text" maxlength="24" placeholder="Nombre del peque" required></div>
+    <div><label for="pAnios">Años</label><input id="pAnios" type="number" min="0" max="12" value="2" required></div>
+    <div><label for="pMeses">Meses</label><input id="pMeses" type="number" min="0" max="11" value="0"></div>
+    <button type="submit" class="btn">Añadir peque</button>
+  </form>
+</section>
+
+<nav class="tabs noprint" role="tablist" aria-label="Secciones">
+  <button type="button" role="tab" data-nav="guia" id="t-guia" aria-controls="p-guia" aria-selected="true">Guía por edad</button>
+  <button type="button" role="tab" data-nav="rutina" id="t-rutina" aria-controls="p-rutina" aria-selected="false" tabindex="-1">Mi horario</button>
+  <button type="button" role="tab" data-nav="cuentos" id="t-cuentos" aria-controls="p-cuentos" aria-selected="false" tabindex="-1">Cuentos</button>
+  <button type="button" role="tab" data-nav="noches" id="t-noches" aria-controls="p-noches" aria-selected="false" tabindex="-1">Noches</button>
+</nav>
+
+<main>
+<section id="p-guia" class="panel" role="tabpanel" aria-labelledby="t-guia">
+  <div class="edades noprint" role="tablist" aria-label="Franja de edad" id="edadTabs"></div>
+  <div id="guiaBody"></div>
+  <p class="noprint"><button type="button" class="btn sec" data-print>Imprimir esta guía</button></p>
+</section>
+
+<section id="p-rutina" class="panel" role="tabpanel" aria-labelledby="t-rutina" hidden>
+  <div class="card noprint">
+    <h2>Tu horario según la hora de despertar</h2>
+    <p>Elige a qué hora se despierta tu peque. El horario se calcula solo según su edad; después puedes ajustar cualquier hora a mano.</p>
+    <div class="fila">
+      <div><label for="wake">Hora de despertar</label><input id="wake" type="time" value="07:00"></div>
+      <div><label for="ajuste">Acostarse antes / después: <b id="ajusteVal">0 min</b></label><input id="ajuste" type="range" min="-60" max="60" step="5" value="0"></div>
+    </div>
+    <div class="fila"><button type="button" class="btn sec" id="btnRecalc">Recalcular desde cero</button><button type="button" class="btn" data-print>Imprimir</button></div>
+  </div>
+  <div class="hoja" id="hoja">
+    <h2 class="printtitle">Rutina de sueño de <input id="nombreHoja" class="nombrehoja" type="text" maxlength="24" placeholder="nombre del peque" aria-label="Nombre del niño para la hoja impresa"></h2>
+    <p class="hojasub" id="hojaSub"></p>
+    <table class="horario" id="tablaHorario"><thead><tr><th>Hora</th><th>Paso</th><th class="dias">L</th><th class="dias">M</th><th class="dias">X</th><th class="dias">J</th><th class="dias">V</th><th class="dias">S</th><th class="dias">D</th></tr></thead><tbody id="tbHorario"></tbody></table>
+    <p class="hojanota">Semana del ____ al ____ · Tacha cada paso cuando lo hagáis. Horas orientativas: cada niño es distinto.</p>
+  </div>
+</section>
+
+<section id="p-cuentos" class="panel" role="tabpanel" aria-labelledby="t-cuentos" hidden>
+  <div class="card">
+    <h2>Cuentos para calmar</h2>
+    <p>Cinco cuentos originales, de ritmo lento. Escribe el nombre del niño y se cuela en la historia.</p>
+    <label for="cnombre">Nombre en el cuento</label>
+    <input id="cnombre" type="text" maxlength="24" placeholder="Nombre del peque">
+  </div>
+  <div id="listaCuentos"></div>
+</section>
+
+<section id="p-noches" class="panel" role="tabpanel" aria-labelledby="t-noches" hidden>
+  <div class="card">
+    <h2 id="hNoche">Registro de la noche</h2>
+    <div class="fila"><div><label for="fecha">Noche del día</label><input id="fecha" type="date"></div><p class="estado" id="estadoGuardado" aria-live="polite"></p></div>
+    <fieldset class="checks"><legend>Rutina cumplida</legend><div id="checksRutina"></div></fieldset>
+    <fieldset class="desp"><legend>Despertares durante la noche</legend><div id="despertares" role="radiogroup" aria-label="Número de despertares"></div></fieldset>
+    <div class="fila"><div><label for="hora">Hora a la que se durmió</label><input id="hora" type="time"></div></div>
+  </div>
+  <div class="card" id="resumen" aria-live="polite"></div>
+  <div class="card">
+    <h2>Últimas 14 noches</h2>
+    <div id="grafica"></div>
+    <details><summary>Ver los datos en tabla</summary><div id="tablaDatos"></div></details>
+  </div>
+  <div class="card" id="porNino"></div>
+</section>
+</main>
+
+<footer class="noprint">
+  <p class="nota">Esto es educación para dormir mejor, no sustituye la consulta con un profesional sanitario. Si llevas más de 3 meses durmiendo mal, o hay ronquidos fuertes con pausas, tristeza persistente o somnolencia peligrosa al volante, consúltalo.</p>
+  <div id="borrarZona"><button type="button" class="btn sec" id="btnBorrar">Borrar mi progreso</button></div>
+</footer>
+</div>
+
+<div id="lector" class="lector" role="dialog" aria-modal="true" aria-labelledby="lTitulo" hidden>
+  <div class="lfilm" id="lFilm">
+    <div class="lbar">
+      <h2 id="lTitulo"></h2>
+      <button type="button" id="lCerrar" class="lbtn" aria-label="Cerrar el cuento">✕</button>
+    </div>
+    <div class="lcuerpo"><p id="lTexto" class="ltexto"></p></div>
+    <div class="lcount" id="lCount" aria-hidden="true"></div>
+    <div class="lctl">
+      <button type="button" id="lPrev" class="lbtn">◀ Anterior</button>
+      <button type="button" id="lNext" class="lbtn">Siguiente ▶</button>
+    </div>
+    <div class="lopts">
+      <button type="button" id="lAuto" class="lbtn" aria-pressed="false">Avance automático: no</button>
+      <label>Velocidad <select id="lVel"><option value="0.65">Lenta</option><option value="0.45" selected>Normal</option><option value="0.3">Rápida</option></select></label>
+      <button type="button" id="lVoz" class="lbtn" aria-pressed="false" hidden>🔊 Voz: reproducir</button>
+      <label>Brillo <input type="range" id="lBril" min="15" max="100" value="55" aria-label="Brillo de la pantalla"></label>
+      <label>Apagar en <select id="lTemp"><option value="0">Sin temporizador</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></label>
+      <span id="lCuenta" class="lcuenta" aria-hidden="true"></span>
+      <span id="lLive" class="sr" aria-live="polite"></span>
+    </div>
+  </div>
+  <div id="lFin" class="lfin" hidden><p id="lFinTxt"></p><button type="button" id="lVolver" class="lbtn">Volver</button></div>
+</div>
+<script>
+var EDADES=[],CUENTOS=[];
+EDADES.push({id:'e0',nombre:'0-1 años',rango:'De 0 a 12 meses',minM:0,maxM:11,
+total:'Orientativo: 14-17 h en 24 h los primeros 3 meses y 12-16 h de los 4 a los 12 meses, noche y siestas sumadas.',
+siesta:'De 3 a 5 siestas al principio; hacia los 6-8 meses suelen quedar 2-3, y cerca del año 2. Duran entre 30 min y 2 h.',
+ventanas:'Tiempo despierto entre sueños, orientativo: 45-90 min el primer trimestre, 1,5-2,5 h hacia los 4-6 meses y 2-3,5 h de los 6 a los 12 meses.',
+horario:'Horario tipo (bebé de unos 9 meses): despierta 7:00 · siesta 9:45 (90 min) · siesta 14:15 (60 min) · acostarse 19:15.',
+dia:[{off:165,txt:'Siesta de la mañana (unos 90 min)'},{off:435,txt:'Siesta de la tarde (unos 60 min)'}],bed:735,
+rutina:[{antes:60,txt:'Luz del salón más baja, sin pantallas'},{antes:45,txt:'Baño tibio y tranquilo (10 min)'},{antes:35,txt:'Masaje suave con crema y pañal limpio (5 min)'},{antes:30,txt:'Pijama o saco de dormir de tu talla (5 min)'},{antes:25,txt:'Toma de leche en un sitio con poca luz'},{antes:10,txt:'Canción o cuento corto, siempre el mismo (10 min)'},{antes:0,txt:'Luces fuera: a la cuna boca arriba, despierto o casi'}],
+esperar:['Los despertares nocturnos son normales y esperables: el sueño de un bebé es más ligero y su estómago es pequeño. Muchos bebés tardan meses en encadenar tramos largos.','Entre los 4 y los 6 meses el patrón cambia y puede parecer un retroceso; suele ser una reorganización, no un fallo tuyo.','Hacia los 8-10 meses aparece la angustia de separación: llora más al dejarlo. Un ritual de despedida corto y repetido ayuda.','No hay calendario fijo: algunos duermen de un tirón antes del año y otros después, y ambas cosas entran en lo habitual.'],
+errores:[['Esperar a que esté agotado para acostarlo: llega sobreestimulado y cuesta más.','Mira las ventanas de vigilia y ofrece la siesta cuando asoman los primeros bostezos o la mirada perdida.'],['Cambiar de método cada dos noches.','Elige un enfoque gradual (por ejemplo, ir reduciendo poco a poco la ayuda para dormirse) y mantenlo al menos dos semanas para valorarlo.'],['Abrigarlo de más por miedo al frío.','Una capa más que tú, como mucho. Si la nuca está sudada, quita ropa.'],['Compararlo con el bebé de una amiga.','Cada niño es distinto. Anota su patrón unos días y trabaja con él.']],
+descanso:['Turnos con tu pareja: una franja de «guardia» de 21:00 a 2:00 para una persona y de 2:00 a 7:00 para la otra; quien no está de guardia usa tapones y duerme en otra habitación.','Siestas de padres: 20-30 min cuando el bebé duerme, aunque sea sin dormirte del todo; con la mitad de la casa sin hacer no pasa nada.','Expectativa realista: los primeros meses vas a dormir fragmentado. El objetivo es sumar horas en 24 h, no una noche perfecta.','Pide y acepta ayuda concreta: una comida hecha, una hora de paseo del bebé mientras tú duermes.'],
+seguro:['Boca arriba para dormir, siempre, en cada siesta y cada noche.','Superficie firme y plana, con colchón ajustado a la cuna.','Cuna sin almohadas, peluches, cojines, protectores ni mantas sueltas.','No lo sobreabrigues: habitación alrededor de 18-20 °C y ropa ligera; sin gorro dentro de casa.','Lo más recomendable los primeros meses es que duerma en su propia superficie, cerca de tu cama.','Si tienes dudas sobre su sueño, su respiración o su crecimiento, consulta con tu pediatra.']});
+EDADES.push({id:'e1',nombre:'1-3 años',rango:'De 1 a 3 años',minM:12,maxM:35,
+total:'Orientativo: 11-14 h en 24 h, siesta incluida.',
+siesta:'Hacia los 15-18 meses se pasa de dos siestas a una, a mediodía, de 1 a 3 h. Entre los 2,5 y los 3,5 años muchos empiezan a soltarla.',
+ventanas:'Con una siesta: unas 5-6 h despierto por la mañana y unas 4-5 h después de la siesta hasta la noche.',
+horario:'Horario tipo: despierta 7:00 · siesta 12:30-14:30 · cena 18:15 · acostarse 19:45.',
+dia:[{off:330,txt:'Siesta de después de comer (1,5-2 h)'}],bed:765,
+rutina:[{antes:60,txt:'Cena tranquila y luz más baja (20 min)'},{antes:40,txt:'Recoger juguetes juntos, despedirse de ellos (5 min)'},{antes:35,txt:'Baño tibio con juego suave (10 min)'},{antes:25,txt:'Pijama y dientes con su cepillo (10 min)'},{antes:15,txt:'Cuento: uno o dos, que elija él o ella entre dos (10 min)'},{antes:5,txt:'Canción y abrazo, buenas noches a la luna (5 min)'},{antes:0,txt:'Luces fuera, con luz piloto tenue si la quiere'}],
+esperar:['Las pesadillas y los despertares ocurren: tiene mucha imaginación y mucho que procesar. Acompáñalo con calma y con pocas palabras.','Protestar al acostarse es una prueba de autonomía normal: «¡No!», «¡otro cuento!», «agua». Los límites claros y amables funcionan mejor que negociar.','Destete de siesta: si tarda más de 30-40 min en dormirse en la siesta y luego se acuesta muy tarde, prueba a acortarla; si llega agotado a las 17:00, aún la necesita.','Cambio de cuna a cama: espera, si puedes, a que sea necesario; antes de los 2 años rara vez lo es.'],
+errores:[['Dejar que el cuento se alargue «uno más» sin fin.','Pacta el número antes («dos cuentos») y ciérralo con una frase fija de despedida.'],['Quedarte a su lado hasta que se duerma y marcharte de golpe.','Si quieres cambiar el hábito, aléjate poco a poco: primero junto a la cama, luego en la silla, luego en la puerta, a lo largo de varias noches.'],['Siesta tardía, después de las 16:00.','Adelántala o recórtala para que no robe sueño a la noche.'],['Dejar pantallas hasta el último momento.','Apágalas al menos 60 min antes de acostarse.']],
+descanso:['Turnos con tu pareja: alternad noches (una noche tú, otra noche tu pareja) y quien no está de guardia duerme con tapones.','Siestas de padres: aprovecha la siesta del peque para una pausa de 20-30 min; el resto de tareas pueden esperar.','Expectativa realista: a esta edad es normal algún despertar semanal. Una semana mala no borra el progreso.','Cuida tu propia rutina: cena ligera, sin cafeína tras la comida y hora fija de acostarte en lo posible.']});
+
+EDADES.push({id:'e2',nombre:'3-6 años',rango:'De 3 a 6 años',minM:36,maxM:71,
+total:'Orientativo: 10-13 h en 24 h hasta los 5 años y 9-12 h hacia los 6, siesta incluida si la hace.',
+siesta:'Muchos dejan la siesta entre los 3 y los 5 años. Si la mantiene, que sea de 45-90 min y antes de las 15:00. Si ya no duerme, un rato de calma de 30 min con libros o dibujos sirve de descanso.',
+ventanas:'Con siesta: unas 6-7 h despierto por la mañana y 5-6 h hasta la noche. Sin siesta: unas 11-12 h seguidas despierto.',
+horario:'Horario tipo: despierta 7:00 · rato de calma o siesta 13:00 · cena 18:45 · acostarse 20:15.',
+dia:[{off:360,txt:'Siesta corta o rato de calma (45-60 min, solo si la necesita)'}],bed:795,
+rutina:[{antes:75,txt:'Cena sin prisas, sin pantallas (25 min)'},{antes:50,txt:'Juego tranquilo o puzle, luz baja (15 min)'},{antes:35,txt:'Baño o ducha tibia (10 min)'},{antes:25,txt:'Pijama y dientes (10 min)'},{antes:15,txt:'Cuento en la cama: elige él o ella entre dos (10 min)'},{antes:5,txt:'Respiración de globo: 5 respiraciones lentas juntos (5 min)'},{antes:0,txt:'Luces fuera, beso y puerta entreabierta'}],
+esperar:['Aparecen miedos nuevos: oscuridad, monstruos, ruidos. Son normales, no una señal de problema. Escucha, valida («te entiendo») y ofrece una luz piloto o una revisión del cuarto sin criticar.','Los despertares con pesadillas se calman con presencia tranquila, sin interrogatorios. A la mañana siguiente, si quiere, lo habláis.','Destete de la siesta: si deja de dormirse a mediodía y se acuesta tarde, suprímela; si sin siesta llega con rabietas a las 17:00, adelanta la hora de acostarse.','Las preguntas «un último agua» y «otra vez al baño» son una forma de pedir tu compañía; un pequeño ritual antes (vaso de agua y baño) las resuelve.'],
+errores:[['Hacer una rutina distinta cada noche.','Fija un orden y una duración. Un cartel con dibujos de cada paso le da autonomía.'],['Ceder a todo con tal de que se duerma.','Ofrece dos opciones cerradas (pijama azul o rojo) y mantén el límite en lo importante.'],['Sustituir el sueño con pantallas «para que se calme».','Cámbialas por cuentos o audio sin imágenes. Pantallas apagadas 60 min antes.'],['Acostarlo tarde porque «no tiene sueño».','Un sueño ligero a las 20:00 se arregla adelantando la rutina 10 min cada pocas noches.']],
+descanso:['Turnos con tu pareja: dividid la semana, por ejemplo uno se encarga de la rutina de noche entre semana y el otro el fin de semana.','Siestas de padres: si el peque ya no duerme, aprovecha el rato de calma para que tú también descanses con los ojos cerrados 20 min.','Expectativa realista: pueden volver los despertares durante unas semanas tras una mudanza, una enfermedad o un cambio de cole.','Pon un límite a tu tarde: a partir de cierta hora, el móvil y el trabajo se apagan para que la rutina sea de verdad compartida.']});
+EDADES.push({id:'e3',nombre:'6-12 años',rango:'De 6 a 12 años',minM:72,maxM:155,
+total:'Orientativo: 9-12 h de sueño por noche, sin siesta. Hacia el final de este tramo, en la preadolescencia, muchos necesitan 9-10 h.',
+siesta:'En general ya no hay siesta. Si un día la hace por cansancio, que sea corta (20-30 min) y temprano para no retrasar la noche.',
+ventanas:'Despierto unas 13-14 h seguidas. La clave es una hora de acostarse y de levantarse estable, también el fin de semana (como mucho una hora de diferencia).',
+horario:'Horario tipo: despierta 7:00 · cole · actividad física por la tarde · cena 19:30 · acostarse 21:00.',
+dia:[],bed:840,
+rutina:[{antes:75,txt:'Cena ligera y deberes terminados (sin pantallas)'},{antes:50,txt:'Pantallas apagadas y dejadas fuera del cuarto'},{antes:40,txt:'Ducha tibia (10 min)'},{antes:30,txt:'Pijama, dientes y preparar la mochila (10 min)'},{antes:20,txt:'Lectura tranquila, él o ella lee o lo hacéis juntos (15 min)'},{antes:5,txt:'Charla de 5 min sobre el día y respiración lenta'},{antes:0,txt:'Luces fuera'}],
+esperar:['Los miedos cambian: ya no es el monstruo sino los exámenes, los amigos o las noticias. Un cuaderno donde apunte las preocupaciones antes de acostarse ayuda.','Preadolescencia: el reloj biológico tiende a retrasarse y cuesta más dormirse temprano. Luz natural por la mañana y la misma hora de levantarse lo equilibran.','Pantallas: el móvil, la tablet y la consola a la noche retrasan el sueño. Pactad una hora de cierre y que el aparato duerma fuera del cuarto.','Si se duerme en clase con frecuencia o ronca fuerte con pausas, consulta con su pediatra.'],
+errores:[['Dejar que recupere el sueño todo el fin de semana.','Limita la diferencia a una hora; el «jet lag» del lunes se evita así.'],['Cenas pesadas o tardías, o bebidas con cafeína (refrescos de cola, bebidas energéticas) por la tarde.','Cena 2-3 h antes de acostarse y sin cafeína desde mediodía.'],['Imponer la hora sin explicar.','Acordadla juntos con sus razones: más energía para el deporte y el cole.'],['Deberes hasta tarde con pantalla encendida.','Pon una hora de cierre y deja lo que falte para la mañana.']],
+descanso:['Turnos con tu pareja: uno supervisa la hora de cierre de pantallas y el otro cierra la noche con la lectura o la charla.','Siestas de padres: ahora puedes dormir más seguido. Si hoy no pudiste, una siesta de 20 min a primera hora de la tarde ayuda sin quitarte la noche.','Expectativa realista: tendrán noches irregulares por excursiones, cumpleaños o exámenes. Vuelve a la rutina al día siguiente, sin dramatizar.','Predica con el ejemplo: tu móvil también se queda fuera del dormitorio.']});
+
+CUENTOS.push({id:'c1',titulo:'La luna baja despacio',edades:'0-3 años',tramos:['e0','e1'],parrafos:[
+'Esta noche la luna sale despacio, muy despacio. Se asoma por encima del tejado, grande y redonda, y mira por la ventana de {nombre}.',
+'«Buenas noches, {nombre}», dice la luna sin hacer ruido. «Hoy te vengo a acompañar.»',
+'La luna baja un poquito. Baja, baja, baja. Y se queda quieta junto a la ventana, como una lámpara suave.',
+'Sobre la cama hay una manta blanda, blandita. {nombre} se acurruca. La manta es tibia, tibia, tibia, como un abrazo.',
+'En la estantería duerme el osito. El osito ya cerró los ojos. Un ojo, el otro ojo, y ahora duerme. Sssh, sssh.',
+'Por el pasillo llega un airecito. Pasa por la cortina y la mueve un poquito, así, así. Y se va despacio, despacio.',
+'La luna mira a {nombre} y sonríe. «Hoy has jugado mucho», dice. «Has corrido, has reído, has comido y has abrazado. Ahora toca descansar.»',
+'Los pies de {nombre} se ponen quietos. Quietos, quietos, quietos. Las manitas también se quedan quietas, calentitas, sobre la manta.',
+'La luna cuenta despacio: una estrella, dos estrellas, tres estrellas. Cada estrella se apaga muy despacio, como una vela que se duerme.',
+'Fuera, el gato se hace una bolita en el tejado. El pájaro esconde la cabeza bajo el ala. El árbol baja sus ramas y no se mueve.',
+'Todo está en calma. Todo está en silencio. Solo se oye la respiración de {nombre}: entra el aire, sale el aire. Entra el aire, sale el aire.',
+'La luna baja un poquito más. Ya casi toca la ventana. Su luz es suave, suave, como la leche tibia.',
+'«Duerme, {nombre}», susurra la luna. «Yo me quedo aquí. Mañana, cuando salga el sol, volveré a verte.»',
+'Y {nombre} cierra los ojos. Un ojo, el otro ojo. La cama es blandita, la manta es tibia, la noche es larga y tranquila.',
+'La luna se queda despierta cuidando, cuidando, cuidando. Y {nombre} duerme. Buenas noches, {nombre}. Buenas noches, luna.'
+]});
+CUENTOS.push({id:'c2',titulo:'El barquito de la manta',edades:'1-4 años',tramos:['e1','e2'],parrafos:[
+'Había una vez, en una cama muy cómoda, un barquito hecho de manta. Era un barquito pequeño, azul y suave, y tenía una vela de pijama.',
+'Cuando la noche llegaba, {nombre} subía al barquito. «Hola, barquito», decía. Y el barquito respondía con un balanceo muy suave: así, así, así.',
+'«¿Adónde vamos hoy?», preguntaba {nombre}. «A la bahía de los sueños», contestaba el barquito, «pero iremos despacio, muy despacio».',
+'Y el barquito empezó a navegar. Se movía sobre un mar quieto, de color azul oscuro, sin olas grandes, solo ondas pequeñas que se abrían y se cerraban.',
+'Primero pasaron junto a una isla de arena blanda. Allí dormía una tortuga, enorme y tranquila. Respiraba lento, lento, lento. {nombre} respiró lento, lento, lento, como la tortuga.',
+'Después pasaron por una bahía de agua tibia. Allí, unos delfines dormían flotando, uno junto a otro, con los ojitos cerrados. El barquito bajó la velocidad para no despertarlos.',
+'«Chis», dijo el barquito, y {nombre} repitió en voz baja: «chis». El mar contestó con un murmullo: shhh, shhh, shhh.',
+'Más adelante vieron un faro pequeño. Su luz se encendía y se apagaba muy despacio. Se encendía, se apagaba. Se encendía, se apagaba. Y cada vez que se apagaba, los párpados de {nombre} pesaban un poco más.',
+'«¿Ya llegamos?», susurró {nombre}. «Casi», dijo el barquito. «Falta solo la última curva.»',
+'La última curva era una curva ancha, tranquila, de agua lisa como un espejo. En el agua se reflejaban las estrellas, una a una, como luces dormidas.',
+'El barquito dejó de moverse del todo. Ya no había viento, ya no había olas. Solo el agua quieta y el cielo lleno de luces pequeñas.',
+'{nombre} se tumbó dentro del barquito. La manta le llegó hasta la barbilla. Estaba tibia, suave y pesada, como un abrazo largo.',
+'«Aquí es», murmuró el barquito. «La bahía de los sueños. Aquí se duerme muy bien.»',
+'Y {nombre} bostezó, un bostezo grande y lento. Cerró los ojos. Y el barquito se quedó allí, flotando, sin prisa, toda la noche.',
+'Buenas noches, {nombre}. Buenas noches, barquito. Mañana, cuando salga el sol, volveréis a navegar si queréis.'
+]});
+CUENTOS.push({id:'c3',titulo:'El jardín de las luciérnagas',edades:'3-7 años',tramos:['e2'],parrafos:[
+'Al final de la calle de {nombre} había una verja pequeña que nadie abría nunca. Esa noche, sin embargo, la verja se abrió sola, con un chirrido muy suave, y detrás apareció un jardín.',
+'Era un jardín tranquilo y casi oscuro. No tenía farolas. Lo iluminaban cientos de luciérnagas que subían y bajaban, subían y bajaban, como pequeñas linternas con sueño.',
+'{nombre} entró despacio, pisando la hierba fresca. Cada paso hacía un ruido blando, plof, plof, y las luciérnagas se apartaban para dejarle pasar.',
+'En el centro del jardín había un banco de madera, y sobre el banco estaba sentada una luciérnaga más grande que las demás. Se llamaba Lumi, y era la encargada de cuidar la noche.',
+'«Bienvenido, bienvenida, {nombre}», dijo Lumi con una voz como un cascabel dormido. «Este jardín es para quien ha tenido un día largo. Aquí no hay prisas.»',
+'{nombre} se sentó a su lado. El banco estaba templado, como si alguien lo hubiera calentado un rato antes. Olía a hierba y a flores que se cierran por la noche.',
+'«Mira», dijo Lumi. «Cada luciérnaga lleva guardado un buen momento de tu día. Mira cómo brillan.»',
+'Una luciérnaga se acercó y brilló un poco más: era el momento de la risa en el recreo. Otra se posó en la rodilla y brilló con suavidad: el abrazo de la mañana. Otra, el helado, o el juego de la tarde.',
+'Cada vez que una luciérnaga contaba su momento, se apagaba despacio, muy despacio, y dejaba una sensación tibia en el pecho de {nombre}.',
+'«Ahora toca despedirse del día», dijo Lumi. «Con cada respiración, una luz se apaga. Prueba: aire por la nariz, como oliendo una flor; aire fuera, como apagando una vela pequeña.»',
+'{nombre} respiró así. Una luciérnaga se apagó. Respiró otra vez. Otra más. Poco a poco, el jardín se fue quedando en penumbra, suave como el terciopelo.',
+'Las flores cerraron sus pétalos. Los grillos bajaron la voz hasta un susurro. La hierba se quedó quieta, y el aire tibio no se movía.',
+'«Casi todas duermen», dijo Lumi, bostezando. «Yo también. Ven, apoya la cabeza donde quieras. El jardín te cuidará.»',
+'{nombre} se recostó sobre el banco. Cerró los ojos. Notó los brazos pesados, las piernas pesadas, la cabeza como una pluma que se hunde en una almohada enorme.',
+'En la oscuridad quedó solo una luz, pequeñita, la última. Brillaba, se apagaba, brillaba, se apagaba, cada vez más despacio. Y cuando se apagó del todo, {nombre} ya estaba dormido, dormida, en su cama, tibio, tibia y en paz.',
+'Buenas noches, {nombre}. El jardín seguirá allí mañana.'
+]});
+
+CUENTOS.push({id:'c4',titulo:'El tren que baja la montaña',edades:'4-9 años',tramos:['e2','e3'],parrafos:[
+'Al final del día, cuando el cielo se pone de color violeta, sale de la estación de la montaña un tren muy especial. Es el Tren de la Noche, y lleva un solo pasajero: {nombre}.',
+'Los vagones son de madera cálida. Los asientos son anchos, con cojines de lana. Una lámpara baja ilumina el vagón con una luz amarilla, tan suave que casi no se nota.',
+'El tren arranca sin prisa: tuc-tuc, tuc-tuc, tuc-tuc. Es un ritmo lento, constante, como un corazón tranquilo. {nombre} se acomoda junto a la ventanilla.',
+'Primero baja por un bosque de pinos. Los troncos pasan uno tras otro, oscuros y altos. Huele a resina y a tierra húmeda. Tuc-tuc, tuc-tuc.',
+'El revisor, un señor de bigote gris, sube al vagón con una libreta. «Buenas noches, {nombre}. Hoy solo hay una norma en este tren: dejar las preocupaciones en la maleta.»',
+'«Hay un estante para ellas», añade, y señala un hueco sobre el asiento. «Déjalas ahí. Mañana, si quieres, las recoges. Pero esta noche no pesan.»',
+'{nombre} piensa en lo que le preocupaba hoy y lo coloca, con cuidado, sobre el estante. El estante es grande, y todo cabe. Se siente más ligero, más ligera.',
+'El tren sigue bajando. Cruza un puente sobre un río plateado. Las ruedas hacen un sonido más suave, tuc-tuc… tuc-tuc… y abajo el agua brilla con la luz de la luna.',
+'Después entra en un túnel largo. Dentro está oscuro, pero es una oscuridad amable, como una manta. La lámpara del vagón sigue encendida, y se oye el tuc-tuc, tuc-tuc, cada vez más lento.',
+'Al salir del túnel aparecen los pueblos dormidos. Las casitas tienen las ventanas apagadas. En algunas queda una luz pequeña, la de alguien que lee su último capítulo antes de dormir.',
+'«Todos descansan», dice el revisor. «Los pájaros, los perros, los vecinos. Hasta el viento ha plegado las alas.»',
+'{nombre} nota que los hombros se aflojan, que las manos se abren sobre las rodillas, que la mandíbula se suelta. El tren lo mece de un lado a otro, de un lado a otro.',
+'Tuc-tuc… tuc-tuc… El tren ya casi no avanza. Entra en la estación del valle, una estación pequeña, con un reloj que marca una hora muy tarde y muy tranquila.',
+'El tren se detiene del todo. Se oye un último suspiro de vapor, ssshhh. «Final del trayecto», murmura el revisor. «Aquí se duerme.»',
+'{nombre} apoya la cabeza en el cojín de lana. La ventanilla muestra un cielo lleno de estrellas. Los ojos se cierran solos.',
+'El tren espera, quieto, toda la noche. Y mañana, a la hora de siempre, el sol traerá el día. Buenas noches, {nombre}.'
+]});
+CUENTOS.push({id:'c5',titulo:'El faro y la respiración del mar',edades:'7-12 años',tramos:['e3'],parrafos:[
+'En un acantilado, lejos de cualquier ciudad, hay un faro blanco. Su luz gira despacio, noche tras noche, y no ha faltado ni una sola vez. {nombre} ha venido a pasar la noche allí, como invitado, invitada, del farero.',
+'El farero se llama Gaspar. Es un hombre callado, de manos grandes. Le da a {nombre} una taza de leche tibia y le dice: «En el faro se aprende una cosa: lo más importante es mantener la luz tranquila.»',
+'Suben juntos la escalera de caracol. Son muchos escalones, y los suben sin prisa, uno, dos, tres. Arriba hay una sala redonda, con cristales por todas partes, y en el centro la gran lámpara que gira.',
+'Desde allí se ve el mar entero, negro y plateado. Las olas llegan a la roca, se deshacen en espuma y vuelven. Llegan, se deshacen y vuelven. «Escucha», dice Gaspar. «El mar respira.»',
+'{nombre} escucha. Primero llega un sonido largo, shhhhh, cuando el agua sube por las piedras. Luego, un silencio breve. Y otra vez, shhhhh. Como un enorme pecho que sube y baja.',
+'«Haz lo mismo», dice Gaspar. «Inspira mientras sube el agua, suelta el aire mientras se retira. No hace falta nada más.»',
+'{nombre} respira con el mar. Entra el aire, cuatro tiempos. Sale el aire, seis tiempos. Entra, sale. Con cada respiración, los hombros bajan un poco más.',
+'«Los pensamientos son como las olas», explica Gaspar. «Llegan, hacen ruido y se van. No tienes que perseguirlos. Basta con mirarlos pasar desde aquí arriba, desde el faro.»',
+'{nombre} piensa en el día: un examen, una conversación, un gol, una risa. Cada recuerdo llega como una ola, se deshace suavemente en la roca y vuelve a la mar. Ninguno se queda.',
+'Gaspar prepara una litera abajo, junto a una ventana redonda. Las mantas son gruesas y huelen a sal y a madera. La ventana deja entrar el rumor del agua, shhhhh, shhhhh.',
+'{nombre} se tumba. Desde la cama aún ve pasar la luz del faro por el techo: pasa, se va, pasa, se va. Cada vez que se va, los párpados pesan un poco más.',
+'Los dedos de los pies se aflojan. Luego los tobillos, las rodillas, las caderas. El cuerpo entero se hunde en el colchón, como un barco que se apoya en la arena.',
+'El mar sigue respirando. El faro sigue girando. No hay nada que resolver hasta mañana.',
+'Cuando el mar sube, {nombre} inspira. Cuando el mar baja, {nombre} suelta el aire. Y en algún momento, sin darse cuenta, deja de contar y se duerme, con la luz del faro cuidándolo toda la noche.'
+]});
+
+'use strict';
+window.DORMIR_META={id:'u2',counts:{edades:EDADES.length,cuentos:CUENTOS.length}};
+var KEY='dormir-u2-estado',MEM=null;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lsGet(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):MEM}catch(e){return MEM}}
+function lsSet(o){MEM=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function lsDel(){MEM=null;try{localStorage.removeItem(KEY)}catch(e){}}
+var S=null;
+function nuevoEstado(){var id='p'+Date.now().toString(36);
+  return {perfiles:[{id:id,nombre:'Peque',anios:2,meses:0,wake:'07:00',ajuste:0,over:{}}],activo:id,cnombre:'',lector:{vel:'0.45',bril:55,auto:false},noches:{}}}
+function cargar(){var o=lsGet();
+  if(!o||!o.perfiles||!o.perfiles.length)o=nuevoEstado();
+  o.noches=o.noches||{};o.lector=o.lector||{vel:'0.45',bril:55,auto:false};o.cnombre=o.cnombre||'';
+  o.perfiles.forEach(function(p){p.over=p.over||{};p.wake=p.wake||'07:00';p.ajuste=p.ajuste||0});
+  if(!o.perfiles.some(function(p){return p.id===o.activo}))o.activo=o.perfiles[0].id;
+  S=o}
+function guardar(){lsSet(S)}
+function perfil(){return S.perfiles.filter(function(p){return p.id===S.activo})[0]}
+function franjaDe(p){var m=p.anios*12+(p.meses||0);for(var i=0;i<EDADES.length;i++){if(m>=EDADES[i].minM&&m<=EDADES[i].maxM)return EDADES[i]}return m<EDADES[0].minM?EDADES[0]:EDADES[EDADES.length-1]}
+function hoyISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function isoMas(iso,n){var p=iso.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]+n);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fmtFecha(iso){var p=iso.split('-');return p[2]+'/'+p[1]}
+function hmMin(s){var p=(s||'').split(':');if(p.length<2||isNaN(+p[0]))return null;return (+p[0])*60+(+p[1])}
+function minHm(m){m=((Math.round(m)%1440)+1440)%1440;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2)}
+function edadTxt(p){var t=p.anios+(p.anios===1?' año':' años');if(p.meses)t+=' y '+p.meses+(p.meses===1?' mes':' meses');return t}
+function nochesDe(p){S.noches[p.id]=S.noches[p.id]||{};return S.noches[p.id]}
+function cumplida(p,iso){var r=(nochesDe(p)[iso]||{}).c||[];return r.length>=franjaDe(p).rutina.length}
+function ultimosCumplidos(p,n){var c=0,h=hoyISO();for(var i=0;i<n;i++)if(cumplida(p,isoMas(h,-i)))c++;return c}
+function actualizarProgreso(){var p=perfil(),n=ultimosCumplidos(p,7);
+  $('#progLabel').textContent='Rutinas cumplidas esta semana ('+p.nombre+'): '+n+' de 7';
+  $('#progFill').style.width=Math.round(n/7*100)+'%';$('#progBar').setAttribute('aria-valuenow',n)}
+function pintarPerfiles(){var sel=$('#selPerfil');sel.innerHTML=S.perfiles.map(function(p){return '<option value="'+p.id+'"'+(p.id===S.activo?' selected':'')+'>'+esc(p.nombre)+' · '+edadTxt(p)+'</option>'}).join('');
+  var p=perfil(),f=franjaDe(p);$('#franjaInfo').textContent=p.nombre+' tiene '+edadTxt(p)+': franja «'+f.nombre+'».';
+  $('#btnBorrarPerfil').disabled=S.perfiles.length<2}
+function cambiarPerfil(){pintarPerfiles();pintarGuia(franjaDe(perfil()).id);pintarRutina();pintarCuentos();pintarNoche();actualizarProgreso()}
+function iniPerfiles(){
+  $('#selPerfil').addEventListener('change',function(){S.activo=this.value;guardar();cambiarPerfil()});
+  $('#btnBorrarPerfil').addEventListener('click',function(){if(S.perfiles.length<2)return;var id=S.activo;
+    S.perfiles=S.perfiles.filter(function(p){return p.id!==id});delete S.noches[id];S.activo=S.perfiles[0].id;guardar();cambiarPerfil()});
+  $('#formPerfil').addEventListener('submit',function(e){e.preventDefault();
+    var n=$('#pNombre').value.trim(),a=Math.max(0,Math.min(12,parseInt($('#pAnios').value,10)||0)),m=Math.max(0,Math.min(11,parseInt($('#pMeses').value,10)||0));
+    if(!n)return;var id='p'+Date.now().toString(36)+S.perfiles.length;
+    S.perfiles.push({id:id,nombre:n,anios:a,meses:m,wake:'07:00',ajuste:0,over:{}});S.activo=id;guardar();
+    $('#pNombre').value='';cambiarPerfil()})}
+var TABS=['guia','rutina','cuentos','noches'];
+function irTab(t,foco){TABS.forEach(function(x){var on=x===t;$('#p-'+x).hidden=!on;var b=$('#t-'+x);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&foco)b.focus()});
+  if(t==='noches')pintarNoche();if(t==='cuentos')pintarCuentos()}
+function iniTabs(){TABS.forEach(function(t,i){var b=$('#t-'+t);b.addEventListener('click',function(){irTab(t)});
+  b.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight')j=(i+1)%TABS.length;else if(k==='ArrowLeft')j=(i+TABS.length-1)%TABS.length;
+    if(j!==null){e.preventDefault();irTab(TABS[j],true)}})});
+  $$('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print()})})}
+
+/* guía por edad */
+var edadSel='e1';
+var METODOS=['Retirada gradual: acompañas como hoy y cada pocas noches te separas un poco (de la cama a la silla, de la silla a la puerta).','Presencia con visitas: te vas y vuelves a intervalos cortos para tranquilizar sin sacarlo de la cuna o la cama.','Acompañar y esperar: mantener la ayuda actual mientras madura su sueño también es una opción válida, sobre todo en los primeros meses.','No existe un método único. Los enfoques que dejan llorar sin acompañamiento no son imprescindibles; si los estás valorando, coméntalo antes con tu pediatra y decidid en familia lo que os encaje.'];
+function pintarGuia(id){
+  if(id)edadSel=id;var e=EDADES.filter(function(x){return x.id===edadSel})[0]||EDADES[0];
+  $('#edadTabs').innerHTML=EDADES.map(function(x){return '<button type="button" role="tab" data-edad="'+x.id+'" aria-selected="'+(x.id===e.id)+'">'+x.nombre+'</button>'}).join('');
+  $$('#edadTabs button').forEach(function(b){b.addEventListener('click',function(){pintarGuia(b.getAttribute('data-edad'))})});
+  var h='<h2 class="printtitle">'+esc(e.rango)+'</h2>';
+  h+='<div class="card"><h2>Horas de sueño y siestas</h2><div class="kv"><div><b>Sueño total</b>'+esc(e.total)+'</div><div><b>Siestas</b>'+esc(e.siesta)+'</div><div><b>Ventanas de vigilia</b>'+esc(e.ventanas)+'</div><div><b>Horario tipo</b>'+esc(e.horario)+'</div></div><p><small>Son rangos generales de la guía habitual y cada niño es distinto: si el tuyo está bien de ánimo y de energía durante el día, no hace falta clavar las cifras.</small></p></div>';
+  if(e.seguro)h+='<div class="card seguro"><h2>Sueño seguro</h2><ul>'+e.seguro.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="card"><h2>Rutina de noche, paso a paso</h2><p>Los minutos cuentan hacia atrás desde apagar la luz. Total: '+e.rutina[0].antes+' min.</p><ol class="pasos">'+e.rutina.map(function(r){return '<li><span class="min">'+(r.antes?'−'+r.antes+' min':'Luz fuera')+'</span><span>'+esc(r.txt)+'</span></li>'}).join('')+'</ol></div>';
+  h+='<div class="card"><h2>Qué esperar a esta edad</h2><ul>'+e.esperar.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="card"><h2>Errores comunes y qué hacer</h2>'+e.errores.map(function(x){return '<div class="err"><span class="e">'+esc(x[0])+'</span><span class="q">'+esc(x[1])+'</span></div>'}).join('')+'</div>';
+  h+='<div class="card metodos"><h2>Enfoques graduales y respetuosos</h2><p>Decide la familia. Algunas opciones:</p><ul>'+METODOS.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="card"><h2>Para tu descanso</h2><ul>'+e.descanso.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<p class="nota">Si tienes dudas sobre el sueño de tu hijo o hija, consúltalas con su pediatra. Esto es educación para dormir mejor y no sustituye a un profesional sanitario.</p>';
+  $('#guiaBody').innerHTML=h}
+/* tabla horaria */
+function filasHorario(p){
+  var f=franjaDe(p),wake=hmMin(p.wake),bed=f.bed+(+p.ajuste||0),R=[];
+  R.push({key:'w',rel:0,txt:'Despertar y luz de la mañana',tipo:'dia'});
+  f.dia.forEach(function(d,i){R.push({key:'d'+i,rel:d.off,txt:d.txt,tipo:'dia'})});
+  f.rutina.forEach(function(r,i){R.push({key:'r'+i,rel:bed-r.antes,txt:r.txt,tipo:r.antes?'':'cama'})});
+  R.forEach(function(r){var o=p.over[r.key];if(o&&hmMin(o)!==null){r.rel=((hmMin(o)-wake)%1440+1440)%1440;r.manual=true}r.hm=minHm(wake+r.rel)});
+  R.sort(function(a,b){return a.rel-b.rel});return R}
+function pintarRutina(){
+  var p=perfil(),f=franjaDe(p);$('#wake').value=p.wake;$('#ajuste').value=p.ajuste;$('#ajusteVal').textContent=(p.ajuste>0?'+':'')+p.ajuste+' min';
+  $('#nombreHoja').value=p.nombre;
+  var R=filasHorario(p),bedRow=R.filter(function(r){return r.tipo==='cama'})[0];
+  $('#hojaSub').textContent='Franja '+f.nombre+' · despertar '+p.wake+(bedRow?' · luces fuera '+bedRow.hm:'');
+  $('#tbHorario').innerHTML=R.map(function(r){var d='';for(var i=0;i<7;i++)d+='<td class="dias"></td>';
+    return '<tr class="'+r.tipo+'"><td><input type="time" data-key="'+r.key+'" value="'+r.hm+'" aria-label="Hora: '+esc(r.txt)+'"></td><td>'+esc(r.txt)+(r.manual?' <small>(ajustada)</small>':'')+'</td>'+d+'</tr>'}).join('');
+  $$('#tbHorario input').forEach(function(i){i.addEventListener('change',function(){if(i.value){p.over[i.getAttribute('data-key')]=i.value}else{delete p.over[i.getAttribute('data-key')]}guardar();pintarRutina()})})}
+function iniRutina(){
+  $('#wake').addEventListener('change',function(){var p=perfil();if(hmMin(this.value)===null)return;p.wake=this.value;p.over={};guardar();pintarRutina()});
+  $('#ajuste').addEventListener('input',function(){var p=perfil();p.ajuste=+this.value;p.over={};guardar();pintarRutina()});
+  $('#btnRecalc').addEventListener('click',function(){var p=perfil();p.over={};p.ajuste=0;guardar();pintarRutina()});}
+
+/* cuentos y lector */
+function nombreCuento(){var n=($('#cnombre').value||'').trim();return n||'peque'}
+function textoCuento(t){return t.split('{nombre}').join(nombreCuento())}
+function palabras(c){return c.parrafos.join(' ').split(/\s+/).length}
+function pintarCuentos(){
+  var inp=$('#cnombre');if(document.activeElement!==inp)inp.value=S.cnombre||perfil().nombre;
+  var f=franjaDe(perfil());
+  $('#listaCuentos').innerHTML=CUENTOS.map(function(c,i){var ok=c.tramos.indexOf(f.id)>=0;
+    return '<article class="card cuento"><h3>'+esc(c.titulo)+'</h3><p class="meta">Para '+esc(c.edades)+' · unos '+Math.max(2,Math.round(palabras(c)/120))+' min de lectura'+(ok?' · <b>encaja con '+esc(perfil().nombre)+'</b>':'')+'</p><p class="prev">'+esc(textoCuento(c.parrafos[0]))+'</p><button type="button" class="btn" data-leer="'+i+'">Leer en modo noche</button></article>'}).join('');
+  $$('[data-leer]').forEach(function(b){b.addEventListener('click',function(){abrirLector(+b.getAttribute('data-leer'),b)})})}
+var L={c:null,i:0,auto:false,voz:false,tAuto:null,tFin:null,tCuenta:null,resto:0,origen:null,gen:0};
+var VOZ=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+function lPintar(){var c=CUENTOS[L.c],n=c.parrafos.length;
+  var t=$('#lTexto');t.textContent=textoCuento(c.parrafos[L.i]);t.style.animation='none';void t.offsetWidth;t.style.animation='';
+  $('#lCount').textContent=(L.i+1)+' de '+n;$('#lPrev').disabled=L.i===0;$('#lNext').disabled=L.i===n-1}
+function lProgramar(){clearTimeout(L.tAuto);if(!L.auto||L.voz||L.c===null)return;
+  var n=CUENTOS[L.c].parrafos.length;if(L.i>=n-1)return;
+  var w=textoCuento(CUENTOS[L.c].parrafos[L.i]).split(/\s+/).length,s=Math.max(5,w*parseFloat($('#lVel').value));
+  L.tAuto=setTimeout(function(){lIr(L.i+1)},s*1000)}
+function lIr(i,desdeVoz){var n=CUENTOS[L.c].parrafos.length;if(i<0||i>=n)return;L.i=i;lPintar();
+  if(L.voz&&!desdeVoz){hablar()}else if(!L.voz){lProgramar()}}
+function hablar(){if(!VOZ)return;L.gen++;var g=L.gen;try{window.speechSynthesis.cancel()}catch(e){}
+  var u=new SpeechSynthesisUtterance(textoCuento(CUENTOS[L.c].parrafos[L.i]));u.lang='es-ES';u.rate=0.82;u.pitch=0.95;
+  try{var vs=window.speechSynthesis.getVoices();var v=vs.filter(function(x){return /^es[-_]ES/i.test(x.lang)})[0]||vs.filter(function(x){return /^es/i.test(x.lang)})[0];if(v)u.voice=v}catch(e){}
+  u.onend=function(){if(!L.voz||g!==L.gen)return;var n=CUENTOS[L.c].parrafos.length;
+    if(L.i<n-1){setTimeout(function(){if(L.voz&&g===L.gen){L.i++;lPintar();hablar()}},700)}else{lVoz(false)}};
+  u.onerror=function(){};
+  try{window.speechSynthesis.speak(u)}catch(e){}}
+function lVoz(on){L.voz=on;var b=$('#lVoz');b.setAttribute('aria-pressed',on);b.textContent=on?'⏸ Voz: pausar':'🔊 Voz: reproducir';
+  if(on){clearTimeout(L.tAuto);hablar()}else{L.gen++;try{window.speechSynthesis.cancel()}catch(e){}lProgramar()}}
+function lAuto(on){L.auto=on;S.lector.auto=on;guardar();var b=$('#lAuto');b.setAttribute('aria-pressed',on);b.textContent='Avance automático: '+(on?'sí':'no');
+  if(on)lProgramar();else clearTimeout(L.tAuto)}
+function lTemporizador(min){clearInterval(L.tCuenta);clearTimeout(L.tFin);$('#lCuenta').textContent='';$('#lLive').textContent='';
+  if(!min)return;var fin=Date.now()+min*60000,ultimo=-1;
+  function tick(){var r=Math.max(0,Math.round((fin-Date.now())/1000));L.resto=r;
+    $('#lCuenta').textContent='Se apaga en '+Math.floor(r/60)+':'+('0'+(r%60)).slice(-2);
+    var m=Math.ceil(r/60);if(m!==ultimo){ultimo=m;$('#lLive').textContent='Quedan '+m+' minutos para el apagado.'}
+    if(r<=0){clearInterval(L.tCuenta);lApagar()}}
+  L.tCuenta=setInterval(tick,1000);tick()}
+function lApagar(){clearTimeout(L.tAuto);L.gen++;L.voz=false;try{window.speechSynthesis.cancel()}catch(e){}
+  $('#lVoz').setAttribute('aria-pressed',false);$('#lFinTxt').textContent='Buenas noches, '+nombreCuento()+'.';$('#lFin').hidden=false;$('#lVolver').focus()}
+function abrirLector(i,origen){
+  L.c=i;L.i=0;L.origen=origen;S.cnombre=$('#cnombre').value;guardar();
+  $('#lTitulo').textContent=CUENTOS[i].titulo;$('#lFin').hidden=true;$('#lector').hidden=false;document.body.style.overflow='hidden';
+  $('#lVel').value=S.lector.vel;$('#lBril').value=S.lector.bril;$('#lFilm').style.filter='brightness('+S.lector.bril/100+')';
+  $('#lTemp').value='0';lTemporizador(0);lPintar();lAuto(!!S.lector.auto);$('#lVoz').hidden=!VOZ;lVoz(false);$('#lCerrar').focus()}
+function cerrarLector(){clearTimeout(L.tAuto);clearInterval(L.tCuenta);clearTimeout(L.tFin);L.gen++;L.voz=false;
+  try{if(VOZ)window.speechSynthesis.cancel()}catch(e){}
+  $('#lector').hidden=true;document.body.style.overflow='';L.c=null;if(L.origen)L.origen.focus()}
+function iniLector(){
+  $('#cnombre').addEventListener('input',function(){S.cnombre=this.value;guardar();$$('.cuento .prev').forEach(function(p,i){p.textContent=textoCuento(CUENTOS[i].parrafos[0])})});
+  $('#lCerrar').addEventListener('click',cerrarLector);$('#lVolver').addEventListener('click',cerrarLector);
+  $('#lPrev').addEventListener('click',function(){lIr(L.i-1)});$('#lNext').addEventListener('click',function(){lIr(L.i+1)});
+  $('#lAuto').addEventListener('click',function(){lAuto(!L.auto)});
+  $('#lVel').addEventListener('change',function(){S.lector.vel=this.value;guardar();lProgramar()});
+  $('#lBril').addEventListener('input',function(){S.lector.bril=+this.value;guardar();$('#lFilm').style.filter='brightness('+(+this.value)/100+')'});
+  $('#lVoz').addEventListener('click',function(){lVoz(!L.voz)});
+  $('#lTemp').addEventListener('change',function(){lTemporizador(+this.value)});
+  document.addEventListener('keydown',function(e){if($('#lector').hidden)return;
+    if(e.key==='Escape')cerrarLector();else if(e.key==='ArrowRight')lIr(L.i+1);else if(e.key==='ArrowLeft')lIr(L.i-1);
+    else if(e.key==='Tab'){var fs=$$('#lector button:not([disabled]):not([hidden]),#lector select,#lector input').filter(function(x){return x.offsetParent!==null||x===document.activeElement});
+      if(!fs.length)return;var a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}})}
+
+/* registro de noches, gráfica, borrado e inicio */
+function fechaSel(){var f=$('#fecha').value;return f||hoyISO()}
+function regDe(p,iso){var n=nochesDe(p);return n[iso]||(n[iso]={c:[],d:null,h:''})}
+function limpiarVacios(p,iso){var n=nochesDe(p),r=n[iso];if(r&&!r.c.length&&r.d===null&&!r.h)delete n[iso]}
+function pintarNoche(){
+  var p=perfil(),f=franjaDe(p),fe=$('#fecha');if(!fe.value)fe.value=hoyISO();fe.max=hoyISO();
+  var iso=fe.value,r=(nochesDe(p)[iso])||{c:[],d:null,h:''};
+  $('#hNoche').textContent='Registro de la noche · '+p.nombre;
+  $('#checksRutina').innerHTML=f.rutina.map(function(s,i){return '<label><input type="checkbox" data-paso="'+i+'"'+(r.c.indexOf(i)>=0?' checked':'')+'><span>'+esc(s.txt)+'</span></label>'}).join('');
+  var d='';for(var k=0;k<=5;k++)d+='<label><input type="radio" name="desp" value="'+k+'"'+(r.d===k?' checked':'')+' aria-label="'+k+' despertares">'+k+'</label>';
+  $('#despertares').innerHTML=d;$('#hora').value=r.h||'';
+  $$('#checksRutina input').forEach(function(c){c.addEventListener('change',function(){var rg=regDe(p,fechaSel()),i=+c.getAttribute('data-paso'),x=rg.c.indexOf(i);
+    if(c.checked&&x<0)rg.c.push(i);if(!c.checked&&x>=0)rg.c.splice(x,1);cambioNoche(p)})});
+  $$('#despertares input').forEach(function(c){c.addEventListener('change',function(){regDe(p,fechaSel()).d=+c.value;cambioNoche(p)})});
+  pintarResumen(p,f);pintarGrafica(p);pintarPorNino()}
+function cambioNoche(p){var iso=fechaSel();limpiarVacios(p,iso);guardar();$('#estadoGuardado').textContent='Guardado: noche del '+fmtFecha(iso);actualizarProgreso();pintarResumen(p,franjaDe(p));pintarGrafica(p);pintarPorNino()}
+function rachaDe(p){var h=hoyISO(),i=cumplida(p,h)?0:1,c=0;while(cumplida(p,isoMas(h,-i))){c++;i++;if(i>3650)break}return c}
+function ultimas14(p){var h=hoyISO(),a=[];for(var i=13;i>=0;i--){var iso=isoMas(h,-i);a.push({iso:iso,r:nochesDe(p)[iso]||null})}return a}
+function pintarResumen(p,f){var n=nochesDe(p),tot=0;Object.keys(n).forEach(function(k){if(cumplida(p,k))tot++});
+  var u=ultimas14(p),ds=u.filter(function(x){return x.r&&x.r.d!==null}).map(function(x){return x.r.d}),hs=u.filter(function(x){return x.r&&x.r.h}).map(function(x){var m=hmMin(x.r.h);return m<720?m+1440:m});
+  var md=ds.length?(ds.reduce(function(a,b){return a+b},0)/ds.length).toFixed(1).replace('.',','):'—',mh=hs.length?minHm(hs.reduce(function(a,b){return a+b},0)/hs.length):'—';
+  $('#resumen').innerHTML='<h2>Tu contador · '+esc(p.nombre)+' ('+esc(f.nombre)+')</h2><div class="stats"><div><b>'+tot+'</b>noches con rutina completa</div><div><b>'+rachaDe(p)+'</b>noches seguidas</div><div><b>'+ultimosCumplidos(p,7)+'/7</b>esta semana</div><div><b>'+md+'</b>despertares de media (14 noches)</div><div><b>'+mh+'</b>hora media de dormir</div></div>'}
+function pintarPorNino(){$('#porNino').innerHTML='<h2>Progreso por niño y edad</h2>'+S.perfiles.map(function(p){var f=franjaDe(p),n=ultimosCumplidos(p,14);
+  return '<div><b>'+esc(p.nombre)+'</b> · '+esc(edadTxt(p))+' · '+esc(f.nombre)+'<div class="mini" role="img" aria-label="'+n+' de 14 noches cumplidas"><i style="width:'+Math.round(n/14*100)+'%"></i></div><small>'+n+' de las últimas 14 noches con la rutina completa</small></div>'}).join('')}
+function pintarGrafica(p){
+  var u=ultimas14(p),hay=u.some(function(x){return x.r&&(x.r.d!==null||x.r.h)});
+  var W=640,H=300,L=40,R=52,T=24,B=48,pw=W-L-R,ph=H-T-B,sl=pw/14;
+  var mins=u.filter(function(x){return x.r&&x.r.h}).map(function(x){var m=hmMin(x.r.h);return m<720?m+1440:m});
+  var lo=mins.length?Math.min.apply(null,mins):1200,hi=mins.length?Math.max.apply(null,mins):1320;
+  lo=Math.floor((lo-20)/30)*30;hi=Math.ceil((hi+20)/30)*30;if(hi-lo<120){var c=(hi+lo)/2;lo=Math.floor((c-60)/30)*30;hi=lo+120}
+  var yd=function(v){return T+ph-(v/5)*ph},yh=function(m){return T+ph-((m-lo)/(hi-lo))*ph};
+  var s='<svg class="graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="gt gd"><title id="gt">Despertares y hora de dormir de las últimas 14 noches</title><desc id="gd">Barras: número de despertares (0 a 5). Línea: hora a la que se durmió '+esc(p.nombre)+'.</desc>';
+  for(var v=0;v<=5;v++){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yd(v)+'" y2="'+yd(v)+'" stroke="#E8DCC2"/><text x="'+(L-8)+'" y="'+(yd(v)+4)+'" text-anchor="end">'+v+'</text>'}
+  for(var m=lo;m<=hi;m+=(hi-lo>240?60:30)){s+='<text x="'+(W-R+8)+'" y="'+(yh(m)+4)+'">'+minHm(m)+'</text>'}
+  s+='<text x="'+(L-8)+'" y="'+(T-9)+'" text-anchor="end">desp.</text><text x="'+(W-R+8)+'" y="'+(T-9)+'">hora</text>';
+  var pts=[];
+  u.forEach(function(x,i){var cx=L+sl*i+sl/2;s+='<text x="'+cx+'" y="'+(H-B+16)+'" text-anchor="middle">'+fmtFecha(x.iso)+'</text>';
+    if(x.r&&x.r.d!==null){var y=yd(x.r.d),bh=T+ph-y;s+='<rect x="'+(cx-sl*0.3)+'" y="'+y+'" width="'+(sl*0.6)+'" height="'+Math.max(bh,2)+'" rx="3" fill="#6F82A8"><title>'+fmtFecha(x.iso)+': '+x.r.d+' despertares</title></rect><text x="'+cx+'" y="'+(y-4)+'" text-anchor="middle">'+x.r.d+'</text>'}
+    if(x.r&&x.r.h){var mm=hmMin(x.r.h);if(mm<720)mm+=1440;pts.push([cx,yh(mm),x.iso,x.r.h])}});
+  if(pts.length>1)s+='<polyline fill="none" stroke="#C98B4A" stroke-width="2.5" stroke-linejoin="round" points="'+pts.map(function(q){return q[0]+','+q[1]}).join(' ')+'"/>';
+  pts.forEach(function(q){s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5" fill="#C98B4A" stroke="#fff" stroke-width="1.5"><title>'+fmtFecha(q[2])+': a dormir a las '+q[3]+'</title></circle>'});
+  if(!hay)s+='<text x="'+(W/2)+'" y="'+(T+ph/2)+'" text-anchor="middle" style="font-size:14px">Aún no hay noches registradas: aparecerán aquí.</text>';
+  s+='</svg><div class="leyenda"><span style="--c:#6F82A8">Despertares</span><span style="--c:#C98B4A">Hora de dormir</span></div>';
+  $('#grafica').innerHTML=s;
+  $('#tablaDatos').innerHTML='<table class="datos"><thead><tr><th>Noche</th><th>Despertares</th><th>Hora de dormir</th><th>Rutina</th></tr></thead><tbody>'+u.map(function(x){return '<tr><td>'+fmtFecha(x.iso)+'</td><td>'+(x.r&&x.r.d!==null?x.r.d:'—')+'</td><td>'+(x.r&&x.r.h?x.r.h:'—')+'</td><td>'+(cumplida(p,x.iso)?'completa':(x.r&&x.r.c.length?x.r.c.length+' pasos':'—'))+'</td></tr>'}).join('')+'</tbody></table>'}
+function iniNoches(){
+  $('#fecha').addEventListener('change',function(){pintarNoche();$('#estadoGuardado').textContent=''});
+  $('#hora').addEventListener('change',function(){var p=perfil();regDe(p,fechaSel()).h=this.value;cambioNoche(p)});}
+function restaurarBorrar(){$('#borrarZona').innerHTML='<button type="button" class="btn sec" id="btnBorrar">Borrar mi progreso</button>';iniNochesBorrar()}
+function iniNochesBorrar(){$('#btnBorrar').addEventListener('click',function(){var z=$('#borrarZona');
+  z.innerHTML='<p><b>¿Seguro?</b> Se borrarán perfiles, noches y ajustes de este dispositivo.</p><button type="button" class="btn" id="btnSi">Sí, borrar todo</button><button type="button" class="btn sec" id="btnNo">Cancelar</button>';
+  $('#btnNo').addEventListener('click',restaurarBorrar);$('#btnSi').addEventListener('click',function(){lsDel();S=nuevoEstado();guardar();restaurarBorrar();$('#fecha').value='';cambiarPerfil()});$('#btnNo').focus()})}
+cargar();iniPerfiles();iniTabs();iniRutina();iniLector();iniNoches();iniNochesBorrar();cambiarPerfil();
+
+</script>
+</body>
+</html>
