@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estiramientos en la cama: 14 rutinas suaves de 10 minutos · Dormir bien</title>
+<style>
+:root{--crema:#FBF6EC;--arena:#F1E7D3;--arena2:#E8DCC2;--noche:#26324B;--noche2:#4A5D82;--noche3:#6F82A8;--ambar:#C98B4A;--ambar-d:#8A5217;--salvia:#8FA58A;--salvia-d:#3F5A3B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--noche);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0 0 .5em;color:var(--noche)}
+h1{font-size:1.5rem}h2{font-size:1.35rem}h3{font-size:1.1rem}
+p{margin:0 0 .9em}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{background:var(--crema);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--arena2);padding:10px 0 8px}
+.marca{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--noche2);margin:0}
+.titulo{font-family:Georgia,serif;font-size:1.15rem;margin:2px 0 6px;font-weight:700}
+.prog{height:10px;background:var(--arena2);border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--salvia);border-radius:99px;transition:width .5s}
+.progtxt{font-size:.8rem;color:var(--noche2);margin:4px 0 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+nav.tabs button{flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--noche2);font:600 .95rem system-ui;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--arena);color:var(--noche);box-shadow:inset 0 -3px 0 var(--ambar)}
+:focus-visible{outline:3px solid var(--noche2);outline-offset:2px}
+main{padding:16px 0 120px}
+section.panel{display:none}section.panel.on{display:block}
+.card{background:#fff9ee;border:1px solid var(--arena2);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 2px 10px rgba(38,50,75,.07)}
+.card.arena{background:var(--arena)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--noche3);background:#fff;color:var(--noche);font:600 .95rem system-ui;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--ambar-d);border-color:var(--ambar-d);color:#fff}
+.btn.sal{background:var(--salvia-d);border-color:var(--salvia-d);color:#fff}
+.btn.mal{border-color:#9a3b2f;color:#9a3b2f}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+.muted{color:var(--noche2);font-size:.9rem}
+.tag{display:inline-block;background:var(--arena2);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.tag.ok{background:#dfe9dc;color:var(--salvia-d)}
+label{font-weight:600;display:block;margin:10px 0 4px}
+input[type=text],input[type=date],textarea,select{width:100%;min-height:44px;border:1px solid var(--noche3);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:var(--noche)}
+textarea{min-height:90px;resize:vertical}
+ol.pasos{padding-left:1.3em;margin:.5em 0}ol.pasos li{margin-bottom:.4em}
+.lectura p{font-size:1.05rem}
+.escala{display:flex;flex-wrap:wrap;gap:6px}
+.escala button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--noche3);background:#fff;font:700 1rem system-ui;color:var(--noche);cursor:pointer}
+.escala button[aria-checked=true]{background:var(--noche2);color:#fff;border-color:var(--noche2)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--salvia-d)}
+.mapa{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mapa button{min-height:46px;border-radius:12px;border:1px solid var(--arena2);background:var(--arena);color:var(--noche);font:700 .95rem system-ui;cursor:pointer;position:relative}
+.mapa button.hecho{background:var(--salvia);color:#16260f;border-color:var(--salvia-d)}
+.mapa button.hoy{box-shadow:0 0 0 3px var(--ambar)}
+.mapa button.bloq{background:transparent;border-style:dashed;color:var(--noche2)}
+.mapa button.sel{outline:3px solid var(--noche2);outline-offset:1px}
+.leyenda{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;margin-top:10px}
+.leyenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--arena);border:1px solid var(--arena2)}
+.leyenda .l-h::before{background:var(--salvia)}.leyenda .l-t::before{box-shadow:0 0 0 2px var(--ambar)}.leyenda .l-b::before{border-style:dashed;background:transparent}
+.circ-w{display:flex;flex-direction:column;align-items:center;margin:14px 0}
+.circ-area{width:240px;height:240px;display:flex;align-items:center;justify-content:center}
+.circ{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a9bbd9,#4A5D82);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;box-shadow:0 0 0 14px rgba(111,130,168,.18);transform:scale(.6)}
+.circ span{font-size:1rem;line-height:1.2}
+.big{font:700 2.6rem Georgia,serif;font-variant-numeric:tabular-nums;text-align:center;margin:6px 0}
+.chart{width:100%;height:auto;background:#fffdf7;border:1px solid var(--arena2);border-radius:14px}
+.chart text{fill:var(--noche);font:11px system-ui}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;margin-top:6px}
+.leg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.item{border:1px solid var(--arena2);border-radius:14px;padding:12px;margin:0 0 10px;background:#fff}
+.item.cerr{background:var(--arena)}
+.item .txt{font-weight:600;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tools .btn{min-height:40px;padding:0 12px;font-size:.88rem}
+.sosbtn{position:fixed;right:14px;bottom:14px;z-index:30;min-height:52px;padding:0 20px;border-radius:99px;border:0;background:var(--noche);color:#fff;font:700 1rem system-ui;box-shadow:0 6px 18px rgba(38,50,75,.35);cursor:pointer}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(94vw,560px);width:100%;max-height:90vh;color:var(--noche);background:var(--crema)}
+dialog::backdrop{background:rgba(38,50,75,.55)}
+dialog .in{padding:20px;overflow:auto;max-height:90vh}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--noche);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:.9rem;max-width:90vw}
+.aviso{font-size:.88rem;color:var(--noche2);border-left:4px solid var(--ambar);padding-left:12px}
+.sr{position:absolute;left:-9999px}
+#printArea{display:none}
+.fila-esc{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--noche3);background:#fff;color:var(--noche);font:600 .88rem system-ui;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--noche2);border-color:var(--noche2);color:#fff}
+.fl{margin:10px 0 4px}
+.rcard{display:grid;grid-template-columns:1fr;gap:10px}
+.thumb svg,.pf svg{width:100%;height:auto;display:block;background:#fffdf7;border-radius:12px;border:1px solid var(--arena2)}
+.rcard h3{margin:0 0 2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.zt{font-size:.78rem;color:var(--noche2);border:1px solid var(--arena2);border-radius:99px;padding:1px 9px;background:#fff}
+.tag.lado{background:var(--ambar);color:#fff;vertical-align:1px}
+.posts{list-style:none;margin:0;padding:0}
+.post{display:grid;grid-template-columns:1fr;gap:8px}
+.post h4{font-family:Georgia,serif;margin:0 0 2px;font-size:1.05rem}
+.post p{margin:0 0 6px}
+@media (min-width:600px){.rcard{grid-template-columns:240px 1fr}.post{grid-template-columns:230px 1fr}}
+.player{text-align:center}
+.pfig svg{width:100%;max-width:520px;height:auto;background:#fffdf7;border-radius:14px;border:1px solid var(--arena2)}
+.player h2{margin:8px 0 4px}
+.plrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:8px 0}
+.br{width:200px;display:flex;flex-direction:column;align-items:center}
+.brc{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a9bbd9,#4A5D82);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 0 12px rgba(111,130,168,.18);transform:scale(.55);will-change:transform}
+.brc b{font:700 2.2rem Georgia,serif}
+.brt{font:700 1.2rem Georgia,serif;margin:10px 0 0}
+.pins{max-width:520px;margin:6px auto;font-size:1.05rem}
+.big2{font:700 1.05rem system-ui;color:var(--noche2);margin:4px 0 8px}
+.segs{display:flex;gap:3px;margin:6px 0 14px}
+.segs i{height:8px;border-radius:99px;background:var(--arena2)}
+.segs i.d{background:var(--salvia)}.segs i.a{background:var(--ambar)}
+.ctl{justify-content:center}
+.hecho{text-align:center}
+.chk{width:110px;height:110px}
+.chk circle{fill:#dfe9dc;stroke:var(--salvia-d);stroke-width:4}
+.chk path{fill:none;stroke:var(--salvia-d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:dibuja .7s .15s ease-out forwards}
+@keyframes dibuja{to{stroke-dashoffset:0}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}
+.stats div{background:var(--arena);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font:700 1.9rem Georgia,serif}.stats span{font-size:.8rem;color:var(--noche2)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}
+.dia{aspect-ratio:1;border-radius:10px;background:var(--arena);border:1px solid var(--arena2);display:flex;align-items:center;justify-content:center;font-weight:700;color:#16260f}
+.dia.hecho{background:var(--salvia)}.dia.hoy{box-shadow:0 0 0 3px var(--ambar)}
+.lista{list-style:none;margin:0;padding:0}.lista li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--arena2)}
+@media print{
+ @page{margin:11mm}
+ html,body{background:#fff}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important;color:#000}
+ #printArea .pg{page-break-after:always;break-after:page}
+ #printArea .pg:last-child{page-break-after:auto;break-after:auto}
+ #printArea h1{font-size:15pt;margin:0 0 4pt;color:#000}
+ #printArea p{font-size:9pt;line-height:1.3;margin:0 0 3pt}
+ #printArea .aviso{border-left:3px solid #000;padding-left:6pt}
+ #printArea .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6pt}
+ #printArea .pi{page-break-inside:avoid;break-inside:avoid;border:1px solid #888;border-radius:4pt;padding:4pt}
+ #printArea .pi h4{font-size:9.5pt;margin:2pt 0;color:#000}
+ #printArea .pi p{font-size:8pt}
+ #printArea .pi .m{font-style:italic}
+ #printArea svg{width:100%;height:auto;max-height:80pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printArea .pie{font-size:7pt;margin-top:4pt}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="marca">Dormir bien · Mensasana</p>
+<p class="titulo">Estiramientos en la cama</p>
+<div class="prog" role="progressbar" id="progbar" aria-label="Rutinas distintas completadas" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><i id="progfill"></i></div>
+<p class="progtxt"><span id="progtxt">0 de 14 rutinas probadas</span><span id="racha">Racha: 0 días</span></p>
+<nav class="tabs" role="tablist" aria-label="Secciones">
+<button role="tab" data-nav="biblio" id="t-biblio" aria-controls="p-biblio" aria-selected="true">Biblioteca</button>
+<button role="tab" data-nav="rutina" id="t-rutina" aria-controls="p-rutina" aria-selected="false">Rutina</button>
+<button role="tab" data-nav="progreso" id="t-progreso" aria-controls="p-progreso" aria-selected="false">Mi progreso</button>
+</nav>
+</div></header>
+<main class="wrap">
+<section class="panel on" id="p-biblio" role="tabpanel" aria-labelledby="t-biblio"><div id="bibBody"></div></section>
+<section class="panel" id="p-rutina" role="tabpanel" aria-labelledby="t-rutina"><div id="rutBody"></div></section>
+<section class="panel" id="p-progreso" role="tabpanel" aria-labelledby="t-progreso"><div id="proBody"></div></section>
+<div class="card arena"><p class="aviso">Sin dolor, nunca fuerces: si algo duele o pincha, para o suaviza la postura. Esto es educación para dormir mejor, no sustituye la consulta con un profesional sanitario. Si llevas más de 3 meses durmiendo mal, o hay ronquidos fuertes con pausas, tristeza persistente o somnolencia peligrosa al volante, consúltalo.</p></div>
+</main>
+<div id="printArea"></div>
+<script>
+/* ===== Posturas base: tablas de ángulos (grados; 0=derecha, 90=abajo, 270=arriba). A=[brazo cercano,lejano][arriba,ante]; G=[pierna cercana,lejana][muslo,pierna,pie] ===== */
+const POSES={},EJ={},RUTINAS=[];
+const AUP=[[285,275],[285,275]];
+Object.assign(POSES,{
+ reposo:{A:[[6,4],[8,6]]},
+ resp:{A:[[330,20],[330,25]],ar:[[150,64,158,52,150,40]],hl:'t'},
+ pecho2:{A:[[300,10],[300,10]],G:[[232,40,0],[236,36,0]],hl:'gG'},
+ pecho1:{A:[[300,12],[300,12]],G:[[232,40,0],[0,0,285]],hl:'g'},
+ pies:{A:[[6,4],[8,6]],G:[[305,58,0],[303,56,0]]},
+ puente:{h:[165,69],t:166,A:[[8,8],[8,8]],G:[[345,43,0],[345,43,0]],hl:'gG',ar:[[150,56,146,44,150,32]]},
+ pierna:{LG:[48,44,16],A:[[320,310],[320,310]],G:[[305,300,340],[305,58,0]],hl:'g',ar:[[204,-2,232,8,236,32]]},
+ fig4:{LG:[54,40,17],A:[[300,330],[300,330]],G:[[340,245,300],[305,58,0]],hl:'g'},
+ estirar:{A:[[185,185],[190,190]],G:[[0,0,325],[0,0,320]],hl:'aAgG',ar:[[34,60,16,66,12,80],[250,60,276,66,288,50]]},
+ barbilla:{hd:205,A:[[6,4],[8,6]],hl:'c',ar:[[62,52,58,38,76,42]]},
+ nuca:{A:[[300,200],[300,195]],hl:'aA',ar:[[110,40,126,28,142,40]]},
+ tobillo:{LG:[48,44,16],A:[[6,4],[8,6]],G:[[305,300,300],[0,0,285]],hl:'g',ar:[[236,16,250,34,232,44]]},
+ toalla:{LG:[48,44,16],A:[[320,310],[320,310]],G:[[315,312,350],[0,0,285]],hl:'g',pr:[['w',152,42,236,20]]},
+ almeja:{G:[[330,150,180],[348,160,180]],A:[[20,60],[20,60]],hl:'g',ar:[[212,44,226,36,232,50]]},
+ fetal:{hd:195,A:[[20,70],[20,70]],G:[[338,152,180],[342,158,180]],pr:[['p',186,54,32,24]]},
+ cuadri:{A:[[335,320],[8,6]],G:[[330,190,200],[0,0,285]],hl:'g',ar:[[214,34,226,46,214,58]]}
+});
+Object.assign(POSES,{
+ torsion:{v:'t',A:[[80,80],[280,280]],G:[[78,168,180],[70,160,180]],hl:'gGt',ar:[[205,138,232,112,222,90]]},
+ cruz:{v:'t',A:[[85,85],[275,275]],hl:'aA',ar:[[96,142,104,150,114,152]]},
+ mariposa:{v:'t',G:[[40,220,180],[320,140,180]],A:[[100,95],[260,265]],hl:'gG',ar:[[218,128,232,112,224,98],[218,32,232,48,224,62]]},
+ giro:{v:'t',nz:90,A:[[100,95],[260,265]],hl:'c',ar:[[84,58,72,64,70,86]]},
+ inclina:{v:'t',hd:153,nz:180,A:[[100,95],[260,265]],hl:'c',ar:[[76,64,86,86,110,96]]},
+ libro:{v:'t',A:[[250,250],[85,90]],G:[[70,160,180],[75,165,180]],hl:'at',ar:[[130,60,100,30,70,40]]},
+ sent:{v:'e',A:[[85,10],[85,8]],G:[[0,90,0],[0,90,0]],hl:'t',ar:[[190,6,196,-6,190,-22]]},
+ sentflex:{v:'e',t:305,hd:315,A:[[88,70],[88,70]],G:[[0,90,0],[0,90,0]],hl:'t',ar:[[190,70,206,50,200,28]]},
+ sentarr:{v:'e',AL:[34,30],A:AUP,G:[[0,90,0],[0,90,0]],hl:'aAt',ar:[[110,-10,130,-20,150,-10]]},
+ sentgiro:{v:'f',A:[[150,175],[205,245]],G:[[85,90,0],[95,90,180]],hl:'t',ar:[[110,30,150,10,196,30]]},
+ sentlat:{v:'f',t:256,hd:252,A:[[300,200],[96,92]],G:[[85,90,0],[95,90,180]],hl:'at',ar:[[190,40,160,10,124,22]]},
+ sentcuello:{v:'f',hd:246,A:[[90,92],[90,88]],G:[[85,90,0],[95,90,180]],hl:'c',ar:[[160,12,134,2,116,22]]},
+ sentomb:{v:'f',A:[[88,92],[92,88]],G:[[85,90,0],[95,90,180]],hl:'aA',ar:[[198,50,212,70,196,88],[102,50,88,70,104,88]]}
+});
+Object.assign(POSES,{
+ pieflex:{G:[[0,0,300],[0,0,300]],A:[[6,4],[8,6]],hl:'gG',ar:[[262,56,278,70,262,84]]}
+});
+/* ===== Ejercicios: n nombre, p postura base, b respiración (46 = inspira 4 s/espira 6 s; 44 = 4/4), l=1 si se hace por ambos lados, z zonas, i instrucción ===== */
+Object.assign(EJ,{
+ respabd:{n:'Respiración abdominal',p:'resp',b:'46',z:['respiración','cuerpo'],i:'Boca arriba, pon una mano sobre el vientre. Inspira por la nariz y nota cómo la mano sube; espira despacio por la boca entreabierta y deja que baje sola. Los hombros y la mandíbula, sueltos.'},
+ escaner:{n:'Escáner corporal en reposo',p:'reposo',b:'46',z:['cuerpo','respiración'],i:'Boca arriba, brazos a los lados y palmas hacia arriba. Recorre con la atención pies, piernas, caderas, espalda, manos, cara, y suelta un poco cada zona al espirar. No hay que hacer nada más.'},
+ pecho2:{n:'Rodillas al pecho',p:'pecho2',b:'46',z:['espalda baja','cadera'],i:'Abraza las dos rodillas con las manos sobre las espinillas y acércalas al pecho sin tirar. Al espirar, deja que el peso de las piernas abra la zona lumbar. La cabeza descansa en la almohada.'},
+ pecho1:{n:'Una rodilla al pecho',p:'pecho1',b:'46',l:1,z:['espalda baja','cadera'],i:'Lleva una rodilla hacia el pecho abrazándola con las manos; la otra pierna descansa estirada sobre el colchón. Con cada espiración, acerca un poco más solo si va cómodo. Cambia de pierna en el siguiente tramo.'},
+ balanceo:{n:'Balanceo suave de rodillas',p:'pecho2',b:'44',z:['espalda baja','cuerpo'],i:'Con las rodillas abrazadas, balancéate muy despacio a un lado y a otro, como una cuna. El movimiento es pequeño y rítmico, un masaje para la espalda sobre el colchón. Para si notas pellizco.'},
+ bascula:{n:'Báscula de pelvis',p:'pies',b:'46',z:['espalda baja','cadera'],i:'Rodillas dobladas y pies apoyados. Al espirar, aplana la zona lumbar contra el colchón inclinando la pelvis; al inspirar, déjala volver a su curva natural. El movimiento es pequeño, sin empujar con las piernas.'},
+ puente:{n:'Puente de glúteos suave',p:'puente',b:'46',z:['espalda baja','cadera','piernas'],i:'Pies apoyados a la anchura de las caderas. Al espirar, eleva la pelvis unos centímetros, solo hasta donde notes los glúteos trabajar, y baja vértebra a vértebra. No arquees la zona lumbar.'},
+ torsion:{n:'Torsión tumbada',p:'torsion',b:'46',l:1,z:['espalda baja','cadera'],i:'Rodillas dobladas y brazos en cruz. Deja caer las dos rodillas hacia un lado mientras la mirada va al lado contrario. Si las rodillas no llegan al colchón, apóyalas en una almohada.'},
+ cruz:{n:'Brazos en cruz, pecho abierto',p:'cruz',b:'46',z:['hombros','pecho'],i:'Abre los brazos a los lados a la altura de los hombros, con las palmas hacia arriba. Deja que el peso de los brazos abra el pecho; no los fuerces hacia abajo. Respira hacia las costillas.'},
+ estirar:{n:'Estirarse largo',p:'estirar',b:'46',z:['cuerpo','hombros'],i:'Sube los brazos por encima de la cabeza y alarga las piernas, como si te estiraras al despertar. Mantén dos o tres respiraciones y suelta de golpe al espirar. Repite sin prisa.'},
+ nuca:{n:'Manos en la nuca, codos abiertos',p:'nuca',b:'46',z:['hombros','cuello','pecho'],i:'Entrelaza los dedos detrás de la cabeza y deja que los codos caigan hacia los lados, apoyados si hace falta en cojines. Siente cómo se abre el pecho. No tires de la nuca con las manos.'},
+ barbilla:{n:'Barbilla al pecho',p:'barbilla',b:'46',z:['cuello'],i:'Con la cabeza sobre la almohada, lleva la barbilla hacia el pecho con un movimiento muy pequeño, alargando la nuca. Mantén y suelta al espirar. Es un alargamiento, no un empujón.'},
+ giro:{n:'Giro suave de cabeza',p:'giro',b:'46',l:1,z:['cuello'],i:'Gira la cabeza despacio hacia un lado hasta donde llegue sin esfuerzo, con los hombros pesados en el colchón. Aguanta la espiración y vuelve al centro. Después, hacia el otro lado.'},
+ inclina:{n:'Oreja al hombro',p:'inclina',b:'46',l:1,z:['cuello','hombros'],i:'Acerca la oreja al hombro del mismo lado sin subirlo, a modo de balanceo muy lento. Notarás el estiramiento en el lateral del cuello. Si quieres más, no empujes con la mano: deja que el peso de la cabeza haga el resto.'},
+ isquios:{n:'Pierna estirada hacia el techo',p:'pierna',b:'46',l:1,z:['piernas','espalda baja'],i:'Boca arriba, sube una pierna hacia el techo sujetándola por detrás del muslo; la rodilla puede estar algo flexionada. Nota el estiramiento detrás del muslo. La otra pierna, doblada y con el pie apoyado.'},
+ tobillos:{n:'Círculos con el tobillo',p:'tobillo',b:'44',l:1,z:['pies','piernas'],i:'Sujeta o eleva una pierna y dibuja círculos lentos con el pie, cinco hacia un lado y cinco hacia el otro. Mueve solo el tobillo, que el muslo no se mueva. Se nota en pies y gemelos.'}
+});
+Object.assign(EJ,{
+ gemelo:{n:'Gemelo con toalla',p:'toalla',b:'46',l:1,z:['piernas','pies'],i:'Pasa una toalla por la planta del pie con la pierna elevada y tira suavemente de los extremos para llevar los dedos hacia ti. Nota el estiramiento en el gemelo. Mantén la rodilla casi estirada pero sin bloquearla.'},
+ pieflex:{n:'Pies: flexionar y estirar',p:'pieflex',b:'44',z:['pies','piernas'],i:'Con las piernas estiradas, lleva los dedos de los pies hacia ti y luego estíralos hacia delante, como pulsando un pedal. Hazlo lento, con cada respiración. Termina soltando los pies.'},
+ fig4:{n:'Figura 4 tumbada',p:'fig4',b:'46',l:1,z:['cadera','espalda baja'],i:'Con las rodillas dobladas, cruza un tobillo sobre la rodilla contraria, formando un cuatro. Si quieres más, lleva el muslo de abajo hacia el pecho. La cadera del lado cruzado se abre sin dolor.'},
+ mariposa:{n:'Mariposa tumbada',p:'mariposa',b:'46',z:['cadera','piernas'],i:'Junta las plantas de los pies y deja caer las rodillas hacia los lados; puedes apoyarlas en cojines. Las manos, sobre el vientre. Cada espiración suelta un poco más la parte interna de los muslos.'},
+ libro:{n:'Abrir el libro',p:'libro',b:'46',l:1,z:['espalda baja','hombros','pecho'],i:'De lado, con las rodillas dobladas y los brazos juntos al frente. Abre el brazo de arriba hacia atrás siguiéndolo con la mirada, como quien abre un libro, y vuelve. Mueve el pecho; las rodillas no se separan.'},
+ almeja:{n:'Almeja de lado',p:'almeja',b:'46',l:1,z:['cadera','piernas'],i:'De lado, con las rodillas dobladas y los pies juntos. Abre la rodilla de arriba sin que se mueva la pelvis y ciérrala despacio. Nota el trabajo suave en el lateral de la cadera.'},
+ fetal:{n:'Reposo de lado con almohada',p:'fetal',b:'46',l:1,z:['cuerpo','cadera'],i:'De lado, con una almohada entre las rodillas y otra bajo la cabeza. Recoge un poco las piernas y deja que el colchón sostenga todo el peso. Respira lento; es una postura de descanso, no de esfuerzo.'},
+ cuadri:{n:'Cuádriceps de lado',p:'cuadri',b:'46',l:1,z:['piernas','cadera'],i:'De lado, sujeta el tobillo de la pierna de arriba y acerca el talón hacia el glúteo sin arquear la zona lumbar. Nota la parte delantera del muslo. Si no llegas, usa una toalla alrededor del tobillo.'},
+ sent:{n:'En el borde: columna alta',p:'sent',b:'46',z:['espalda baja','cuerpo'],i:'Siéntate en el borde de la cama con los pies apoyados en el suelo y las manos sobre los muslos. Imagina un hilo que tira de la coronilla hacia el techo mientras los hombros bajan. Respira hacia las costillas.'},
+ sentflex:{n:'En el borde: colgar hacia delante',p:'sentflex',b:'46',z:['espalda baja','cuello'],i:'Desde el borde de la cama, inclina el tronco hacia delante despacio y deja caer los brazos y la cabeza, apoyando las manos en los muslos. Cuelga sin forzar y vuelve subiendo vértebra a vértebra.'},
+ sentarr:{n:'En el borde: brazos al techo',p:'sentarr',b:'46',z:['hombros','espalda baja'],i:'Sube los brazos por delante hasta el techo, palmas enfrentadas, sin encoger los hombros hacia las orejas. Alarga la espalda al inspirar; al espirar, baja los brazos con calma.'},
+ sentgiro:{n:'En el borde: giro suave',p:'sentgiro',b:'46',l:1,z:['espalda baja','hombros'],i:'Desde el borde, lleva una mano a la rodilla contraria y la otra detrás de ti, girando el tronco a poco a poco. Mira por encima del hombro. Gira solo hasta donde puedas respirar con tranquilidad.'},
+ sentlat:{n:'En el borde: inclinación lateral',p:'sentlat',b:'46',l:1,z:['espalda baja','hombros'],i:'Sube un brazo por encima de la cabeza y deja caer el tronco hacia el lado contrario, como una media luna. La otra mano se apoya en la cama. Respira hacia el costado que se abre.'},
+ sentcuello:{n:'En el borde: cuello lateral',p:'sentcuello',b:'46',l:1,z:['cuello','hombros'],i:'Con la espalda larga, inclina la oreja hacia el hombro y deja que el peso de la cabeza trabaje. El hombro contrario, relajado y hacia el suelo. Vuelve al centro despacio.'},
+ sentomb:{n:'En el borde: círculos de hombros',p:'sentomb',b:'44',z:['hombros','cuello'],i:'Sube los hombros hacia las orejas, llévalos hacia atrás y bájalos dibujando un círculo grande y lento. Después, al revés. Que la respiración marque el ritmo.'}
+});
+/* ===== Rutinas: p = [[ejercicio, segundos (por lado si tiene dos lados)]]; cada una suma 600 s ===== */
+RUTINAS.push(
+{id:'mesa',n:'Tras el trabajo en mesa',lema:'Deshacer las horas sentado',para:'Suelta la espalda baja, el cuello y los hombros después de muchas horas ante el ordenador, antes de que la tensión se meta en la cama contigo.',cuando:'Al llegar a casa o 1-2 horas antes de acostarte, tras un día sentado.',z:['espalda baja','cuello','hombros','cadera'],o:['soltar','dormir'],nivel:'Suave',p:[['respabd',50],['pecho2',60],['pecho1',50],['torsion',60],['cruz',70],['nuca',60],['barbilla',60],['escaner',80]]},
+{id:'piernas',n:'Piernas cansadas',lema:'Alivio tras el día de pie',para:'Estira la parte de atrás de las piernas, los gemelos y los pies cuando has caminado o estado de pie muchas horas y las piernas pesan.',cuando:'Después de un día de pie o de mucho caminar, ya tumbado en la cama.',z:['piernas','pies','cadera'],o:['soltar','dormir'],nivel:'Suave',p:[['respabd',50],['isquios',65],['gemelo',60],['tobillos',40],['pieflex',70],['mariposa',70],['escaner',80]]},
+{id:'lumbar',n:'Espalda baja, sin prisas',lema:'Mimo para la zona lumbar',para:'Moviliza y descarga la zona lumbar con balanceos y torsiones pequeñas. Pensada para días de espalda cargada, nunca para dolor agudo.',cuando:'Cuando la espalda baja está cargada o rígida al acabar el día.',z:['espalda baja','cadera'],o:['soltar','dormir'],nivel:'Suave',p:[['respabd',50],['bascula',70],['pecho2',70],['pecho1',55],['torsion',65],['balanceo',70],['puente',100]]},
+{id:'cuello',n:'Cuello y hombros',lema:'Bajar los hombros de las orejas',para:'Alivia la rigidez de cuello y trapecios con giros y estiramientos lentos apoyados en la almohada.',cuando:'Si notas los hombros subidos, dolor de cabeza por tensión o tras un día de estrés.',z:['cuello','hombros'],o:['soltar'],nivel:'Muy suave',p:[['respabd',50],['barbilla',60],['giro',50],['inclina',55],['nuca',70],['cruz',70],['estirar',60],['escaner',80]]},
+{id:'movil',n:'Tras el móvil',lema:'Contra el cuello de pantalla',para:'Contrarresta la postura encorvada de mirar el móvil en la cama: abre el pecho, suelta la nuca y devuelve la espalda a su sitio.',cuando:'Antes de dejar el móvil por la noche o tras un rato largo con la pantalla.',z:['cuello','hombros','espalda baja'],o:['soltar','dormir'],nivel:'Suave',p:[['respabd',50],['barbilla',60],['nuca',80],['cruz',80],['inclina',50],['libro',55],['escaner',120]]}
+);
+RUTINAS.push(
+{id:'manana',n:'Mañana rígida',lema:'Despertar el cuerpo sin prisa',para:'Entra en calor poco a poco al despertarte: estiramiento largo, movilidad de la espalda y primeras posturas desde el borde de la cama.',cuando:'Por la mañana, antes de poner los pies en el suelo, sobre todo si amaneces con el cuerpo tieso.',z:['espalda baja','cuerpo entero'],o:['despertar'],nivel:'Suave',p:[['estirar',70],['pieflex',60],['pecho2',60],['balanceo',50],['torsion',50],['sentarr',80],['sentflex',80],['sentlat',50]]},
+{id:'cadera',n:'Cadera abierta',lema:'Soltar las caderas',para:'Abre las caderas y la parte interna de los muslos con posturas pasivas en las que el peso hace el trabajo.',cuando:'Tras estar muchas horas sentado, o si notas las caderas cargadas por la noche.',z:['cadera','espalda baja','piernas'],o:['soltar','dormir'],nivel:'Suave',p:[['respabd',40],['mariposa',70],['fig4',65],['almeja',50],['pecho1',45],['pecho2',70],['escaner',100]]},
+{id:'pies',n:'Pies y gemelos',lema:'Mimar lo que te lleva todo el día',para:'Atiende pies y gemelos con círculos de tobillo y estiramientos con toalla: útil si pasas el día calzado o de pie.',cuando:'Tras un día de zapatos, de pie o con mucho paseo.',z:['pies','piernas'],o:['soltar','dormir'],nivel:'Suave',p:[['respabd',40],['pieflex',80],['tobillos',60],['gemelo',80],['mariposa',80],['escaner',120]]},
+{id:'total',n:'Relajación total',lema:'Soltar el cuerpo entero',para:'Una secuencia lenta, casi sin movimiento, que combina respiración y posturas pasivas para llegar a la almohada con el cuerpo pesado.',cuando:'Las noches en que necesitas bajar revoluciones del todo.',z:['cuerpo entero'],o:['dormir','soltar'],nivel:'Muy suave',p:[['respabd',70],['mariposa',90],['pecho2',70],['cruz',80],['balanceo',60],['fetal',60],['escaner',110]]},
+{id:'minima',n:'Versión mínima',lema:'Cuando casi no tienes ganas',para:'La versión corta en posturas: solo siete, las esenciales, para los días de poca energía. Diez minutos que cuentan igual.',cuando:'Si vas cansado, con pocas ganas o quieres una rutina sin pensar.',z:['cuerpo entero','espalda baja'],o:['dormir','suave'],nivel:'Muy suave',p:[['respabd',90],['pecho2',90],['torsion',70],['cruz',90],['estirar',90],['escaner',100]]}
+);
+RUTINAS.push(
+{id:'calor',n:'Noches de calor',lema:'Estirar sin acalorarte',para:'Posturas abiertas y de baja intensidad que no suben la temperatura del cuerpo. Se hacen encima del cubrecama, sin sábana.',cuando:'En verano o noches calurosas; con la ventana abierta o el ventilador, ropa ligera y los pies fuera.',z:['cuerpo entero','cuello','pies'],o:['dormir','suave'],nivel:'Muy suave',nota:'Con calor, mejor un dormitorio fresco (en torno a 18-19 °C si puedes) y un vaso de agua cerca. Sin sábana ni manta encima mientras estiras.',p:[['respabd',60],['cruz',70],['mariposa',80],['pieflex',60],['estirar',60],['nuca',70],['inclina',45],['escaner',110]]},
+{id:'mayores',n:'Muy suave, para mayores',lema:'Movimiento amable y seguro',para:'Rango pequeño, ritmo lento y apoyo en la cama: respiración, tobillos, rodillas y hombros desde una postura estable.',cuando:'Si tienes poca movilidad, te cuesta levantarte del suelo o prefieres ir despacio. Apóyate en almohadas.',z:['cuerpo entero','piernas','hombros'],o:['suave','dormir'],nivel:'Muy suave',nota:'Para sentarte en el borde, ten un punto de apoyo cerca y los pies bien firmes en el suelo. Si te mareas al incorporarte, quédate tumbado y repite solo la respiración.',p:[['respabd',60],['pieflex',70],['tobillos',45],['pecho1',55],['sent',70],['sentomb',90],['escaner',110]]},
+{id:'lado',n:'De lado, para desconectar',lema:'La rutina más tranquila de todas',para:'Posturas de lado con almohadas, pensadas para quedarte ya en la postura en que duermes. Movimientos mínimos y mucha respiración.',cuando:'Justo antes de apagar la luz, si duermes de lado o si te cuesta arrancar.',z:['cadera','espalda baja','cuerpo entero'],o:['dormir','suave'],nivel:'Muy suave',p:[['respabd',80],['libro',70],['almeja',60],['fetal',70],['escaner',120]]},
+{id:'borde',n:'Desde el borde de la cama',lema:'Sin tumbarte',para:'Seis posturas que se hacen sentado en el borde de la cama, con los pies en el suelo. Ideal cuando no te apetece tumbarte todavía.',cuando:'Al llegar de la calle, tras la cena o cuando prefieres no estar tumbado. Con calzado o descalzo, pero firme.',z:['espalda baja','hombros','cuello'],o:['soltar','despertar'],nivel:'Suave',p:[['sent',80],['sentarr',70],['sentlat',55],['sentgiro',60],['sentflex',80],['sentcuello',45],['sentomb',50]]}
+);
+
+</script>
+<script>
+/* ===== Núcleo: almacenamiento, utilidades, temporizador, avisos, pestañas ===== */
+const PRE='dormir-b2-',MEM={};
+const VEL=(()=>{try{const v=parseFloat(new URLSearchParams(location.search).get('velocidad'));return v>0?v:1}catch(e){return 1}})();
+function sget(k,d){if(k in MEM)return MEM[k];try{const v=localStorage.getItem(PRE+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sset(k,v){MEM[k]=v;try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch(e){}}
+function sdel(){Object.keys(MEM).forEach(k=>delete MEM[k]);try{Object.keys(localStorage).filter(k=>k.indexOf(PRE)===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const hoyISO=(o)=>{const d=new Date();if(o)d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* Sonido suave opcional (WebAudio) y vibración corta */
+let AC=null;
+function pitido(){if(!sget('sonido',false))return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime;[[523.25,0],[659.25,.22]].forEach(n=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.12,t+n[1]+.05);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+.9);o.connect(g);g.connect(AC.destination);o.start(t+n[1]);o.stop(t+n[1]+1)})}catch(e){}}
+function vibra(ms){if(!sget('vibra',false))return;try{navigator.vibrate&&navigator.vibrate(ms||80)}catch(e){}}
+const chkAjustes=()=>'<label class="check"><input type="checkbox" data-aj="sonido" '+(sget('sonido',false)?'checked':'')+'> Aviso sonoro suave al cambiar de postura</label><label class="check"><input type="checkbox" data-aj="vibra" '+(sget('vibra',false)?'checked':'')+'> Vibración corta (si tu móvil la permite)</label>';
+/* Temporizador por pasos que avanza solo. durs en segundos; ?velocidad=N acelera el reloj */
+function Temp(durs,cb){let i=0,acc=0,last=0,tm=null,fin=false,run=false;
+ const T={get i(){return i},get run(){return run},get fin(){return fin},
+  start(){if(fin)return;run=true;last=performance.now();clearInterval(tm);tm=setInterval(tick,100);tick()},
+  pause(){run=false;clearInterval(tm)},
+  go(j){if(fin)return;j=Math.max(0,Math.min(durs.length-1,j));acc=0;i=j;last=performance.now();cb.paso(i);cb.tick(i,durs[i],0)},
+  skip(){if(fin)return;if(i+1>=durs.length){acc=0;i=durs.length;fin=true;T.pause();cb.fin()}else T.go(i+1)},
+  stop(){run=false;clearInterval(tm)}};
+ function tick(){if(!run)return;const n=performance.now();acc+=(n-last)/1000*VEL;last=n;
+  while(acc>=durs[i]){acc-=durs[i];i++;if(i>=durs.length){fin=true;T.pause();cb.fin();return}cb.paso(i)}
+  cb.tick(i,durs[i]-acc,acc/durs[i])}
+ return T}
+/* Delegación de acciones */
+const ACT={};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act]){e.preventDefault();ACT[b.dataset.act](b.dataset,b)}});
+document.addEventListener('change',e=>{const a=e.target.dataset&&e.target.dataset.aj;if(a){sset(a,e.target.checked);document.querySelectorAll('[data-aj="'+a+'"]').forEach(x=>x.checked=e.target.checked);if(e.target.checked){a==='sonido'?pitido():vibra(80)}}});
+function irTab(n){document.querySelectorAll('[data-nav]').forEach(b=>{const on=b.dataset.nav===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});document.querySelectorAll('section.panel').forEach(s=>s.classList.toggle('on',s.id==='p-'+n));sset('tab',n);if(n==='progreso'&&window.proRender)proRender()}
+document.querySelectorAll('[data-nav]').forEach(b=>{b.addEventListener('click',()=>irTab(b.dataset.nav));b.addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('[data-nav]')],i=bs.indexOf(b);let j=-1;if(e.key==='ArrowRight')j=(i+1)%bs.length;if(e.key==='ArrowLeft')j=(i+bs.length-1)%bs.length;if(j>=0){e.preventDefault();bs[j].focus();bs[j].click()}})});
+function aviso(msg){let t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+/* ===== Figura humana articulada en SVG (vistas: l lateral en cama, e sentada lateral, t cenital, f frontal sentada) ===== */
+const RAD=Math.PI/180,SKIN='#E3B98A',AMB='#C98B4A',f1=n=>Math.round(n*10)/10;
+function pt(p,a,l){return[p[0]+l*Math.cos(a*RAD),p[1]+l*Math.sin(a*RAD)]}
+function pth(pts,w,c){return '<path d="M'+pts.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'}
+/* una extremidad: raíz, ángulos absolutos, longitudes, grosores; devuelve [contorno, relleno, puntaFinal] */
+function limb(root,ang,len,wid,col,hl,hand){const p=[root];for(let i=0;i<ang.length;i++)p.push(pt(p[i],ang[i],len[i]));
+ let out='',fill='';const c=hl?AMB:col;
+ for(let i=0;i<ang.length;i++){out+=pth([p[i],p[i+1]],wid[i]+3.5,'#FBF6EC');fill+=pth([p[i],p[i+1]],wid[i],i===ang.length-1&&!hand?(hl?AMB:'#3B4A6B'):c)}
+ if(hand){fill+='<circle cx="'+f1(p[ang.length][0])+'" cy="'+f1(p[ang.length][1])+'" r="5.2" fill="'+(hl?AMB:SKIN)+'"/>'}
+ return[out,fill,p[ang.length]]}
+const SCENE={
+ l:'<rect x="6" y="97" width="288" height="26" rx="8" fill="#E8DCC2"/><rect x="6" y="97" width="288" height="7" rx="3" fill="#F1E7D3"/><rect x="14" y="123" width="272" height="10" rx="3" fill="#C9B995"/><rect x="40" y="86" width="72" height="17" rx="8" fill="#FFF9EE" stroke="#D9CBAA"/>',
+ e:'<rect x="0" y="148" width="300" height="12" fill="#EFE3C8"/><rect x="4" y="90" width="196" height="24" rx="8" fill="#E8DCC2"/><rect x="4" y="90" width="196" height="7" rx="3" fill="#F1E7D3"/><rect x="10" y="114" width="184" height="10" rx="3" fill="#C9B995"/><rect x="16" y="124" width="8" height="24" fill="#C9B995"/><rect x="180" y="124" width="8" height="24" fill="#C9B995"/>',
+ t:'<rect x="4" y="4" width="292" height="152" rx="14" fill="#F1E7D3" stroke="#E8DCC2" stroke-width="2"/><rect x="58" y="38" width="76" height="84" rx="16" fill="#FFF9EE" stroke="#D9CBAA"/>',
+ f:'<rect x="0" y="152" width="300" height="8" fill="#EFE3C8"/><rect x="36" y="102" width="228" height="26" rx="8" fill="#E8DCC2"/><rect x="36" y="102" width="228" height="7" rx="3" fill="#F1E7D3"/><rect x="42" y="128" width="216" height="10" rx="3" fill="#C9B995"/><rect x="50" y="138" width="8" height="14" fill="#C9B995"/><rect x="242" y="138" width="8" height="14" fill="#C9B995"/>'};
+const DEF={l:{h:[165,86],t:180,L:60,hd:180,LG:[54,50,17],TW:26,AL:[34,30]},e:{h:[150,78],t:270,L:62,hd:270,LG:[52,50,17],TW:26,AL:[34,30]},t:{h:[175,80],t:180,L:60,hd:180,LG:[54,50,17],TW:30,AL:[30,26]},f:{h:[150,98],t:270,L:52,hd:270,LG:[14,40,14],TW:34,AL:[34,30]}};
+function hlOn(hl,k,lado){if(!hl)return false;if(lado==='d')k=k===k.toLowerCase()?k.toUpperCase():k.toLowerCase();return hl.indexOf(k)>=0}
+/* p: tabla de ángulos de la postura; lado: 'i' | 'd' | '' (cambia qué extremidad se resalta) */
+function figura(p,lado){const v=p.v||'l',D=DEF[v],h=p.h||D.h,t=p.t!=null?p.t:D.t,L=p.L||D.L,hd=p.hd!=null?p.hd:D.hd,LG=p.LG||D.LG,TW=D.TW;
+ const A=p.A||[[0,0],[0,0]],G=p.G||[[0,0,285],[0,0,285]],hl=p.hl||'';
+ const S=pt(h,t,L);
+ const off=(o,s,m)=>v==='t'?pt(o,t+90*s,m):v==='f'?[o[0]+s*m,o[1]]:v==='e'?[o[0],o[1]]:[o[0],o[1]];
+ /* s=-1 cercana (abajo en cenital, derecha en frontal), s=+1 lejana */
+ const rs=v==='t'?15:17,rh=v==='t'?8:12,ro=v==='l'||v==='e'?0:1;
+ const sc=v==='e'||v==='f';let s='<svg class="fig" viewBox="0 '+(v==='l'?'0 300 140':'0 300 160')+'" role="img" aria-hidden="true">'+(sc?'<g transform="translate(37.5 40) scale(.75)">':'')+SCENE[v];
+ if(p.pr)p.pr.forEach(q=>{if(q[0]==='p')s+='<rect x="'+q[1]+'" y="'+q[2]+'" width="'+q[3]+'" height="'+q[4]+'" rx="'+Math.min(q[3],q[4])/2.5+'" fill="#FFF9EE" stroke="#D9CBAA" stroke-width="1.5"/>';else if(q[0]==='w')s+='<path d="M'+q[1]+' '+q[2]+'L'+q[3]+' '+q[4]+'" stroke="#C98B4A" stroke-width="4" stroke-linecap="round" opacity=".85"/>'});
+ const mkA=(k,s_)=>{const root=ro?off(pt(h,t,L-3),s_,rs):pt(h,t,L-4);return limb(root,A[k],(p.AL||D.AL),[10,8],k?'#A9B8D4':'#6F82A8',hlOn(hl,k?'A':'a',lado),1)};
+ const mkG=(k,s_)=>{const root=ro?off(h,s_,rh):[h[0],h[1]+2];const g=G[k];return limb(root,g,LG,[16,12,9],k?'#6F82A8':'#4A5D82',hlOn(hl,k?'G':'g',lado),0)};
+ const sN=v==='f'?1:-1,sF=-sN;
+ const la=mkA(1,sF),lg1=mkG(1,sF),lg0=mkG(0,sN),la0=mkA(0,sN);
+ const tc=hlOn(hl,'t',lado)?AMB:'#4A5D82';
+ const hc=pt(S,hd,v==='t'?20:22),r=v==='t'||v==='f'?12:11;
+ s+=lg1[0]+lg1[1]+la[0]+la[1];
+ s+=pth([h,S],TW+3.5,'#FBF6EC')+pth([h,S],TW,tc);
+ s+=lg0[0]+lg0[1];
+ s+=pth([S,pt(S,hd,12)],9,hlOn(hl,'c',lado)?AMB:SKIN);
+ s+='<circle cx="'+f1(hc[0])+'" cy="'+f1(hc[1])+'" r="'+r+'" fill="'+(hlOn(hl,'c',lado)?AMB:SKIN)+'" stroke="#FBF6EC" stroke-width="1.5"/>';
+ if(v==='t'&&p.nz!=null){const a=pt(hc,p.nz,r+5),b=pt(hc,p.nz+28,r-3),c2=pt(hc,p.nz-28,r-3);s+='<path d="M'+f1(a[0])+' '+f1(a[1])+'L'+f1(b[0])+' '+f1(b[1])+'L'+f1(c2[0])+' '+f1(c2[1])+'Z" fill="#26324B"/>'}
+ if(v==='l'||v==='e'){s+='<circle cx="'+f1(hc[0]+(v==='l'?-3:3))+'" cy="'+f1(hc[1]-1)+'" r="1.6" fill="#26324B"/>'}
+ s+=la0[0]+la0[1];
+ (p.ar||[]).forEach(a=>{const e=a.slice(-2),c=[a[2],a[3]],ang=Math.atan2(e[1]-c[1],e[0]-c[0]),q=(d)=>[e[0]+9*Math.cos(ang+d),e[1]+9*Math.sin(ang+d)];s+='<path d="M'+a[0]+' '+a[1]+'Q'+a[2]+' '+a[3]+' '+a[4]+' '+a[5]+'" stroke="'+AMB+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 0"/><path d="M'+f1(q(2.6)[0])+' '+f1(q(2.6)[1])+'L'+a[4]+' '+a[5]+'L'+f1(q(-2.6)[0])+' '+f1(q(-2.6)[1])+'" stroke="'+AMB+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'});
+  s+=(sc?'</g>':'');
+ if(lado)s+='<text x="'+(lado==='i'?'14':'286')+'" y="20" text-anchor="'+(lado==='i'?'start':'end')+'" font-size="13" font-weight="700" fill="#8A5217" font-family="system-ui">'+(lado==='i'?'IZQ.':'DER.')+'</text>';
+ return s+'</svg>'}
+
+/* ===== Datos derivados, estado y biblioteca ===== */
+const LADOS={i:'lado izquierdo',d:'lado derecho'};
+const BR={'46':[4,6],'44':[4,4]};
+const BRTXT={'46':'Inspira 4 s · espira 6 s','44':'Inspira 4 s · espira 4 s'};
+const ZONAS=['espalda baja','cuello','hombros','cadera','piernas','pies','cuerpo entero'];
+const OBJ=[['dormir','Para dormir'],['soltar','Soltar tensión'],['despertar','Despertar'],['suave','Muy suave']];
+RUTINAS.forEach(r=>{r.pasos=[];r.p.forEach(x=>{const e=EJ[x[0]];if(e.l){['i','d'].forEach(l=>r.pasos.push({e:e,id:x[0],s:x[1],lado:l}))}else r.pasos.push({e:e,id:x[0],s:x[1],lado:''})});r.total=r.pasos.reduce((a,p)=>a+p.s,0)});
+window.DORMIR_META={id:'b2',counts:{rutinas:RUTINAS.length,posturas:RUTINAS.reduce((a,r)=>a+r.pasos.length,0),posesBase:Object.keys(POSES).length,ejercicios:Object.keys(EJ).length}};
+const RUT=id=>RUTINAS.find(r=>r.id===id)||RUTINAS[0];
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let FIL={q:'',z:'',o:'',fav:false};
+const favs=()=>sget('fav',[]),hist=()=>sget('hist',[]);
+const veces=id=>hist().filter(h=>h.r===id).length;
+function rachaCalc(){const ds=new Set(hist().map(h=>h.d));let o=ds.has(hoyISO())?0:-1,n=0;while(ds.has(hoyISO(o))){n++;o--}
+ const arr=[...ds].sort();let best=0,cur=0,prev=null;arr.forEach(d=>{if(prev){const a=new Date(prev+'T12:00'),b=new Date(d+'T12:00');cur=Math.round((b-a)/864e5)===1?cur+1:1}else cur=1;prev=d;best=Math.max(best,cur)});return{n:n,best:best}}
+function cabecera(){const d=new Set(hist().map(h=>h.r)).size,r=rachaCalc().n;$('#progfill').style.width=(d/RUTINAS.length*100)+'%';$('#progbar').setAttribute('aria-valuenow',d);$('#progtxt').textContent=d+' de '+RUTINAS.length+' rutinas probadas';$('#racha').textContent='Racha: '+r+(r===1?' día':' días')}
+function coincide(r){if(FIL.fav&&favs().indexOf(r.id)<0)return false;if(FIL.z&&r.z.indexOf(FIL.z)<0)return false;if(FIL.o&&r.o.indexOf(FIL.o)<0)return false;
+ if(FIL.q){const t=norm([r.n,r.lema,r.para,r.cuando,r.z.join(' '),r.o.map(k=>OBJ.find(x=>x[0]===k)[1]).join(' '),r.pasos.map(p=>p.e.n).join(' '),r.nivel].join(' '));return norm(FIL.q).split(/\s+/).every(w=>t.indexOf(w)>=0)}return true}
+function tarjeta(r){const f=favs().indexOf(r.id)>=0,v=veces(r.id),th=r.pasos[Math.min(1,r.pasos.length-1)];
+ return '<article class="card rcard"><div class="thumb">'+figura(POSES[th.e.p],'')+'</div><div class="rinfo"><h3>'+esc(r.n)+'</h3><p class="muted">'+esc(r.lema)+'</p><p class="tags"><span class="tag">10 min</span><span class="tag">'+r.pasos.length+' posturas</span><span class="tag">'+esc(r.nivel)+'</span>'+(v?'<span class="tag ok">Hecha '+v+(v===1?' vez':' veces')+'</span>':'')+'</p><p class="tags">'+r.z.map(z=>'<span class="zt">'+esc(z)+'</span>').join('')+'</p><div class="row"><button class="btn pri" type="button" data-act="ver" data-id="'+r.id+'">Ver y empezar</button><button class="btn" type="button" data-act="fav" data-id="'+r.id+'" aria-pressed="'+f+'" aria-label="'+(f?'Quitar de favoritas: ':'Guardar como favorita: ')+esc(r.n)+'">'+(f?'★ Favorita':'☆ Favorita')+'</button></div></div></article>'}
+function bibRender(){const lst=RUTINAS.filter(coincide);
+ const chip=(k,v,l,on)=>'<button type="button" class="chip" data-act="chip" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(l)+'</button>';
+ $('#bibBody').innerHTML='<div class="card"><label for="busca">Buscar rutina</label><input type="text" id="busca" placeholder="Ej.: espalda, calor, móvil, mayores…" value="'+esc(FIL.q)+'" autocomplete="off"><p class="muted fl">Zona</p><div class="chips">'+chip('z','','Todas',!FIL.z)+ZONAS.map(z=>chip('z',z,z,FIL.z===z)).join('')+'</div><p class="muted fl">Objetivo</p><div class="chips">'+chip('o','','Todos',!FIL.o)+OBJ.map(o=>chip('o',o[0],o[1],FIL.o===o[0])).join('')+chip('fav','1','★ Solo favoritas',FIL.fav)+'</div><p class="muted" id="bibN" role="status" aria-live="polite"></p></div><div id="bibLista"></div>';
+ const bs=$('#busca');bs.addEventListener('input',()=>{FIL.q=bs.value;bibLista()});bibLista()}
+function bibLista(){const lst=RUTINAS.filter(coincide);$('#bibN').textContent=lst.length+' de '+RUTINAS.length+' rutinas';
+ $('#bibLista').innerHTML=lst.length?lst.map(tarjeta).join(''):'<div class="card arena"><p>No hay rutinas con esos filtros. Prueba con otra zona o quita la búsqueda.</p><button class="btn pri" type="button" data-act="limpiar">Quitar filtros</button></div>'}
+ACT.chip=d=>{if(d.k==='fav')FIL.fav=!FIL.fav;else FIL[d.k]=d.v;bibRender()};
+ACT.limpiar=()=>{FIL={q:'',z:'',o:'',fav:false};bibRender()};
+ACT.fav=d=>{let f=favs().slice();const i=f.indexOf(d.id);i>=0?f.splice(i,1):f.push(d.id);sset('fav',f);aviso(i>=0?'Quitada de favoritas':'Guardada en favoritas');if($('#p-biblio').classList.contains('on')){const y=window.scrollY,q=document.activeElement&&document.activeElement.dataset;bibLista();const b=document.querySelector('[data-act=fav][data-id='+d.id+']');b&&b.focus({preventScroll:true})}else rutRender()};
+ACT.ver=d=>{pararReproductor();sset('sel',d.id);rutRender();irTab('rutina');window.scrollTo(0,0)};
+
+/* ===== Detalle de rutina y reproductor guiado ===== */
+let PL=null,WL=null;
+function wakeOn(){try{if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(l=>{WL=l}).catch(()=>{})}}catch(e){}}
+function wakeOff(){try{if(WL&&WL.release)WL.release()}catch(e){}WL=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PL&&PL.T.run)wakeOn()});
+function ladoTag(p){return p.lado?'<span class="tag lado">'+(p.lado==='i'?'Lado izquierdo':'Lado derecho')+'</span>':''}
+function pasoHTML(p,n,print){return '<li class="item post"><div class="pf">'+figura(POSES[p.e.p],p.lado)+'</div><div class="pt"><h4>'+n+'. '+esc(p.e.n)+' '+ladoTag(p)+'</h4><p class="muted"><b>'+p.s+' s</b> · '+BRTXT[p.e.b]+'</p><p>'+esc(p.e.i)+'</p></div></li>'}
+function rutRender(){const r=RUT(sget('sel',RUTINAS[0].id)),f=favs().indexOf(r.id)>=0,v=veces(r.id);
+ $('#rutBody').innerHTML='<div id="rutDet"><div class="card"><p class="muted">'+esc(r.nivel)+' · 10 min · '+r.pasos.length+' posturas</p><h2>'+esc(r.n)+'</h2><p><b>'+esc(r.lema)+'.</b> '+esc(r.para)+'</p><p><b>Cuándo usarla:</b> '+esc(r.cuando)+'</p>'+(r.nota?'<p class="muted">'+esc(r.nota)+'</p>':'')+'<p class="tags">'+r.z.map(z=>'<span class="zt">'+esc(z)+'</span>').join('')+(v?'<span class="tag ok">Hecha '+v+(v===1?' vez':' veces')+'</span>':'')+'</p><p class="aviso"><b>Sin dolor, nunca fuerces.</b> Muévete despacio; si algo pincha o duele, suaviza la postura o sáltala.</p>'+chkAjustes()+'<div class="row"><button class="btn pri" type="button" data-act="empezar">▶ Empezar (10 min)</button><button class="btn" type="button" data-act="fav" data-id="'+r.id+'" aria-pressed="'+f+'">'+(f?'★ Favorita':'☆ Favorita')+'</button><button class="btn" type="button" data-act="imprimir" data-id="'+r.id+'">Imprimir rutina</button></div></div><div class="card"><h3>Las '+r.pasos.length+' posturas</h3><ol class="posts">'+r.pasos.map((p,i)=>pasoHTML(p,i+1)).join('')+'</ol></div><div class="row"><button class="btn" type="button" data-act="volverBib">← Biblioteca</button></div></div><div id="playBox"></div>'}
+ACT.volverBib=()=>{irTab('biblio');window.scrollTo(0,0)};
+function pararReproductor(){if(PL){PL.T.stop();PL=null}wakeOff();const pb=$('#playBox'),dt=$('#rutDet');if(pb)pb.innerHTML='';if(dt)dt.style.display=''}
+ACT.empezar=()=>{const r=RUT(sget('sel')),C=553;pararReproductor();$('#rutDet').style.display='none';
+ $('#playBox').innerHTML='<div class="card player"><p class="muted"><b>'+esc(r.n)+'</b> · <span id="plPos"></span></p><div class="pfig" id="plFig"></div><h2 id="plNom"></h2><p id="plLado"></p><div class="plrow"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="plAnillo" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="cen"><b id="plT" aria-hidden="true">00:00</b><span>esta postura</span></div></div><div class="br"><div class="brc" id="brC"><b id="brN">4</b></div><p class="brt" id="brT">Inspira</p><p class="muted" id="brS"></p></div></div><p id="plIns" class="pins"></p><p class="aviso"><b>Sin dolor, nunca fuerces.</b></p><p class="big2" id="plTot" aria-hidden="true"></p><div class="segs" id="plSegs" aria-hidden="true">'+r.pasos.map((p,i)=>'<i style="flex:'+p.s+'"></i>').join('')+'</div><div class="row ctl"><button class="btn" type="button" data-act="plVolver" aria-label="Volver a la postura anterior">⏮ Volver</button><button class="btn pri" type="button" data-act="plPausa" id="plPausa" aria-label="Pausar">⏸ Pausa</button><button class="btn" type="button" data-act="plSaltar" aria-label="Saltar a la postura siguiente">Saltar ⏭</button><button class="btn mal" type="button" data-act="plSalir">Salir</button></div><p class="sr" id="plLive" aria-live="polite"></p></div>';
+ const durs=r.pasos.map(p=>p.s),n=r.pasos.length;
+ const setPaso=i=>{const p=r.pasos[i];$('#plPos').textContent='Postura '+(i+1)+' de '+n;$('#plFig').innerHTML=figura(POSES[p.e.p],p.lado);$('#plNom').textContent=p.e.n;$('#plLado').innerHTML=ladoTag(p);$('#plIns').textContent=p.e.i;$('#brS').textContent=BRTXT[p.e.b];PL.pat=BR[p.e.b];PL.ph=null;
+  const c=$('#brC');c.style.transition='none';c.style.transform='scale(.55)';void c.offsetWidth;
+  document.querySelectorAll('#plSegs i').forEach((s,k)=>{s.className=k<i?'d':k===i?'a':''});$('#plLive').textContent='Postura '+(i+1)+' de '+n+': '+p.e.n+(p.lado?', '+LADOS[p.lado]:'')+'. '+p.s+' segundos.'};
+ PL={r:r,T:null,pat:[4,6],ph:null};
+ PL.T=Temp(durs,{paso(i){setPaso(i);pitido();vibra(80)},tick(i,rest,fr){$('#plAnillo').style.strokeDashoffset=C*fr;$('#plT').textContent=mmss(rest);let q=rest;for(let k=i+1;k<n;k++)q+=durs[k];$('#plTot').textContent='Quedan '+mmss(q)+' en total';respira(durs[i]*fr)},fin(){terminar(r)}});
+ setPaso(0);PL.T.start();wakeOn();window.scrollTo(0,0);$('#plPausa').focus({preventScroll:true})};
+function respira(t){if(!PL)return;const a=PL.pat[0],cyc=a+PL.pat[1],m=t%cyc,ins=m<a,rem=ins?a-m:cyc-m,ph=ins?'in':'out',c=$('#brC');
+ if(PL.ph!==ph){PL.ph=ph;c.style.transition='transform '+(rem/VEL)+'s '+(ins?'ease-out':'ease-in-out');c.style.transform='scale('+(ins?1:.55)+')';$('#brT').textContent=ins?'Inspira':'Espira'}
+ $('#brN').textContent=Math.max(1,Math.ceil(rem-1e-6))}
+ACT.plPausa=(d,b)=>{if(!PL)return;const c=$('#brC');if(PL.T.run){PL.T.pause();wakeOff();const m=getComputedStyle(c).transform;c.style.transition='none';c.style.transform=m;b.textContent='▶ Continuar';b.setAttribute('aria-label','Continuar');$('#plLive').textContent='En pausa'}else{PL.ph=null;PL.T.start();wakeOn();b.textContent='⏸ Pausa';b.setAttribute('aria-label','Pausar');$('#plLive').textContent='Continuamos'}};
+ACT.plSaltar=()=>{if(PL)PL.T.skip()};
+ACT.plVolver=()=>{if(PL)PL.T.go(PL.T.i-1)};
+ACT.plSalir=()=>{pararReproductor();rutRender()};
+function terminar(r){wakeOff();PL=null;pitido();vibra([120,80,200]);const h=hist().slice();h.push({d:hoyISO(),r:r.id,t:Date.now()});sset('hist',h);cabecera();const rc=rachaCalc();
+ $('#playBox').innerHTML='<div class="card hecho"><svg class="chk" viewBox="0 0 80 80" role="img" aria-label="Completada"><circle cx="40" cy="40" r="36"/><path d="M23 42l12 12 23-26"/></svg><h2>Terminada</h2><p>Has completado «'+esc(r.n)+'»: 10 minutos y '+r.pasos.length+' posturas.</p><p><span class="tag ok">✓ Marcada como completada</span></p><p>Racha: <b>'+rc.n+(rc.n===1?' día':' días')+'</b> · Rutinas completadas en total: <b>'+hist().length+'</b></p><p class="muted">Apaga la luz, deja el móvil lejos y deja que la respiración lenta te lleve.</p><div class="row"><button class="btn pri" type="button" data-act="repetir">Repetir</button><button class="btn" type="button" data-act="otra">Otra rutina</button><button class="btn" type="button" data-act="verProg">Mi progreso</button></div></div>';window.scrollTo(0,0)}
+ACT.repetir=()=>{pararReproductor();rutRender();ACT.empezar()};
+ACT.otra=()=>{pararReproductor();rutRender();irTab('biblio');bibRender();window.scrollTo(0,0)};
+ACT.verProg=()=>{pararReproductor();rutRender();irTab('progreso');window.scrollTo(0,0)};
+
+/* ===== Mi progreso, impresión e inicio ===== */
+function proRender(){const h=hist(),rc=rachaCalc(),ds=new Set(h.map(x=>x.d)),dist=new Set(h.map(x=>x.r)).size;
+ let cal='';for(let k=27;k>=0;k--){const d=hoyISO(-k),on=ds.has(d);cal+='<div class="dia'+(on?' hecho':'')+(k===0?' hoy':'')+'" title="'+d+(on?': rutina hecha':'')+'"><span class="sr">'+d+(on?': hecha':': sin rutina')+'</span>'+(on?'✓':'')+'</div>'}
+ $('#proBody').innerHTML='<div class="card"><h2>Tu constancia</h2><div class="stats"><div><b>'+rc.n+'</b><span>Racha actual (días)</span></div><div><b>'+rc.best+'</b><span>Mejor racha</span></div><div><b>'+h.length+'</b><span>Rutinas completadas</span></div><div><b>'+dist+'/'+RUTINAS.length+'</b><span>Rutinas distintas</span></div></div><p class="muted">Una rutina cuenta como completada solo cuando llegas al final de las posturas. La racha son días seguidos con al menos una.</p><div class="cal" role="img" aria-label="Últimos 28 días">'+cal+'</div><p class="muted">Últimos 28 días (hoy, a la derecha).</p></div><div class="card"><h3>Por rutina</h3><ul class="lista">'+RUTINAS.map(r=>{const v=veces(r.id);return '<li><span>'+(v?'<span class="tag ok">✓</span> ':'')+esc(r.n)+'</span><b>'+v+'</b></li>'}).join('')+'</ul></div><div class="card"><h3>Ajustes</h3>'+chkAjustes()+'<div class="row"><button class="btn" type="button" data-act="impTodas">Imprimir las 14 rutinas</button></div></div><div class="card arena"><div class="row"><button class="btn mal" type="button" data-act="borrar" id="btnBorrar">Borrar mi progreso</button><span id="confBorrar"></span></div></div>'}
+ACT.borrar=()=>{$('#confBorrar').innerHTML='<span>¿Seguro? Se borran favoritas, racha y rutinas completadas. </span><button class="btn mal" type="button" data-act="borrarSi">Sí, borrar</button> <button class="btn" type="button" data-act="borrarNo">No</button>'};
+ACT.borrarNo=()=>{$('#confBorrar').innerHTML=''};
+ACT.borrarSi=()=>{pararReproductor();sdel();FIL={q:'',z:'',o:'',fav:false};cabecera();bibRender();rutRender();proRender();aviso('Progreso borrado')};
+function printHTML(rs){return rs.map(r=>'<section class="pg"><h1>Estiramientos en la cama · '+esc(r.n)+'</h1><p><b>'+esc(r.lema)+'.</b> '+esc(r.para)+'</p><p><b>Cuándo:</b> '+esc(r.cuando)+' <b>Duración:</b> 10 min ('+r.pasos.length+' posturas).</p><p class="aviso"><b>Sin dolor, nunca fuerces.</b> Respira siempre con calma: inspira 4 s, espira 6 s (o 4 s y 4 s donde se indica).</p><div class="pgrid">'+r.pasos.map((p,i)=>'<div class="pi"><div class="pf">'+figura(POSES[p.e.p],p.lado)+'</div><h4>'+(i+1)+'. '+esc(p.e.n)+(p.lado?' ('+LADOS[p.lado]+')':'')+' · '+p.s+' s</h4><p class="m">'+BRTXT[p.e.b]+'</p><p>'+esc(p.e.i)+'</p></div>').join('')+'</div><p class="pie">Dormir bien · Mensasana. Educación para dormir mejor; no sustituye la consulta con un profesional sanitario.</p></section>').join('')}
+function imprimir(rs){$('#printArea').innerHTML=printHTML(rs);try{window.print()}catch(e){}}
+ACT.imprimir=d=>imprimir([RUT(d.id)]);
+ACT.impTodas=()=>imprimir(RUTINAS);
+bibRender();rutRender();cabecera();
+irTab(sget('tab','biblio')==='progreso'?'progreso':(sget('tab','biblio')==='rutina'?'rutina':'biblio'));
+
+</script>
+</body>
+</html>
